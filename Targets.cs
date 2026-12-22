@@ -33,8 +33,6 @@ namespace BgMarks
             Camera[] cameras = Camera.allCameras;
             if (cameras == null) return null;
 
-            bool oldTriggers = Physics.queriesHitTriggers;
-            Physics.queriesHitTriggers = true;
             try
             {
                 for (int i = 0; i < cameras.Length; i++)
@@ -71,10 +69,6 @@ namespace BgMarks
             catch (Exception e)
             {
                 Plugin.Log.LogError("луч: " + e.Message);
-            }
-            finally
-            {
-                Physics.queriesHitTriggers = oldTriggers;
             }
             return null;
         }

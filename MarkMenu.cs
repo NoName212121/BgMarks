@@ -73,12 +73,18 @@ namespace BgMarks
             _anchor = anchor;
             _open = true;
 
+            // Пока меню открыто, игра не должна слышать левую кнопку: иначе клик по пузырьку
+            // одновременно тянет карту, на которую наведён курсор.
+            Game.SetGameInputBlocked(true);
+
             if (Plugin.Diagnostics.Value)
                 Plugin.Log.LogInfo("меню метки: " + Targets.Path(target.Anchor) + " ключ " + target.Key);
         }
 
         internal static void Close()
         {
+            if (_open) Game.SetGameInputBlocked(false);
+
             _open = false;
             _target = null;
         }

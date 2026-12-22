@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Reflection;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -36,6 +38,8 @@ namespace BgMarks
         private float _lastErrorTime;
         private int _errors;
 
+        private bool _reported;
+
         private void Awake()
         {
             Log = Logger;
@@ -65,12 +69,21 @@ namespace BgMarks
             Diagnostics = Config.Bind("Служебное", "Diagnostics", false,
                 "Писать в лог, что найдено под курсором, какие метки ставятся и когда сбрасываются.");
 
-            Logger.LogInfo("BG Marks 1.0.0 загружен: ПКМ по объекту — меню метки");
+            Logger.LogInfo("BG Marks 1.0.0 загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
+        }
 
-            Type manager = Game.FindType("GameMgr");
-            Type state = Game.FindType("GameState");
-            Logger.LogInfo("клиент: GameMgr " + (manager != null ? "найден" : "НЕ найден") +
-                           ", GameState " + (state != null ? "найден" : "НЕ найден"));
+        // Дата сборки берётся из самого файла DLL: по этой строке в логе видно, что игра
+        // загрузила свежую сборку, а не старую копию из plugins.
+        private static string BuildStamp()
+        {
+            try
+            {
+                string path = Assembly.GetExecutingAssembly().Location;
+                if (!string.IsNullOrEmpty(path) && File.Exists(path))
+                    return " (сборка от " + File.GetLastWriteTime(path).ToString("yyyy-MM-dd HH:mm") + ")";
+            }
+            catch { }
+            return "";
         }
 
         private void Update()
@@ -88,6 +101,17 @@ namespace BgMarks
                 else
                 {
                     MarkMenu.Close();
+                }
+
+                // Один раз через несколько секунд после запуска: какие входы в клиент нашлись.
+                // Если мод «молчит», эта строка сразу говорит, что именно не нашлось.
+                if (!_reported && Time.realtimeSinceStartup > 4f)
+                {
+                    _reported = true;
+                    string report = Game.Report();
+                    Logger.LogInfo("клиент: " + report);
+                    if (report.Contains("-"))
+                        Logger.LogWarning("часть клиента не найдена — включи Diagnostics и пришли LogOutput.log");
                 }
             }
             catch (Exception e)
@@ -164,6 +188,9 @@ namespace BgMarks
 
             try
             {
+                // Поверх всего интерфейса: без этого меню может оказаться под панелями игры.
+                GUI.depth = -1000;
+
                 Marks.Draw();
                 MarkMenu.Draw();
             }
@@ -171,6 +198,16 @@ namespace BgMarks
             {
                 Report(e);
             }
+        }
+
+        private void OnDestroy()
+        {
+            try
+            {
+                MarkMenu.Close();
+                Game.SetGameInputBlocked(false);
+            }
+            catch { }
         }
 
         // Ошибка в отрисовке повторяется каждый кадр — в лог она попадает один раз в десять
