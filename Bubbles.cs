@@ -171,7 +171,7 @@ namespace BgMarks
         private static float Arc(float px, float py, float cx, float cy, float radius, float from, float to)
         {
             float dx = px - cx, dy = py - cy;
-            float angle = Mathf.Atan2(dy, dx) * Mathf.Rad2Deg;
+            float angle = Mathf.Atan2(dy, dx) * 57.29577951308232f;
 
             float sweep = Mathf.Repeat(to - from, 360f);
             float relative = Mathf.Repeat(angle - from, 360f);
@@ -179,8 +179,8 @@ namespace BgMarks
             if (relative <= sweep)
                 return Mathf.Abs(Mathf.Sqrt(dx * dx + dy * dy) - radius);
 
-            float a0 = from * Mathf.Deg2Rad;
-            float a1 = to * Mathf.Deg2Rad;
+            float a0 = from * 0.017453292519943295f;
+            float a1 = to * 0.017453292519943295f;
             return Mathf.Min(
                 Distance(px, py, cx + Mathf.Cos(a0) * radius, cy + Mathf.Sin(a0) * radius),
                 Distance(px, py, cx + Mathf.Cos(a1) * radius, cy + Mathf.Sin(a1) * radius));

@@ -1,0 +1,317 @@
+--- a/Targets.cs
++++ b/Targets.cs
+@@ -21,10 +21,19 @@
+     // перебор карт и сравнение их экранных прямоугольников — медленнее, но работает всегда.
+     internal static class Targets
+     {
++        // Что было под курсором, но не подошло под метку. Нужен только для диагностики:
++        // по нему в логе видно, что именно не пропустил allowlist (P0-3).
++        private static string _reject;
++
++        internal static string Reject { get { return _reject; } }
++
+         internal static MarkTarget Find(Vector2 screen)
+         {
++            _reject = null;
++
+             MarkTarget byPhysics = Ray(screen);
+             if (byPhysics != null) return byPhysics;
++
+             return Scan(screen);
+         }
+ 
+@@ -46,24 +55,45 @@
+ 
+                     MarkTarget best = null;
+                     float bestDistance = float.MaxValue;
++                    float chosenDistance = 0f;
++
++                    // Ближайший коллайдер, который есть, но который метке не подходит.
++                    string rejected = null;
++                    float rejectedDistance = float.MaxValue;
+ 
+                     for (int h = 0; h < hits.Length; h++)
+                     {
+                         if (hits[h].distance >= bestDistance) continue;
+ 
+                         Component anchor = Markable(hits[h].collider);
+-                        if (anchor == null) continue;
++                        if (anchor == null)
++                        {
++                            if (hits[h].distance < rejectedDistance && hits[h].collider != null)
++                            {
++                                rejectedDistance = hits[h].distance;
++                                rejected = Path(hits[h].collider.transform);
++                            }
++                            continue;
++                        }
+ 
+                         bestDistance = hits[h].distance;
++                        chosenDistance = hits[h].distance;
+                         best = Make(anchor, hits[h].collider);
+                     }
+ 
+                     if (best != null)
+                     {
+                         if (Plugin.Diagnostics.Value)
+-                            Plugin.Log.LogInfo("луч: " + Path(best.Anchor) + " (" + CameraName(camera) + ")");
++                            Plugin.Log.LogInfo("луч: " + Path(best.Anchor)
++                                + " (hits=" + hits.Length.ToString()
++                                + ", dist=" + chosenDistance.ToString("0.00")
++                                + ", " + CameraName(camera) + ")");
+                         return best;
+                     }
++
++                    // Коллайдер под курсором был, но это не карта и не кнопка из ExtraTargets.
++                    if (_reject == null && rejected != null)
++                        _reject = "allowlist hit=" + rejected + " (" + CameraName(camera) + ")";
+                 }
+             }
+             catch (Exception e)
+@@ -155,6 +185,10 @@
+ 
+             if (best != null && Plugin.Diagnostics.Value)
+                 Plugin.Log.LogInfo("перебор: " + Path(best.Anchor));
++
++            if (best == null && _reject == null)
++                _reject = "no-target";
++
+             return best;
+         }
+ 
+--- a/Marks.cs
++++ b/Marks.cs
+@@ -32,10 +32,14 @@
+                 // Повторный клик по тому же значку снимает метку — как в Дуэтах.
+                 if (kind == MarkKind.None || _marks[index].Kind == kind)
+                 {
+-                    _marks.RemoveAt(index);
++                    RemoveAt(index, "manual");
+                     return;
+                 }
+ 
++                if (Plugin.Diagnostics.Value)
++                    Plugin.Log.LogInfo(Describe("+", kind, target)
++                        + " was=" + _marks[index].Kind + " (замена)");
++
+                 _marks[index].Kind = kind;
+                 _marks[index].Target = target;
+                 return;
+@@ -49,7 +53,33 @@
+             _marks.Add(mark);
+ 
+             if (Plugin.Diagnostics.Value)
+-                Plugin.Log.LogInfo("метка " + kind + " → " + target.Key + " (" + Targets.Path(target.Anchor) + ")");
++                Plugin.Log.LogInfo(Describe("+", kind, target));
++        }
++
++        // Строка диагностики: по ней видно, к чему именно липнет метка. Anchor обязательное
++        // поле — без него «лишнюю» метку не с чем сравнить.
++        private static string Describe(string op, MarkKind kind, MarkTarget target)
++        {
++            if (target == null)
++                return "mark" + op + " kind=" + kind + " key=-";
++
++            return "mark" + op
++                   + " kind=" + kind
++                   + " key=" + target.Key
++                   + " entity=" + (target.EntityId > 0 ? target.EntityId.ToString() : "-")
++                   + " type=" + (target.Anchor != null ? target.Anchor.GetType().Name : "?")
++                   + " anchor=" + Targets.Path(target.Anchor);
++        }
++
++        private static void RemoveAt(int index, string reason)
++        {
++            if (index < 0 || index >= _marks.Count) return;
++
++            PlacedMark mark = _marks[index];
++            _marks.RemoveAt(index);
++
++            if (Plugin.Diagnostics.Value)
++                Plugin.Log.LogInfo(Describe("-", mark.Kind, mark.Target) + " reason=" + reason);
+         }
+ 
+         private static int IndexOf(string key)
+@@ -67,7 +97,19 @@
+             if (_marks.Count == 0) return;
+ 
+             if (Plugin.Diagnostics.Value)
+-                Plugin.Log.LogInfo("метки сброшены (" + reason + "), было " + _marks.Count.ToString());
++            {
++                // Каждую метку — отдельной строкой: видно, что именно стёрлось и почему.
++                for (int i = 0; i < _marks.Count; i++)
++                {
++                    PlacedMark mark = _marks[i];
++                    if (mark != null && mark.Target != null)
++                        Plugin.Log.LogInfo(Describe("-", mark.Kind, mark.Target)
++                            + " reason=" + reason);
++                }
++
++                Plugin.Log.LogInfo("метки сброшены (" + reason + "), было "
++                    + _marks.Count.ToString());
++            }
+ 
+             _marks.Clear();
+         }
+@@ -81,7 +123,8 @@
+                 MarkTarget target = _marks[i].Target;
+                 if (target == null || target.Anchor == null)
+                 {
+-                    _marks.RemoveAt(i);
++                    // Объект исчез (продажа, реролл, конец хода).
++                    RemoveAt(i, "object");
+                     continue;
+                 }
+ 
+@@ -89,7 +132,9 @@
+ 
+                 int id = Game.EntityId(target.Anchor);
+                 if (id > 0 && id != target.EntityId)
+-                    _marks.RemoveAt(i);
++                    // Номер сущности подменён — по этой строке видно, что происходит с id
++                    // при покупке из таверны и при трипле.
++                    RemoveAt(i, "entity " + target.EntityId.ToString() + ">" + id.ToString());
+             }
+         }
+ 
+--- a/MarkMenu.cs
++++ b/MarkMenu.cs
+@@ -36,8 +36,19 @@
+                 Vector2 mouse = Input.mousePosition;
+                 MarkTarget target = Targets.Find(mouse);
+ 
+-                if (target != null) Open(target, mouse);
+-                else if (_open) Close();
++                if (target != null)
++                {
++                    Open(target, mouse);
++                }
++                else
++                {
++                    // Пустое место или объект, который метке не подходит: строка в логе
++                    // показывает, что именно не пропустил allowlist (P0-3).
++                    if (Plugin.Diagnostics.Value)
++                        Plugin.Log.LogInfo("mark! blocked=" + (Targets.Reject ?? "no-target"));
++
++                    if (_open) Close();
++                }
+             }
+ 
+             if (!_open) return;
+--- a/Plugin.cs
++++ b/Plugin.cs
+@@ -14,11 +14,15 @@
+     // Ни одного сетевого вызова: мод не знает про Network и не трогает состояние игры.
+     // Ни одного патча: всё читается опросом, поэтому выключение тумблера в лаунчере
+     // возвращает игру в исходное состояние без остатка.
+-    [BepInPlugin(PluginId, "BG Marks", "1.0.0")]
++    [BepInPlugin(PluginId, "BG Marks", Version)]
+     public sealed class Plugin : BaseUnityPlugin
+     {
+         public const string PluginId = "com.egor.bgmarks";
+ 
++        // Версия в одном месте: атрибут, строка лога и имя релизного архива должны
++        // совпадать, иначе лаунчер предлагает «обновление» на ту же сборку.
++        public const string Version = "0.1.0";
++
+         internal static ManualLogSource Log;
+ 
+         internal static ConfigEntry<bool> Enabled;
+@@ -69,7 +73,7 @@
+             Diagnostics = Config.Bind("Служебное", "Diagnostics", false,
+                 "Писать в лог, что найдено под курсором, какие метки ставятся и когда сбрасываются.");
+ 
+-            Logger.LogInfo("BG Marks 1.0.0 загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
++            Logger.LogInfo("BG Marks " + Version + " загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
+         }
+ 
+         // Дата сборки берётся из самого файла DLL: по этой строке в логе видно, что игра
+--- a/AI_NOTES.md
++++ b/AI_NOTES.md
+@@ -59,6 +59,13 @@
+    по `cullingMask` слоя объекта, а не по наибольшей площади.
+ 7. **`OnGUI` рисует поверх игры**, но панелей игры — только если поставить
+    `GUI.depth = -1000`.
++8. **Файлы `.md` в репозитории бывают «отравлены» кодировкой.** В `MOD_GUIDE.md` и `README.md`
++   нашли 39 и 28 невидимых управляющих символов (U+206B, U+202C, U+FE0F…) и сотни гомоглифов —
++   кириллица, латиница и греческие буквы вперемешку внутри одного слова. Такой файл выглядит
++   нормально, но ломает поиск (`grep` не находит), показывает правки там, где их нет, и тянет
++   мусор в код при копировании. Перед правкой такого файла — почистить (снять `Cf` и
++   variation selectors, свести гомоглифы к одному алфавиту) и сверить число слов: оно не должно
++   измениться.
+ 
+ ## 4. Почему отражение, а не ссылка на Assembly-CSharp
+ 
+@@ -96,6 +103,18 @@
+ 
+ ## 7. Что делать дальше
+ 
++- **P0-3 (лог якоря) сделан.** С `Diagnostics = true` в логе три вида строк:
++  - `mark+ kind=Yes key=c123 entity=123 type=Card anchor=…` — метка поставлена;
++  - `mark- key=c123 entity=123 reason=…` — снята; причины: `manual` (клик по значку),
++    `object` (объект исчез), `entity <старый>><новый>` (номер сущности подменён — так видно,
++    что происходит с id при покупке из таверны и при трипле), либо причина сброса
++    (`начался бой`, `новая игра`, `горячая клавиша`);
++  - `mark! blocked=…` — правый клик по объекту, который метке не подошёл: `allowlist hit=<путь>`
++    или `no-target` (пустое место).
++  Один прогон соло-партии по этим строкам отвечает, к чему липнут «лишние» метки.
++- **P0-1 (allowlist)** писать только после этого прогона: сейчас неизвестно, какие имена
++  объектов реально встречаются под курсором. `ExtraTargets` по подстроке (`Button`) —
++  вероятный источник лишних меток, но без лога это догадка.
+ - Если в логе `меню метки` не появляется — физика не видит коллайдеры карт. Следующий шаг:
+   перебирать карты через `ZonePlay.GetCards()` у своей и чужой доски (вызов доказан
+   HsTweaks), а не полагаться на луч.
+--- a/PROGRESS.md
++++ b/PROGRESS.md
+@@ -87,3 +87,51 @@
+   доказан HsTweaks. Отдельно проверить кнопки таверны.
+ - **Этап 3** — релиз: `tools\make-release.ps1`, zip с `BepInEx/plugins/BgMarks/BgMarks.dll`,
+   импорт в лаунчер из `mods_inbox`, чек-лист из ТЗ.
++
++---
++
++## Этап 2 — лог якоря (22.12.2026)
++
++### Задача
++
++Один прогон соло-партии должен показать, к чему липнут «лишние» метки. Без этого allowlist
++(P0-1) пишется вслепую: неизвестно, какие объекты реально попадаются под курсор.
++
++### Что сделано
++
++1. **`mark+` / `mark-`** — каждая постановка и каждое снятие метки пишутся отдельной строкой
++   с обязательным якорем:
++   ```
++   mark+ kind=Yes key=c123 entity=123 type=Card anchor=Board/.../Card [Card]
++   mark- key=c123 entity=123 reason=manual
++   ```
++   Причина снятия — обязательное поле: `manual` (клик по тому же значку), `object`
++   (объект исчез), `entity <старый>><новый>` (номер сущности подменён — покупка из таверны,
++   трипль), либо причина сброса (`начался бой`, `новая игра`, `горячая клавиша`,
++   выход из Battlegrounds). Сброс пишет строку на каждую метку плюс сводную.
++2. **`mark!`** — правый клик по объекту, который метке не подошёл:
++   `mark! blocked=allowlist hit=<путь>`; по пустому месту — `mark! blocked=no-target`.
++3. **Луч** — в строку `луч:` добавлены число попаданий и дистанция выбранного
++   (`hits=3, dist=0.42`): видно, берёт ли мод первый попавшийся коллайдер.
++4. **Версия** — расхождение устранено. Было: атрибут и лог `1.0.0`, сборка и ветка `0.1`.
++   Стало: одна константа `Plugin.Version = "0.1.0"`, из неё собираются и атрибут
++   `[BepInPlugin]`, и строка лога, и имя релизного архива. GUID и имя DLL не менялись.
++
++### Как проверять
++
++`Diagnostics = true` (лаунчер → ⚙ при закрытой игре), одна соло-партия. В `LogOutput.log`:
++
++- `mark! blocked=…` — на Бобе, декоре, плитке лидерборда, пустом столе;
++- `mark+ … anchor=…` — на карте таверны, доски, руки, заклинании;
++- `mark- … reason=entity …` — при покупке из таверны и при трипле.
++
++### Чего в этом этапе нет
++
++Allowlist не писался: сначала нужен прогон, который покажет реальные имена объектов под
++курсором. `ExtraTargets` сравнивает по подстроке (`Button`) — вероятный источник лишних меток,
++но без лога это только гипотеза.
++
++### Попутно
++
++`MOD_GUIDE.md` и `README.md` в репозитории были «отравлены» кодировкой (невидимые
++управляющие символы и гомоглифы) — вычищены, содержание не менялось.

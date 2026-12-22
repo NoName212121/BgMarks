@@ -36,8 +36,19 @@ namespace BgMarks
                 Vector2 mouse = Input.mousePosition;
                 MarkTarget target = Targets.Find(mouse);
 
-                if (target != null) Open(target, mouse);
-                else if (_open) Close();
+                if (target != null)
+                {
+                    Open(target, mouse);
+                }
+                else
+                {
+                    // Пустое место или объект, который метке не подходит: строка в логе
+                    // показывает, что именно не пропустил allowlist (P0-3).
+                    if (Plugin.Diagnostics.Value)
+                        Plugin.Log.LogInfo("mark! blocked=" + (Targets.Reject ?? "no-target"));
+
+                    if (_open) Close();
+                }
             }
 
             if (!_open) return;
@@ -73,12 +84,18 @@ namespace BgMarks
             _anchor = anchor;
             _open = true;
 
+            // Пока меню открыто, игра не должна слышать левую кнопку: иначе клик по пузырьку
+            // одновременно тянет карту, на которую наведён курсор.
+            Game.SetGameInputBlocked(true);
+
             if (Plugin.Diagnostics.Value)
                 Plugin.Log.LogInfo("меню метки: " + Targets.Path(target.Anchor) + " ключ " + target.Key);
         }
 
         internal static void Close()
         {
+            if (_open) Game.SetGameInputBlocked(false);
+
             _open = false;
             _target = null;
         }

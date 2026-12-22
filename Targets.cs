@@ -21,10 +21,19 @@ namespace BgMarks
     // перебор карт и сравнение их экранных прямоугольников — медленнее, но работает всегда.
     internal static class Targets
     {
+        // Что было под курсором, но не подошло под метку. Нужен только для диагностики:
+        // по нему в логе видно, что именно не пропустил allowlist (P0-3).
+        private static string _reject;
+
+        internal static string Reject { get { return _reject; } }
+
         internal static MarkTarget Find(Vector2 screen)
         {
+            _reject = null;
+
             MarkTarget byPhysics = Ray(screen);
             if (byPhysics != null) return byPhysics;
+
             return Scan(screen);
         }
 
@@ -33,8 +42,6 @@ namespace BgMarks
             Camera[] cameras = Camera.allCameras;
             if (cameras == null) return null;
 
-            bool oldTriggers = Physics.queriesHitTriggers;
-            Physics.queriesHitTriggers = true;
             try
             {
                 for (int i = 0; i < cameras.Length; i++)
@@ -48,33 +55,50 @@ namespace BgMarks
 
                     MarkTarget best = null;
                     float bestDistance = float.MaxValue;
+                    float chosenDistance = 0f;
+
+                    // Ближайший коллайдер, который есть, но который метке не подходит.
+                    string rejected = null;
+                    float rejectedDistance = float.MaxValue;
 
                     for (int h = 0; h < hits.Length; h++)
                     {
                         if (hits[h].distance >= bestDistance) continue;
 
                         Component anchor = Markable(hits[h].collider);
-                        if (anchor == null) continue;
+                        if (anchor == null)
+                        {
+                            if (hits[h].distance < rejectedDistance && hits[h].collider != null)
+                            {
+                                rejectedDistance = hits[h].distance;
+                                rejected = Path(hits[h].collider.transform);
+                            }
+                            continue;
+                        }
 
                         bestDistance = hits[h].distance;
+                        chosenDistance = hits[h].distance;
                         best = Make(anchor, hits[h].collider);
                     }
 
                     if (best != null)
                     {
                         if (Plugin.Diagnostics.Value)
-                            Plugin.Log.LogInfo("луч: " + Path(best.Anchor) + " (" + CameraName(camera) + ")");
+                            Plugin.Log.LogInfo("луч: " + Path(best.Anchor)
+                                + " (hits=" + hits.Length.ToString()
+                                + ", dist=" + chosenDistance.ToString("0.00")
+                                + ", " + CameraName(camera) + ")");
                         return best;
                     }
+
+                    // Коллайдер под курсором был, но это не карта и не кнопка из ExtraTargets.
+                    if (_reject == null && rejected != null)
+                        _reject = "allowlist hit=" + rejected + " (" + CameraName(camera) + ")";
                 }
             }
             catch (Exception e)
             {
                 Plugin.Log.LogError("луч: " + e.Message);
-            }
-            finally
-            {
-                Physics.queriesHitTriggers = oldTriggers;
             }
             return null;
         }
@@ -161,6 +185,10 @@ namespace BgMarks
 
             if (best != null && Plugin.Diagnostics.Value)
                 Plugin.Log.LogInfo("перебор: " + Path(best.Anchor));
+
+            if (best == null && _reject == null)
+                _reject = "no-target";
+
             return best;
         }
 

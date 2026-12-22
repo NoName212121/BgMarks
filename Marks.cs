@@ -32,9 +32,13 @@ namespace BgMarks
                 // Повторный клик по тому же значку снимает метку — как в Дуэтах.
                 if (kind == MarkKind.None || _marks[index].Kind == kind)
                 {
-                    _marks.RemoveAt(index);
+                    RemoveAt(index, "manual");
                     return;
                 }
+
+                if (Plugin.Diagnostics.Value)
+                    Plugin.Log.LogInfo(Describe("+", kind, target)
+                        + " was=" + _marks[index].Kind + " (замена)");
 
                 _marks[index].Kind = kind;
                 _marks[index].Target = target;
@@ -49,7 +53,33 @@ namespace BgMarks
             _marks.Add(mark);
 
             if (Plugin.Diagnostics.Value)
-                Plugin.Log.LogInfo("метка " + kind + " → " + target.Key + " (" + Targets.Path(target.Anchor) + ")");
+                Plugin.Log.LogInfo(Describe("+", kind, target));
+        }
+
+        // Строка диагностики: по ней видно, к чему именно липнет метка. Anchor обязательное
+        // поле — без него «лишнюю» метку не с чем сравнить.
+        private static string Describe(string op, MarkKind kind, MarkTarget target)
+        {
+            if (target == null)
+                return "mark" + op + " kind=" + kind + " key=-";
+
+            return "mark" + op
+                   + " kind=" + kind
+                   + " key=" + target.Key
+                   + " entity=" + (target.EntityId > 0 ? target.EntityId.ToString() : "-")
+                   + " type=" + (target.Anchor != null ? target.Anchor.GetType().Name : "?")
+                   + " anchor=" + Targets.Path(target.Anchor);
+        }
+
+        private static void RemoveAt(int index, string reason)
+        {
+            if (index < 0 || index >= _marks.Count) return;
+
+            PlacedMark mark = _marks[index];
+            _marks.RemoveAt(index);
+
+            if (Plugin.Diagnostics.Value)
+                Plugin.Log.LogInfo(Describe("-", mark.Kind, mark.Target) + " reason=" + reason);
         }
 
         private static int IndexOf(string key)
@@ -67,7 +97,19 @@ namespace BgMarks
             if (_marks.Count == 0) return;
 
             if (Plugin.Diagnostics.Value)
-                Plugin.Log.LogInfo("метки сброшены (" + reason + "), было " + _marks.Count.ToString());
+            {
+                // Каждую метку — отдельной строкой: видно, что именно стёрлось и почему.
+                for (int i = 0; i < _marks.Count; i++)
+                {
+                    PlacedMark mark = _marks[i];
+                    if (mark != null && mark.Target != null)
+                        Plugin.Log.LogInfo(Describe("-", mark.Kind, mark.Target)
+                            + " reason=" + reason);
+                }
+
+                Plugin.Log.LogInfo("метки сброшены (" + reason + "), было "
+                    + _marks.Count.ToString());
+            }
 
             _marks.Clear();
         }
@@ -81,7 +123,8 @@ namespace BgMarks
                 MarkTarget target = _marks[i].Target;
                 if (target == null || target.Anchor == null)
                 {
-                    _marks.RemoveAt(i);
+                    // Объект исчез (продажа, реролл, конец хода).
+                    RemoveAt(i, "object");
                     continue;
                 }
 
@@ -89,7 +132,9 @@ namespace BgMarks
 
                 int id = Game.EntityId(target.Anchor);
                 if (id > 0 && id != target.EntityId)
-                    _marks.RemoveAt(i);
+                    // Номер сущности подменён — по этой строке видно, что происходит с id
+                    // при покупке из таверны и при трипле.
+                    RemoveAt(i, "entity " + target.EntityId.ToString() + ">" + id.ToString());
             }
         }
 

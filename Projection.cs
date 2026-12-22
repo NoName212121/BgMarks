@@ -5,9 +5,9 @@ namespace BgMarks
 {
     // Где объект на экране.
     //
-    // Hearthstone рисует доску 3D-камерой, а интерфейс — отдельным слоем, и «главная» камера
-    // не всегда та, которой нужна метке. Поэтому камера не угадывается: для каждого объекта
-    // берётся первая, которая реально видит его на экране. Это же спасает при смене сцены.
+    // Hearthstone рисует доску одной камерой, а интерфейс — другой, и «главная» камера не всегда
+    // та, которой нужна метка. Поэтому камера не угадывается: берётся та, которая действительно
+    // рендерит слой объекта, и только если такой нет — любая, увидевшая его на экране.
     internal static class Projection
     {
         private static Camera[] _cameras = new Camera[0];
@@ -61,7 +61,7 @@ namespace BgMarks
             return rect.width > 1f && rect.height > 1f;
         }
 
-        // Первая камера, которая видит объект целиком в пределах экрана.
+        // Первая камера, которая видит объект в пределах экрана.
         internal static bool TryScreenRect(Component anchor, Collider body, Renderer mesh,
             out Rect rect, out Camera camera)
         {
@@ -73,6 +73,26 @@ namespace BgMarks
 
             float screenW = Screen.width;
             float screenH = Screen.height;
+
+            // Сначала честная попытка: только камеры, у которых слой объекта включён в маску.
+            // Иначе в дело вмешивается интерфейсная камера: она ортографическая, и её проекция
+            // мировой точки даёт огромный прямоугольник, на который попадает любой клик.
+            if (Pick(anchor, bounds, true, screenW, screenH, out rect, out camera)) return true;
+
+            // Запасной вариант — старое поведение: любая камера, у которой центр объекта на экране.
+            return Pick(anchor, bounds, false, screenW, screenH, out rect, out camera);
+        }
+
+        private static bool Pick(Component anchor, Bounds bounds, bool requireLayer,
+            float screenW, float screenH, out Rect rect, out Camera camera)
+        {
+            rect = new Rect();
+            camera = null;
+
+            int layer = anchor != null ? anchor.gameObject.layer : 0;
+            int mask = 1 << layer;
+            Camera main = Camera.main;
+
             Camera best = null;
             Rect bestRect = new Rect();
             float bestArea = -1f;
@@ -82,15 +102,20 @@ namespace BgMarks
                 Camera candidate = _cameras[i];
                 if (candidate == null || !candidate.isActiveAndEnabled) continue;
                 if (candidate.targetTexture != null) continue;   // портреты и превью рисуются не на экран
+                if (requireLayer && (candidate.cullingMask & mask) == 0) continue;
 
                 Rect candidateRect;
                 if (!ScreenRect(candidate, bounds, out candidateRect)) continue;
 
-                // Объект должен попадать в экран хотя бы центром: так отсекаются камеры
-                // портретов и превью, которые смотрят в другую сторону.
+                // Центр должен попадать в экран: так отсекаются камеры портретов и превью.
                 float cx = candidateRect.center.x;
                 float cy = candidateRect.center.y;
                 if (cx < 0f || cy < 0f || cx > screenW || cy > screenH) continue;
+
+                // Слишком маленький или слишком большой прямоугольник — признак того, что камера
+                // смотрит на объект вскользь и координаты для метки не годятся.
+                if (candidateRect.width < 4f || candidateRect.height < 4f) continue;
+                if (candidateRect.width > screenW * 4f || candidateRect.height > screenH * 4f) continue;
 
                 float area = candidateRect.width * candidateRect.height;
                 if (area > bestArea)
@@ -102,6 +127,31 @@ namespace BgMarks
             }
 
             if (best == null) return false;
+
+            // Главная камера предпочтительнее остальных при равной площади.
+            if (main != null && best != main && (!requireLayer || (main.cullingMask & mask) != 0))
+            {
+                for (int i = 0; i < _cameras.Length; i++)
+                {
+                    if (_cameras[i] != main) continue;
+
+                    Rect mainRect;
+                    if (!ScreenRect(main, bounds, out mainRect)) break;
+                    if (mainRect.width < 4f || mainRect.height < 4f) break;
+                    if (mainRect.center.x < 0f || mainRect.center.y < 0f ||
+                        mainRect.center.x > screenW || mainRect.center.y > screenH) break;
+
+                    float mainArea = mainRect.width * mainRect.height;
+                    if (mainArea >= bestArea * 0.5f)
+                    {
+                        rect = mainRect;
+                        camera = main;
+                        return true;
+                    }
+                    break;
+                }
+            }
+
             rect = bestRect;
             camera = best;
             return true;

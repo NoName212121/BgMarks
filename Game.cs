@@ -5,111 +5,200 @@ using UnityEngine;
 
 namespace BgMarks
 {
-    // Доступ к клиенту — только через отражение, без ссылки на Assembly-CSharp.
+    // Доступ к клиенту — через отражение, без ссылки на Assembly-CSharp.
     //
-    // Причина простая: плагин ставится как готовая DLL и живёт своей жизнью между патчами
-    // Hearthstone. Если бы он был скомпилирован против конкретных сигнатур клиента, каждый
-    // патч, который переставит класс или аргумент, ломал бы загрузку мода целиком. Здесь же
-    // всё, что нужно, ищется по имени в рантайме: имя не нашлось — соответствующая функция
-    // тихо выключается и пишет строку в лог, а остальное продолжает работать.
+    // Имена здесь не выдуманы: они взяты из открытого кода HsTweaks — рабочего мода под этот же
+    // клиент (GameMgr.Get()/IsBattlegrounds(), GameState.Get()/GetGameEntity(),
+    // Card.GetEntity(), UniversalInputManager.Get()/SetGameDialogActive()).
     //
-    // Имена не выдуманы: они взяты из открытого кода HsTweaks (GameMgr.IsBattlegrounds,
-    // GameState.Get().GetGameEntity(), Card.GetEntity(), тег начала боя).
+    // Тип ищется по короткому имени по всем загруженным сборкам: так мод не зависит от того,
+    // в каком пространстве имён клиент держит класс, и переживает перенос типа между сборками.
     internal static class Game
     {
         private static readonly Dictionary<Type, MethodInfo> _tagMethod = new Dictionary<Type, MethodInfo>();
         private static readonly Dictionary<Type, MethodInfo> _idMethod = new Dictionary<Type, MethodInfo>();
         private static readonly Dictionary<Type, bool> _isCard = new Dictionary<Type, bool>();
 
-        private static bool _mgrTried;
+        // Короткие имена типов: сначала только игровые сборки (их хватает почти всегда),
+        // и только если имени там нет — полный проход по остальным.
+        private static Dictionary<string, Type> _gameTypes;
+        private static Dictionary<string, Type> _otherTypes;
+        private static bool _otherTypesBuilt;
+        private static float _gameTypesBuiltAt = -999f;
+
+        private static bool _mgrResolved;
         private static MethodInfo _mgrGet;
         private static MethodInfo _mgrIsBg;
 
-        private static bool _stateTried;
+        private static bool _stateResolved;
         private static MethodInfo _stateGet;
         private static MethodInfo _getGameEntity;
 
-        // Тип ищется сначала в Assembly-CSharp — там живут игровые классы, — и только потом
-        // по всем загруженным сборкам.
+        private static bool _inputResolved;
+        private static MethodInfo _inputGet;
+        private static MethodInfo _inputSetDialog;
+        private static bool _inputBlocked;
+
+        // ---------- поиск типов ----------
+
         internal static Type FindType(string name)
         {
-            Assembly[] all = AppDomain.CurrentDomain.GetAssemblies();
-            for (int i = 0; i < all.Length; i++)
+            if (string.IsNullOrEmpty(name)) return null;
+
+            Type found;
+            if (_gameTypes != null && _gameTypes.TryGetValue(name, out found)) return found;
+            if (_otherTypes != null && _otherTypes.TryGetValue(name, out found)) return found;
+
+            // Игровые сборки могут подгрузиться позже первого запроса: пересобираем их карту,
+            // но не чаще двух раз в секунду и только в первую минуту работы игры.
+            float now = Time.realtimeSinceStartup;
+            if (_gameTypes == null || (now - _gameTypesBuiltAt > 2f && now < 60f))
             {
-                Assembly a = all[i];
-                if (a == null || a.IsDynamic) continue;
-                if (a.GetName().Name != "Assembly-CSharp") continue;
-                Type t = SafeType(a, name);
-                if (t != null) return t;
+                _gameTypes = BuildTypes(true);
+                _gameTypesBuiltAt = now;
+                if (_gameTypes.TryGetValue(name, out found)) return found;
             }
-            for (int i = 0; i < all.Length; i++)
-            {
-                Assembly a = all[i];
-                if (a == null || a.IsDynamic) continue;
-                Type t = SafeType(a, name);
-                if (t != null) return t;
-            }
+
+            if (_otherTypesBuilt) return null;
+
+            _otherTypesBuilt = true;
+            _otherTypes = BuildTypes(false);
+            if (_otherTypes.TryGetValue(name, out found)) return found;
+
             return null;
         }
 
-        private static Type SafeType(Assembly a, string name)
+        private static Dictionary<string, Type> BuildTypes(bool gameAssembliesOnly)
         {
-            try { return a.GetType(name, false); }
-            catch { return null; }
+            Dictionary<string, Type> map = new Dictionary<string, Type>(StringComparer.Ordinal);
+            Assembly[] all = AppDomain.CurrentDomain.GetAssemblies();
+
+            for (int i = 0; i < all.Length; i++)
+            {
+                Assembly assembly = all[i];
+                if (assembly == null || assembly.IsDynamic) continue;
+
+                string assemblyName = null;
+                try { assemblyName = assembly.GetName().Name; }
+                catch { continue; }
+
+                bool isGame = assemblyName == "Assembly-CSharp" ||
+                              assemblyName == "Assembly-CSharp-firstpass";
+                if (isGame != gameAssembliesOnly) continue;
+
+                Type[] types;
+                try { types = assembly.GetTypes(); }
+                catch (ReflectionTypeLoadException e) { types = e.Types; }
+                catch { continue; }
+
+                if (types == null) continue;
+
+                for (int t = 0; t < types.Length; t++)
+                {
+                    Type type = types[t];
+                    if (type == null || string.IsNullOrEmpty(type.Name)) continue;
+                    if (!map.ContainsKey(type.Name)) map[type.Name] = type;
+                }
+            }
+
+            return map;
         }
 
-        // Идёт ли сейчас Battlegrounds. Единственное, что нужно знать, чтобы не рисовать
-        // метки в конструкторе колоды и в обычных матчах.
+        // ---------- GameMgr ----------
+
         internal static bool InBattlegrounds()
         {
-            if (!_mgrTried)
-            {
-                _mgrTried = true;
-                Type t = FindType("GameMgr");
-                if (t != null)
-                {
-                    _mgrGet = t.GetMethod("Get", BindingFlags.Public | BindingFlags.Static,
-                        null, Type.EmptyTypes, null);
-                    _mgrIsBg = t.GetMethod("IsBattlegrounds", BindingFlags.Public | BindingFlags.Instance,
-                        null, Type.EmptyTypes, null);
-                }
-            }
-            if (_mgrGet == null || _mgrIsBg == null) return false;
+            if (!_mgrResolved) ResolveManager();
+            if (!_mgrResolved) return false;
 
-            object mgr = null;
-            try { mgr = _mgrGet.Invoke(null, null); }
+            object manager;
+            try { manager = _mgrGet.Invoke(null, null); }
             catch { return false; }
-            if (mgr == null) return false;
+            if (manager == null) return false;
 
-            try { return (bool)_mgrIsBg.Invoke(mgr, null); }
+            try { return (bool)_mgrIsBg.Invoke(manager, null); }
             catch { return false; }
         }
 
-        // Текущий GameEntity матча. По его смене видно, что началась новая игра.
+        private static void ResolveManager()
+        {
+            Type type = FindType("GameMgr");
+            if (type == null) return;
+
+            _mgrGet = type.GetMethod("Get", BindingFlags.Public | BindingFlags.Static,
+                null, Type.EmptyTypes, null);
+            _mgrIsBg = type.GetMethod("IsBattlegrounds", BindingFlags.Public | BindingFlags.Instance,
+                null, Type.EmptyTypes, null);
+            _mgrResolved = _mgrGet != null && _mgrIsBg != null;
+        }
+
+        // ---------- GameState ----------
+
         internal static object CurrentGameEntity()
         {
-            if (!_stateTried)
-            {
-                _stateTried = true;
-                Type t = FindType("GameState");
-                if (t != null)
-                {
-                    _stateGet = t.GetMethod("Get", BindingFlags.Public | BindingFlags.Static,
-                        null, Type.EmptyTypes, null);
-                    _getGameEntity = t.GetMethod("GetGameEntity", BindingFlags.Public | BindingFlags.Instance,
-                        null, Type.EmptyTypes, null);
-                }
-            }
-            if (_stateGet == null || _getGameEntity == null) return null;
+            if (!_stateResolved) ResolveState();
+            if (!_stateResolved) return null;
 
-            object gs = null;
-            try { gs = _stateGet.Invoke(null, null); }
+            object state;
+            try { state = _stateGet.Invoke(null, null); }
             catch { return null; }
-            if (gs == null) return null;
+            if (state == null) return null;
 
-            try { return _getGameEntity.Invoke(gs, null); }
+            try { return _getGameEntity.Invoke(state, null); }
             catch { return null; }
         }
+
+        private static void ResolveState()
+        {
+            Type type = FindType("GameState");
+            if (type == null) return;
+
+            _stateGet = type.GetMethod("Get", BindingFlags.Public | BindingFlags.Static,
+                null, Type.EmptyTypes, null);
+            _getGameEntity = type.GetMethod("GetGameEntity", BindingFlags.Public | BindingFlags.Instance,
+                null, Type.EmptyTypes, null);
+            _stateResolved = _stateGet != null && _getGameEntity != null;
+        }
+
+        // ---------- блокировка ввода игры ----------
+
+        // Пока открыто меню метки, клики по пузырькам не должны проваливаться в доску и тащить
+        // карты. SetGameDialogActive — штатный выключатель клиента «сейчас открыт модальный
+        // диалог»; его же использует собственные окна игры.
+        internal static void SetGameInputBlocked(bool blocked)
+        {
+            if (blocked == _inputBlocked) return;
+            if (!_inputResolved && !ResolveInput()) return;
+
+            try
+            {
+                object manager = _inputGet.Invoke(null, null);
+                if (manager == null) return;
+
+                _inputSetDialog.Invoke(manager, new object[] { blocked });
+                _inputBlocked = blocked;
+            }
+            catch (Exception e)
+            {
+                if (Plugin.Log != null)
+                    Plugin.Log.LogWarning("блокировка ввода: " + e.Message);
+            }
+        }
+
+        private static bool ResolveInput()
+        {
+            Type type = FindType("UniversalInputManager");
+            if (type == null) return false;
+
+            _inputGet = type.GetMethod("Get", BindingFlags.Public | BindingFlags.Static,
+                null, Type.EmptyTypes, null);
+            _inputSetDialog = type.GetMethod("SetGameDialogActive", BindingFlags.Public | BindingFlags.Instance,
+                null, new Type[] { typeof(bool) }, null);
+            _inputResolved = _inputGet != null && _inputSetDialog != null;
+            return _inputResolved;
+        }
+
+        // ---------- теги и сущности ----------
 
         // Значение числового тега сущности (GetTag(GAME_TAG)).
         internal static int TagValue(object entity, int tagId)
@@ -126,8 +215,10 @@ namespace BgMarks
                 {
                     MethodInfo candidate = methods[i];
                     if (candidate.Name != "GetTag") continue;
+
                     ParameterInfo[] parameters = candidate.GetParameters();
                     if (parameters.Length != 1 || !parameters[0].ParameterType.IsEnum) continue;
+
                     method = candidate;
                     break;
                 }
@@ -144,28 +235,18 @@ namespace BgMarks
             catch { return 0; }
         }
 
-        internal static bool IsCardType(Type type)
-        {
-            if (type == null) return false;
-            bool known;
-            if (_isCard.TryGetValue(type, out known)) return known;
-            known = type.Name == "Card";
-            _isCard[type] = known;
-            return known;
-        }
-
         // Номер сущности — то, чем клиент различает карты. Метка, привязанная к нему, едет
         // за существом при перестановке и покупке. Нет номера — метка живёт по объекту.
         internal static int EntityId(Component card)
         {
             if (card == null) return -1;
 
-            MethodInfo getEntity = null;
+            MethodInfo getEntity;
             try { getEntity = card.GetType().GetMethod("GetEntity", Type.EmptyTypes); }
-            catch { }
+            catch { return -1; }
             if (getEntity == null) return -1;
 
-            object entity = null;
+            object entity;
             try { entity = getEntity.Invoke(card, null); }
             catch { return -1; }
             if (entity == null) return -1;
@@ -187,6 +268,39 @@ namespace BgMarks
                 return value is int ? (int)value : -1;
             }
             catch { return -1; }
+        }
+
+        // Клиент может держать на объекте не сам Card, а его наследника (например, карточку
+        // таверны или лидерборда), поэтому проверяется вся цепочка базовых типов.
+        internal static bool IsCardType(Type type)
+        {
+            if (type == null) return false;
+
+            bool known;
+            if (_isCard.TryGetValue(type, out known)) return known;
+
+            known = false;
+            for (Type current = type; current != null; current = current.BaseType)
+            {
+                if (current.Name == "Card")
+                {
+                    known = true;
+                    break;
+                }
+            }
+
+            _isCard[type] = known;
+            return known;
+        }
+
+        // Короткий отчёт для лога: по нему сразу видно, какой из входов в клиент не нашёлся.
+        internal static string Report()
+        {
+            bool input = _inputResolved || ResolveInput();
+            return "GameMgr " + (_mgrResolved ? "+" : "-")
+                   + ", GameState " + (_stateResolved ? "+" : "-")
+                   + ", Card " + (FindType("Card") != null ? "+" : "-")
+                   + ", UniversalInputManager " + (input ? "+" : "-");
         }
     }
 }
