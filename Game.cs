@@ -3,190 +3,536 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
+// Доступ к клиенту через отражение: GameMgr, GameState, Card, теги, фазы.
+
 namespace BgMarks
 {
-    // Доступ к клиенту — только через отражение, без ссылки на Assembly-CSharp.
-    //
-    // Причина простая: плагин ставится как готовая DLL и живёт своей жизнью между патчами
-    // Hearthstone. Если бы он был скомпилирован против конкретных сигнатур клиента, каждый
-    // патч, который переставит класс или аргумент, ломал бы загрузку мода целиком. Здесь же
-    // всё, что нужно, ищется по имени в рантайме: имя не нашлось — соответствующая функция
-    // тихо выключается и пишет строку в лог, а остальное продолжает работать.
-    //
-    // Имена не выдуманы: они взяты из открытого кода HsTweaks (GameMgr.IsBattlegrounds,
-    // GameState.Get().GetGameEntity(), Card.GetEntity(), тег начала боя).
     internal static class Game
     {
         private static readonly Dictionary<Type, MethodInfo> _tagMethod = new Dictionary<Type, MethodInfo>();
+
         private static readonly Dictionary<Type, MethodInfo> _idMethod = new Dictionary<Type, MethodInfo>();
+
+        private static readonly Dictionary<Type, MethodInfo> _entityMethod = new Dictionary<Type, MethodInfo>();
+
+        private static readonly Dictionary<Type, MethodInfo> _zoneMethod = new Dictionary<Type, MethodInfo>();
+
+        private static readonly Dictionary<Type, MethodInfo> _combatMethod = new Dictionary<Type, MethodInfo>();
+
         private static readonly Dictionary<Type, bool> _isCard = new Dictionary<Type, bool>();
 
-        private static bool _mgrTried;
+        private static Dictionary<string, Type> _gameTypes;
+
+        private static Dictionary<string, Type> _otherTypes;
+
+        private static bool _otherTypesBuilt;
+
+        private static float _gameTypesBuiltAt = -999f;
+
+        private static bool _mgrResolved;
+
         private static MethodInfo _mgrGet;
+
         private static MethodInfo _mgrIsBg;
 
-        private static bool _stateTried;
+        private static bool _stateResolved;
+
         private static MethodInfo _stateGet;
+
         private static MethodInfo _getGameEntity;
 
-        // Тип ищется сначала в Assembly-CSharp — там живут игровые классы, — и только потом
-        // по всем загруженным сборкам.
+        private static bool _inputResolved;
+
+        private static MethodInfo _inputGet;
+
+        private static MethodInfo _inputSetDialog;
+
+        private static bool _inputBlocked;
+
         internal static Type FindType(string name)
         {
-            Assembly[] all = AppDomain.CurrentDomain.GetAssemblies();
-            for (int i = 0; i < all.Length; i++)
+            if (string.IsNullOrEmpty(name))
             {
-                Assembly a = all[i];
-                if (a == null || a.IsDynamic) continue;
-                if (a.GetName().Name != "Assembly-CSharp") continue;
-                Type t = SafeType(a, name);
-                if (t != null) return t;
+                return null;
             }
-            for (int i = 0; i < all.Length; i++)
+            Type value;
+            if (_gameTypes != null && _gameTypes.TryGetValue(name, out value))
             {
-                Assembly a = all[i];
-                if (a == null || a.IsDynamic) continue;
-                Type t = SafeType(a, name);
-                if (t != null) return t;
+                return value;
+            }
+            if (_otherTypes != null && _otherTypes.TryGetValue(name, out value))
+            {
+                return value;
+            }
+            float realtimeSinceStartup = Time.realtimeSinceStartup;
+            if (_gameTypes == null || (realtimeSinceStartup - _gameTypesBuiltAt > 2f && realtimeSinceStartup < 60f))
+            {
+                _gameTypes = BuildTypes(true);
+                _gameTypesBuiltAt = realtimeSinceStartup;
+                if (_gameTypes.TryGetValue(name, out value))
+                {
+                    return value;
+                }
+            }
+            if (_otherTypesBuilt)
+            {
+                return null;
+            }
+            _otherTypesBuilt = true;
+            _otherTypes = BuildTypes(false);
+            if (_otherTypes.TryGetValue(name, out value))
+            {
+                return value;
             }
             return null;
         }
 
-        private static Type SafeType(Assembly a, string name)
+        private static Dictionary<string, Type> BuildTypes(bool gameAssembliesOnly)
         {
-            try { return a.GetType(name, false); }
-            catch { return null; }
+            Dictionary<string, Type> dictionary = new Dictionary<string, Type>(StringComparer.Ordinal);
+            Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
+            foreach (Assembly assembly in assemblies)
+            {
+                if (assembly == null || assembly.IsDynamic)
+                {
+                    continue;
+                }
+                string text = null;
+                try
+                {
+                    text = assembly.GetName().Name;
+                }
+                catch
+                {
+                    continue;
+                }
+                bool flag = text == "Assembly-CSharp" || text == "Assembly-CSharp-firstpass";
+                if (flag != gameAssembliesOnly)
+                {
+                    continue;
+                }
+                Type[] types;
+                try
+                {
+                    types = assembly.GetTypes();
+                }
+                catch (ReflectionTypeLoadException ex)
+                {
+                    types = ex.Types;
+                }
+                catch
+                {
+                    continue;
+                }
+                if (types == null)
+                {
+                    continue;
+                }
+                foreach (Type type in types)
+                {
+                    if (!(type == null) && !string.IsNullOrEmpty(type.Name) && !dictionary.ContainsKey(type.Name))
+                    {
+                        dictionary[type.Name] = type;
+                    }
+                }
+            }
+            return dictionary;
         }
 
-        // Идёт ли сейчас Battlegrounds. Единственное, что нужно знать, чтобы не рисовать
-        // метки в конструкторе колоды и в обычных матчах.
         internal static bool InBattlegrounds()
         {
-            if (!_mgrTried)
+            if (!_mgrResolved)
             {
-                _mgrTried = true;
-                Type t = FindType("GameMgr");
-                if (t != null)
-                {
-                    _mgrGet = t.GetMethod("Get", BindingFlags.Public | BindingFlags.Static,
-                        null, Type.EmptyTypes, null);
-                    _mgrIsBg = t.GetMethod("IsBattlegrounds", BindingFlags.Public | BindingFlags.Instance,
-                        null, Type.EmptyTypes, null);
-                }
+                ResolveManager();
             }
-            if (_mgrGet == null || _mgrIsBg == null) return false;
-
-            object mgr = null;
-            try { mgr = _mgrGet.Invoke(null, null); }
-            catch { return false; }
-            if (mgr == null) return false;
-
-            try { return (bool)_mgrIsBg.Invoke(mgr, null); }
-            catch { return false; }
-        }
-
-        // Текущий GameEntity матча. По его смене видно, что началась новая игра.
-        internal static object CurrentGameEntity()
-        {
-            if (!_stateTried)
+            if (!_mgrResolved)
             {
-                _stateTried = true;
-                Type t = FindType("GameState");
-                if (t != null)
-                {
-                    _stateGet = t.GetMethod("Get", BindingFlags.Public | BindingFlags.Static,
-                        null, Type.EmptyTypes, null);
-                    _getGameEntity = t.GetMethod("GetGameEntity", BindingFlags.Public | BindingFlags.Instance,
-                        null, Type.EmptyTypes, null);
-                }
+                return false;
             }
-            if (_stateGet == null || _getGameEntity == null) return null;
-
-            object gs = null;
-            try { gs = _stateGet.Invoke(null, null); }
-            catch { return null; }
-            if (gs == null) return null;
-
-            try { return _getGameEntity.Invoke(gs, null); }
-            catch { return null; }
-        }
-
-        // Значение числового тега сущности (GetTag(GAME_TAG)).
-        internal static int TagValue(object entity, int tagId)
-        {
-            if (entity == null) return 0;
-
-            Type type = entity.GetType();
-            MethodInfo method;
-            if (!_tagMethod.TryGetValue(type, out method))
-            {
-                method = null;
-                MethodInfo[] methods = type.GetMethods(BindingFlags.Public | BindingFlags.Instance);
-                for (int i = 0; i < methods.Length; i++)
-                {
-                    MethodInfo candidate = methods[i];
-                    if (candidate.Name != "GetTag") continue;
-                    ParameterInfo[] parameters = candidate.GetParameters();
-                    if (parameters.Length != 1 || !parameters[0].ParameterType.IsEnum) continue;
-                    method = candidate;
-                    break;
-                }
-                _tagMethod[type] = method;
-            }
-            if (method == null) return 0;
-
+            object obj;
             try
             {
-                object tag = Enum.ToObject(method.GetParameters()[0].ParameterType, tagId);
-                object value = method.Invoke(entity, new object[] { tag });
-                return value is int ? (int)value : Convert.ToInt32(value);
+                obj = _mgrGet.Invoke(null, null);
             }
-            catch { return 0; }
+            catch
+            {
+                return false;
+            }
+            if (obj == null)
+            {
+                return false;
+            }
+            try
+            {
+                return (bool)_mgrIsBg.Invoke(obj, null);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static void ResolveManager()
+        {
+            Type type = FindType("GameMgr");
+            if (!(type == null))
+            {
+                _mgrGet = type.GetMethod("Get", BindingFlags.Static | BindingFlags.Public, null, Type.EmptyTypes, null);
+                _mgrIsBg = type.GetMethod("IsBattlegrounds", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                _mgrResolved = _mgrGet != null && _mgrIsBg != null;
+            }
+        }
+
+        internal static object CurrentGameEntity()
+        {
+            if (!_stateResolved)
+            {
+                ResolveState();
+            }
+            if (!_stateResolved)
+            {
+                return null;
+            }
+            object obj;
+            try
+            {
+                obj = _stateGet.Invoke(null, null);
+            }
+            catch
+            {
+                return null;
+            }
+            if (obj == null)
+            {
+                return null;
+            }
+            try
+            {
+                return _getGameEntity.Invoke(obj, null);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static void ResolveState()
+        {
+            Type type = FindType("GameState");
+            if (!(type == null))
+            {
+                _stateGet = type.GetMethod("Get", BindingFlags.Static | BindingFlags.Public, null, Type.EmptyTypes, null);
+                _getGameEntity = type.GetMethod("GetGameEntity", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                _stateResolved = _stateGet != null && _getGameEntity != null;
+            }
+        }
+
+        private static MethodInfo CombatMethod(Type type)
+        {
+            if (type == null)
+            {
+                return null;
+            }
+            MethodInfo value;
+            if (_combatMethod.TryGetValue(type, out value))
+            {
+                return value;
+            }
+            value = null;
+            try
+            {
+                value = type.GetMethod("IsInBattlegroundsCombatPhase", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+            }
+            catch
+            {
+            }
+            _combatMethod[type] = value;
+            return value;
+        }
+
+        internal static bool InCombat(object entity)
+        {
+            if (entity == null)
+            {
+                return false;
+            }
+            MethodInfo methodInfo = CombatMethod(entity.GetType());
+            if (methodInfo != null && methodInfo.ReturnType == typeof(bool))
+            {
+                try
+                {
+                    return (bool)methodInfo.Invoke(entity, null);
+                }
+                catch
+                {
+                }
+            }
+            return TagValue(entity, Plugin.ResetTag.Value) != 0;
+        }
+
+        internal static GamePhase CurrentPhase()
+        {
+            if (!InBattlegrounds())
+            {
+                return GamePhase.Outside;
+            }
+            object obj = CurrentGameEntity();
+            if (obj == null)
+            {
+                return GamePhase.Lobby;
+            }
+            return (!InCombat(obj)) ? GamePhase.Shop : GamePhase.Combat;
+        }
+
+        internal static string PhaseName(GamePhase phase)
+        {
+            switch (phase)
+            {
+            case GamePhase.Outside:
+                return "вне Battlegrounds";
+            case GamePhase.Lobby:
+                return "лобби";
+            case GamePhase.Shop:
+                return "магазин";
+            case GamePhase.Combat:
+                return "бой";
+            default:
+                return "?";
+            }
+        }
+
+        internal static void SetGameInputBlocked(bool blocked)
+        {
+            if (blocked == _inputBlocked || (!_inputResolved && !ResolveInput()))
+            {
+                return;
+            }
+            try
+            {
+                object obj = _inputGet.Invoke(null, null);
+                if (obj == null)
+                {
+                    if (!blocked)
+                    {
+                        _inputBlocked = false;
+                    }
+                }
+                else
+                {
+                    _inputSetDialog.Invoke(obj, new object[1] { blocked });
+                    _inputBlocked = blocked;
+                }
+            }
+            catch (Exception ex)
+            {
+                if (Plugin.Log != null)
+                {
+                    Plugin.Log.LogWarning("блокировка ввода: " + ex.Message);
+                }
+            }
+        }
+
+        private static bool ResolveInput()
+        {
+            Type type = FindType("UniversalInputManager");
+            if (type == null)
+            {
+                return false;
+            }
+            _inputGet = type.GetMethod("Get", BindingFlags.Static | BindingFlags.Public, null, Type.EmptyTypes, null);
+            _inputSetDialog = type.GetMethod("SetGameDialogActive", BindingFlags.Instance | BindingFlags.Public, null, new Type[1] { typeof(bool) }, null);
+            _inputResolved = _inputGet != null && _inputSetDialog != null;
+            return _inputResolved;
+        }
+
+        internal static int TagValue(object entity, int tagId)
+        {
+            if (entity == null)
+            {
+                return 0;
+            }
+            Type type = entity.GetType();
+            MethodInfo value;
+            if (!_tagMethod.TryGetValue(type, out value))
+            {
+                value = null;
+                MethodInfo[] methods = type.GetMethods(BindingFlags.Instance | BindingFlags.Public);
+                foreach (MethodInfo methodInfo in methods)
+                {
+                    if (!(methodInfo.Name != "GetTag"))
+                    {
+                        ParameterInfo[] parameters = methodInfo.GetParameters();
+                        if (parameters.Length == 1 && parameters[0].ParameterType.IsEnum)
+                        {
+                            value = methodInfo;
+                            break;
+                        }
+                    }
+                }
+                _tagMethod[type] = value;
+            }
+            if (value == null)
+            {
+                return 0;
+            }
+            try
+            {
+                object obj = Enum.ToObject(value.GetParameters()[0].ParameterType, tagId);
+                object obj2 = value.Invoke(entity, new object[1] { obj });
+                return (!(obj2 is int)) ? Convert.ToInt32(obj2) : ((int)obj2);
+            }
+            catch
+            {
+                return 0;
+            }
+        }
+
+        private static object EntityOf(Component card)
+        {
+            if (card == null)
+            {
+                return null;
+            }
+            Type type = card.GetType();
+            MethodInfo value;
+            if (!_entityMethod.TryGetValue(type, out value))
+            {
+                try
+                {
+                    value = type.GetMethod("GetEntity", Type.EmptyTypes);
+                }
+                catch
+                {
+                    value = null;
+                }
+                _entityMethod[type] = value;
+            }
+            if (value == null)
+            {
+                return null;
+            }
+            try
+            {
+                return value.Invoke(card, null);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        internal static int EntityId(Component card)
+        {
+            object obj = EntityOf(card);
+            if (obj == null)
+            {
+                return -1;
+            }
+            Type type = obj.GetType();
+            MethodInfo value;
+            if (!_idMethod.TryGetValue(type, out value))
+            {
+                value = null;
+                try
+                {
+                    value = type.GetMethod("GetEntityId", Type.EmptyTypes);
+                }
+                catch
+                {
+                }
+                _idMethod[type] = value;
+            }
+            if (value == null)
+            {
+                return -1;
+            }
+            try
+            {
+                object obj3 = value.Invoke(obj, null);
+                return (!(obj3 is int)) ? (-1) : ((int)obj3);
+            }
+            catch
+            {
+                return -1;
+            }
+        }
+
+        internal static string ZoneOf(Component card)
+        {
+            object obj = EntityOf(card);
+            if (obj == null)
+            {
+                return null;
+            }
+            Type type = obj.GetType();
+            MethodInfo value;
+            if (!_zoneMethod.TryGetValue(type, out value))
+            {
+                value = null;
+                try
+                {
+                    value = type.GetMethod("GetZone", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                }
+                catch
+                {
+                }
+                _zoneMethod[type] = value;
+            }
+            if (value == null)
+            {
+                return null;
+            }
+            try
+            {
+                object obj3 = value.Invoke(obj, null);
+                return (obj3 == null) ? null : obj3.ToString();
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         internal static bool IsCardType(Type type)
         {
-            if (type == null) return false;
-            bool known;
-            if (_isCard.TryGetValue(type, out known)) return known;
-            known = type.Name == "Card";
-            _isCard[type] = known;
-            return known;
+            if (type == null)
+            {
+                return false;
+            }
+            bool value;
+            if (_isCard.TryGetValue(type, out value))
+            {
+                return value;
+            }
+            value = false;
+            Type type2 = type;
+            while (type2 != null)
+            {
+                if (type2.Name == "Card")
+                {
+                    value = true;
+                    break;
+                }
+                type2 = type2.BaseType;
+            }
+            _isCard[type] = value;
+            return value;
         }
 
-        // Номер сущности — то, чем клиент различает карты. Метка, привязанная к нему, едет
-        // за существом при перестановке и покупке. Нет номера — метка живёт по объекту.
-        internal static int EntityId(Component card)
+        internal static string Report()
         {
-            if (card == null) return -1;
-
-            MethodInfo getEntity = null;
-            try { getEntity = card.GetType().GetMethod("GetEntity", Type.EmptyTypes); }
-            catch { }
-            if (getEntity == null) return -1;
-
-            object entity = null;
-            try { entity = getEntity.Invoke(card, null); }
-            catch { return -1; }
-            if (entity == null) return -1;
-
-            Type type = entity.GetType();
-            MethodInfo getId;
-            if (!_idMethod.TryGetValue(type, out getId))
+            if (!_mgrResolved)
             {
-                getId = null;
-                try { getId = type.GetMethod("GetEntityId", Type.EmptyTypes); }
-                catch { }
-                _idMethod[type] = getId;
+                ResolveManager();
             }
-            if (getId == null) return -1;
-
-            try
+            if (!_stateResolved)
             {
-                object value = getId.Invoke(entity, null);
-                return value is int ? (int)value : -1;
+                ResolveState();
             }
-            catch { return -1; }
+            bool flag = _inputResolved || ResolveInput();
+            Type type = FindType("GameEntity");
+            bool flag2 = type != null && CombatMethod(type) != null;
+            return "GameMgr " + ((!_mgrResolved) ? "-" : "+") + ", GameState " + ((!_stateResolved) ? "-" : "+") + ", GameEntity " + ((!flag2) ? "-" : "+бой") + ", Card " + ((!(FindType("Card") != null)) ? "-" : "+") + ", UniversalInputManager " + ((!flag) ? "-" : "+");
         }
     }
 }

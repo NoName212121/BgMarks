@@ -1,70 +1,110 @@
 using System;
 using UnityEngine;
 
+// Колесо из пузырьков вокруг цели.
+
 namespace BgMarks
 {
-    // Меню метки: четыре пузырька над курсором — ✅ ❌ ❓ и «убрать».
-    //
-    // Открывается правой кнопкой по существу, карте таверны, заклинанию или кнопке. Мышь
-    // при этом остаётся над доской, поэтому случайный клик по пузырьку попадает в пустое
-    // место, а не в карту.
     internal static class MarkMenu
     {
-        private static readonly MarkKind[] Kinds =
+        private static readonly MarkKind[] Kinds = new MarkKind[4]
         {
-            MarkKind.Yes,
-            MarkKind.No,
             MarkKind.Question,
-            MarkKind.None
+            MarkKind.Yes,
+            MarkKind.None,
+            MarkKind.No
         };
+
+        private static readonly float[] Angle = new float[4] { -24f, 24f, -68f, 68f };
+
+        private static readonly float[] Tail = new float[4] { 20f, -20f, 63f, -63f };
+
+        private const float DegToRad = (float)Math.PI / 180f;
 
         private static readonly Rect[] Rects = new Rect[4];
 
         private static bool _open;
-        private static Vector2 _anchor;
+
+        private static float _openedAt;
+
         private static MarkTarget _target;
+
+        private static Vector2 _anchor;
+
+        private static Rect _rect;
+
+        private static bool _rectValid;
+
         private static float _size;
 
-        internal static bool IsOpen { get { return _open; } }
+        internal static bool IsOpen
+        {
+            get
+            {
+                return _open;
+            }
+        }
+
+        internal static string TargetKey
+        {
+            get
+            {
+                return (_target == null) ? null : _target.Key;
+            }
+        }
 
         internal static void Handle()
         {
-            if (_open && _target != null && _target.Anchor == null) Close();
-
+            if (_open && (_target == null || _target.Anchor == null))
+            {
+                Close();
+            }
             if (Input.GetMouseButtonDown(1) && Plugin.ModifierHeld())
             {
-                Vector2 mouse = Input.mousePosition;
-                MarkTarget target = Targets.Find(mouse);
-
-                if (target != null) Open(target, mouse);
-                else if (_open) Close();
+                Vector2 vector = Input.mousePosition;
+                MarkTarget markTarget = Targets.Find(vector);
+                if (markTarget != null)
+                {
+                    Open(markTarget, vector);
+                }
+                else
+                {
+                    if (Plugin.Diagnostics.Value)
+                    {
+                        Plugin.Log.LogInfo("mark! blocked=" + (Targets.Reject ?? "no-target"));
+                    }
+                    if (_open)
+                    {
+                        Close();
+                    }
+                }
             }
-
-            if (!_open) return;
-
+            if (!_open)
+            {
+                return;
+            }
+            Game.SetGameInputBlocked(true);
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 Close();
                 return;
             }
-
             Layout();
-
-            if (Input.GetMouseButtonDown(0))
+            if (!Input.GetMouseButtonDown(0))
             {
-                Vector2 mouse = Input.mousePosition;
-
-                for (int i = 0; i < Rects.Length; i++)
+                return;
+            }
+            Vector2 point = Input.mousePosition;
+            for (int i = 0; i < Rects.Length; i++)
+            {
+                if (Rects[i].Contains(point))
                 {
-                    if (!Rects[i].Contains(mouse)) continue;
-
                     Marks.Apply(Kinds[i], _target);
                     Close();
                     return;
                 }
-
-                Close();
             }
+            Close();
         }
 
         private static void Open(MarkTarget target, Vector2 anchor)
@@ -72,54 +112,141 @@ namespace BgMarks
             _target = target;
             _anchor = anchor;
             _open = true;
-
+            _openedAt = Time.realtimeSinceStartup;
+            _rectValid = false;
+            Rect rect;
+            Camera camera;
+            if (Projection.TryScreenRect(target.Anchor, target.Body, target.Mesh, out rect, out camera))
+            {
+                _rect = rect;
+                _rectValid = true;
+            }
+            Game.SetGameInputBlocked(true);
             if (Plugin.Diagnostics.Value)
-                Plugin.Log.LogInfo("меню метки: " + Targets.Path(target.Anchor) + " ключ " + target.Key);
+            {
+                Plugin.Log.LogInfo("меню метки: " + Targets.Path(target.Anchor) + " ключ " + target.Key + ((!_rectValid) ? " (нет проекции, якорь по курсору)" : " (якорь по карте)"));
+            }
         }
 
         internal static void Close()
         {
+            if (_open)
+            {
+                Game.SetGameInputBlocked(false);
+            }
             _open = false;
             _target = null;
+            _rectValid = false;
+        }
+
+        private static Rect CurrentRect()
+        {
+            Rect rect;
+            Camera camera;
+            if (_target != null && Projection.TryScreenRect(_target.Anchor, _target.Body, _target.Mesh, out rect, out camera))
+            {
+                _rect = rect;
+                _rectValid = true;
+            }
+            if (_rectValid)
+            {
+                return _rect;
+            }
+            return new Rect(_anchor.x - 45f, _anchor.y - 60f, 90f, 120f);
         }
 
         private static void Layout()
         {
-            float unit = Screen.height / 1080f;
-            _size = Mathf.Clamp(Plugin.MarkSize.Value * unit, 20f, 180f) * 1.15f;
-
-            float gap = _size * 0.14f;
-            float total = Rects.Length * _size + (Rects.Length - 1) * gap;
-
-            float x = Mathf.Clamp(_anchor.x - total * 0.5f, _size * 0.1f,
-                Mathf.Max(_size * 0.1f, Screen.width - total - _size * 0.1f));
-            float y = Mathf.Clamp(_anchor.y + _size * 0.55f, _size * 0.15f,
-                Mathf.Max(_size * 0.15f, Screen.height - _size * 1.1f));
-
+            Rect rect = CurrentRect();
+            float num = (float)Screen.height / 1080f;
+            float value = Mathf.Clamp(Plugin.MarkSize.Value * num * 1.1f, 22f, 160f);
+            float num2 = Mathf.Max(rect.width, 48f);
+            float num3 = Mathf.Max(rect.height, 48f);
+            value = (_size = Mathf.Clamp(value, num2 * 0.26f, num2 * 0.42f));
+            float num4 = num2 * 0.6f;
+            float num5 = num3 * 0.56f;
+            float x = rect.center.x;
+            float y = rect.center.y;
             for (int i = 0; i < Rects.Length; i++)
-                Rects[i] = new Rect(x + i * (_size + gap), y, _size, _size);
+            {
+                float f = Angle[i] * ((float)Math.PI / 180f);
+                float num6 = x + Mathf.Sin(f) * num4;
+                float num7 = y + Mathf.Cos(f) * num5;
+                Rects[i] = new Rect(num6 - value * 0.5f, num7 - value * 0.5f, value, value);
+            }
+            ClampToScreen();
+        }
+
+        private static void ClampToScreen()
+        {
+            float num = float.MaxValue;
+            float num2 = float.MaxValue;
+            float num3 = float.MinValue;
+            float num4 = float.MinValue;
+            for (int i = 0; i < Rects.Length; i++)
+            {
+                Rect rect = Rects[i];
+                if (rect.xMin < num)
+                {
+                    num = rect.xMin;
+                }
+                if (rect.yMin < num2)
+                {
+                    num2 = rect.yMin;
+                }
+                if (rect.xMax > num3)
+                {
+                    num3 = rect.xMax;
+                }
+                if (rect.yMax > num4)
+                {
+                    num4 = rect.yMax;
+                }
+            }
+            float num5 = 0f;
+            float num6 = 0f;
+            float num7 = 4f;
+            if (num < num7)
+            {
+                num5 = num7 - num;
+            }
+            else if (num3 > (float)Screen.width - num7)
+            {
+                num5 = (float)Screen.width - num7 - num3;
+            }
+            if (num2 < num7)
+            {
+                num6 = num7 - num2;
+            }
+            else if (num4 > (float)Screen.height - num7)
+            {
+                num6 = (float)Screen.height - num7 - num4;
+            }
+            if (num5 != 0f || num6 != 0f)
+            {
+                for (int j = 0; j < Rects.Length; j++)
+                {
+                    Rects[j] = new Rect(Rects[j].x + num5, Rects[j].y + num6, Rects[j].width, Rects[j].height);
+                }
+            }
         }
 
         internal static void Draw()
         {
-            if (!_open) return;
-
-            Layout();
-
-            Vector2 mouse = Input.mousePosition;
-
-            for (int i = 0; i < Rects.Length; i++)
+            if (_open)
             {
-                Rect rect = Rects[i];
-                bool hovered = rect.Contains(mouse);
-                float size = hovered ? _size * 1.08f : _size;
-
-                Marks.DrawAt(
-                    rect.center.x,
-                    rect.center.y,
-                    size,
-                    Kinds[i],
-                    hovered ? 1f : 0.94f);
+                Layout();
+                Vector2 point = Input.mousePosition;
+                float num = Mathf.Clamp01((Time.realtimeSinceStartup - _openedAt) / 0.12f);
+                float num2 = 1f - (1f - num) * (1f - num);
+                float num3 = 0.7f + 0.3f * num2;
+                for (int i = 0; i < Rects.Length; i++)
+                {
+                    Rect rect = Rects[i];
+                    bool flag = rect.Contains(point);
+                    float num4 = num3 * ((!flag) ? 1f : 1.08f);
+                    Marks.DrawAt(rect.center.x, rect.center.y, _size * num4, Kinds[i], (!flag) ? 0.95f : 1f, Tail[i]);
+                }
             }
         }
     }

@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 
+// Что под курсором: луч физики, при неудаче — перебор карт.
+
 namespace BgMarks
 {
     // Объект, на который можно повесить метку.
@@ -11,192 +13,266 @@ namespace BgMarks
         internal Renderer Mesh;         // запасной источник габаритов
         internal bool Card;             // это карта, а не кнопка
         internal int EntityId = -1;     // номер сущности у карт
+        internal string Zone;           // зона карты: PLAY, HAND и т.д.
         internal string Key;            // ключ метки: у карт по сущности, у прочего по объекту
     }
 
-    // Что находится под курсором.
-    //
-    // Сначала честный луч физики: клиент держит на картах и кнопках коллайдеры, и это самый
-    // точный способ. Если физика не ответила (например, у объекта нет коллайдера), включается
-    // перебор карт и сравнение их экранных прямоугольников — медленнее, но работает всегда.
     internal static class Targets
     {
+        private static string _reject;
+
+        internal static string Reject
+        {
+            get
+            {
+                return _reject;
+            }
+        }
+
         internal static MarkTarget Find(Vector2 screen)
         {
-            MarkTarget byPhysics = Ray(screen);
-            if (byPhysics != null) return byPhysics;
+            _reject = null;
+            MarkTarget markTarget = Ray(screen);
+            if (markTarget != null)
+            {
+                return markTarget;
+            }
             return Scan(screen);
         }
 
         private static MarkTarget Ray(Vector2 screen)
         {
-            Camera[] cameras = Camera.allCameras;
-            if (cameras == null) return null;
-
-            bool oldTriggers = Physics.queriesHitTriggers;
-            Physics.queriesHitTriggers = true;
+            Camera[] allCameras = Camera.allCameras;
+            if (allCameras == null)
+            {
+                return null;
+            }
             try
             {
-                for (int i = 0; i < cameras.Length; i++)
+                foreach (Camera camera in allCameras)
                 {
-                    Camera camera = cameras[i];
-                    if (camera == null || !camera.isActiveAndEnabled) continue;
-                    if (camera.targetTexture != null) continue;
-
-                    Ray ray = camera.ScreenPointToRay(new Vector3(screen.x, screen.y, 0f));
-                    RaycastHit[] hits = Physics.RaycastAll(ray, 500f);
-
-                    MarkTarget best = null;
-                    float bestDistance = float.MaxValue;
-
-                    for (int h = 0; h < hits.Length; h++)
+                    if (camera == null || !camera.isActiveAndEnabled || camera.targetTexture != null)
                     {
-                        if (hits[h].distance >= bestDistance) continue;
-
-                        Component anchor = Markable(hits[h].collider);
-                        if (anchor == null) continue;
-
-                        bestDistance = hits[h].distance;
-                        best = Make(anchor, hits[h].collider);
+                        continue;
                     }
-
-                    if (best != null)
+                    Ray ray = camera.ScreenPointToRay(new Vector3(screen.x, screen.y, 0f));
+                    RaycastHit[] array = Physics.RaycastAll(ray, 500f);
+                    MarkTarget markTarget = null;
+                    float num = float.MaxValue;
+                    float num2 = 0f;
+                    string text = null;
+                    float num3 = float.MaxValue;
+                    for (int j = 0; j < array.Length; j++)
+                    {
+                        if (array[j].distance >= num)
+                        {
+                            continue;
+                        }
+                        Component component = Markable(array[j].collider);
+                        if (component == null)
+                        {
+                            if (array[j].distance < num3 && array[j].collider != null)
+                            {
+                                num3 = array[j].distance;
+                                text = Path(array[j].collider.transform);
+                            }
+                        }
+                        else
+                        {
+                            num = array[j].distance;
+                            num2 = array[j].distance;
+                            markTarget = Make(component, array[j].collider);
+                        }
+                    }
+                    if (markTarget != null)
                     {
                         if (Plugin.Diagnostics.Value)
-                            Plugin.Log.LogInfo("луч: " + Path(best.Anchor) + " (" + CameraName(camera) + ")");
-                        return best;
+                        {
+                            Plugin.Log.LogInfo("луч: " + Path(markTarget.Anchor) + " (hits=" + array.Length + ", dist=" + num2.ToString("0.00") + ", " + CameraName(camera) + ")");
+                        }
+                        return markTarget;
+                    }
+                    if (_reject == null && text != null)
+                    {
+                        _reject = "allowlist hit=" + text + " (" + CameraName(camera) + ")";
                     }
                 }
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                Plugin.Log.LogError("луч: " + e.Message);
-            }
-            finally
-            {
-                Physics.queriesHitTriggers = oldTriggers;
+                Plugin.Log.LogError("луч: " + ex.Message);
             }
             return null;
         }
 
-        // Ближайший к курсору объект, который клиент считает картой или кнопкой.
         private static Component Markable(Collider collider)
         {
-            if (collider == null) return null;
-
-            Transform current = collider.transform;
-
-            for (int depth = 0; current != null && depth < 10; depth++, current = current.parent)
+            if (collider == null)
             {
-                Component[] parts = current.GetComponents<Component>();
-                for (int i = 0; i < parts.Length; i++)
-                {
-                    if (parts[i] != null && Game.IsCardType(parts[i].GetType()))
-                        return parts[i];
-                }
+                return null;
             }
-
-            current = collider.transform;
-            for (int depth = 0; current != null && depth < 3; depth++, current = current.parent)
+            Transform transform = collider.transform;
+            int num = 0;
+            while (transform != null && num < 10)
             {
-                if (NameMatches(current.name)) return current;
+                Component[] components = transform.GetComponents<Component>();
+                for (int i = 0; i < components.Length; i++)
+                {
+                    if (components[i] != null && Game.IsCardType(components[i].GetType()))
+                    {
+                        return components[i];
+                    }
+                }
+                num++;
+                transform = transform.parent;
+            }
+            transform = collider.transform;
+            int num2 = 0;
+            while (transform != null && num2 < 3)
+            {
+                if (NameMatches(transform.name))
+                {
+                    return transform;
+                }
+                num2++;
+                transform = transform.parent;
             }
             return null;
         }
 
         private static bool NameMatches(string name)
         {
-            if (string.IsNullOrEmpty(name)) return false;
-
-            string list = Plugin.MarkableNames.Value;
-            if (string.IsNullOrEmpty(list)) return false;
-
-            string[] parts = list.Split(new char[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
-            for (int i = 0; i < parts.Length; i++)
+            if (string.IsNullOrEmpty(name))
             {
-                string part = parts[i].Trim();
-                if (part.Length > 0 && name.IndexOf(part, StringComparison.OrdinalIgnoreCase) >= 0)
+                return false;
+            }
+            string value = Plugin.MarkableNames.Value;
+            if (string.IsNullOrEmpty(value))
+            {
+                return false;
+            }
+            string[] array = value.Split(new char[1] { ';' }, StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < array.Length; i++)
+            {
+                string text = array[i].Trim();
+                if (text.Length > 0 && name.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0)
+                {
                     return true;
+                }
             }
             return false;
         }
 
         private static MarkTarget Scan(Vector2 screen)
         {
-            MarkTarget best = null;
-            float bestArea = float.MaxValue;
-
+            MarkTarget markTarget = null;
+            float num = float.MaxValue;
             try
             {
-                MonoBehaviour[] all = UnityEngine.Object.FindObjectsOfType<MonoBehaviour>();
-                for (int i = 0; i < all.Length; i++)
+                MonoBehaviour[] array = UnityEngine.Object.FindObjectsOfType<MonoBehaviour>();
+                foreach (MonoBehaviour monoBehaviour in array)
                 {
-                    MonoBehaviour behaviour = all[i];
-                    if (behaviour == null) continue;
-                    if (!Game.IsCardType(behaviour.GetType())) continue;
-
-                    Collider body = null;
-                    Renderer mesh = null;
-                    MarkTarget probe = Make(behaviour, null);
-                    body = probe.Body;
-                    mesh = probe.Mesh;
-
+                    if (monoBehaviour == null || !Game.IsCardType(monoBehaviour.GetType()))
+                    {
+                        continue;
+                    }
+                    MarkTarget markTarget2 = Make(monoBehaviour, null);
+                    if (!Visible(markTarget2))
+                    {
+                        continue;
+                    }
                     Rect rect;
                     Camera camera;
-                    if (!Projection.TryScreenRect(behaviour, body, mesh, out rect, out camera)) continue;
-                    if (!rect.Contains(screen)) continue;
-
-                    float area = rect.width * rect.height;
-                    if (area < bestArea)
+                    if (!ZoneAllowed(markTarget2))
                     {
-                        bestArea = area;
-                        best = probe;
+                        if (_reject == null)
+                        {
+                            _reject = "zone=" + (markTarget2.Zone ?? "?") + " hit=" + Path(monoBehaviour);
+                        }
+                    }
+                    else if (Projection.TryScreenRect(monoBehaviour, markTarget2.Body, markTarget2.Mesh, out rect, out camera) && rect.Contains(screen))
+                    {
+                        float num2 = rect.width * rect.height;
+                        if (num2 < num)
+                        {
+                            num = num2;
+                            markTarget = markTarget2;
+                        }
                     }
                 }
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                Plugin.Log.LogError("перебор карт: " + e.Message);
+                Plugin.Log.LogError("перебор карт: " + ex.Message);
             }
+            if (markTarget != null && Plugin.Diagnostics.Value)
+            {
+                Plugin.Log.LogInfo("перебор: " + Path(markTarget.Anchor));
+            }
+            if (markTarget == null && _reject == null)
+            {
+                _reject = "no-target";
+            }
+            return markTarget;
+        }
 
-            if (best != null && Plugin.Diagnostics.Value)
-                Plugin.Log.LogInfo("перебор: " + Path(best.Anchor));
-            return best;
+        private static bool Visible(MarkTarget target)
+        {
+            if (target == null || target.Mesh == null)
+            {
+                return false;
+            }
+            return target.Mesh.enabled && target.Mesh.isVisible;
+        }
+
+        private static bool ZoneAllowed(MarkTarget target)
+        {
+            if (target == null || !target.Card)
+            {
+                return true;
+            }
+            string zone = target.Zone;
+            if (string.IsNullOrEmpty(zone))
+            {
+                return true;
+            }
+            return zone == "PLAY" || zone == "HAND";
         }
 
         private static MarkTarget Make(Component anchor, Collider body)
         {
-            MarkTarget target = new MarkTarget();
-            target.Anchor = anchor;
-            target.Body = body;
-            target.Mesh = anchor.GetComponentInChildren<Renderer>(true);
-
-            target.Card = Game.IsCardType(anchor.GetType());
-            target.EntityId = target.Card ? Game.EntityId(anchor) : -1;
-
-            target.Key = target.EntityId > 0
-                ? "c" + target.EntityId.ToString()
-                : "o" + anchor.gameObject.GetInstanceID().ToString();
-
-            return target;
+            MarkTarget markTarget = new MarkTarget();
+            markTarget.Anchor = anchor;
+            markTarget.Body = body;
+            markTarget.Mesh = anchor.GetComponentInChildren<Renderer>(true);
+            markTarget.Card = Game.IsCardType(anchor.GetType());
+            markTarget.EntityId = ((!markTarget.Card) ? (-1) : Game.EntityId(anchor));
+            markTarget.Zone = ((!markTarget.Card) ? null : Game.ZoneOf(anchor));
+            markTarget.Key = ((markTarget.EntityId <= 0) ? ("o" + anchor.gameObject.GetInstanceID()) : ("c" + markTarget.EntityId));
+            return markTarget;
         }
 
         internal static string Path(Component component)
         {
-            if (component == null) return "null";
-            string path = component.name;
-            Transform current = component.transform;
-            for (int depth = 0; current != null && depth < 4; depth++)
+            if (component == null)
             {
-                path = current.name + "/" + path;
-                current = current.parent;
+                return "null";
             }
-            return path + " [" + component.GetType().Name + "]";
+            string text = component.name;
+            Transform transform = component.transform;
+            int num = 0;
+            while (transform != null && num < 4)
+            {
+                text = transform.name + "/" + text;
+                transform = transform.parent;
+                num++;
+            }
+            return text + " [" + component.GetType().Name + "]";
         }
 
         private static string CameraName(Camera camera)
         {
-            return camera != null ? camera.name : "?";
+            return (!(camera != null)) ? "?" : camera.name;
         }
     }
 }
