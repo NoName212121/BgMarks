@@ -1,0 +1,493 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Hearthstone (19.12.2026 22:02:15)
+[Info   :   BepInEx] Running under Unity v6000.3.25.14801824
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 1 plugin to load
+[Info   :   BepInEx] Loading [BG Marks 0.4.0]
+[Info   :  BG Marks] BG Marks 0.4.0 загружен (сборка от 2026-12-22 17:10): ПКМ по объекту — меню метки
+[Message:   BepInEx] Chainloader startup complete
+[Info   :  BG Marks] клиент: GameMgr +, GameState +, GameEntity +бой, Card +, UniversalInputManager +; фаза: вне Battlegrounds
+[Info   :  BG Marks] фаза: лобби (было вне Battlegrounds)
+[Info   :  BG Marks] фаза: магазин (было лобби)
+[Info   :  BG Marks] луч: Кок Пирожок [id=98 cardId=BG21_HERO_020 zone=HAND zonePos=2 player=3]/Кок Пирожок [id=98 cardId=BG21_HERO_020 zone=HAND zonePos=2 player=3] [Card] (hits=8, dist=15,78, Main Camera)
+[Info   :  BG Marks] меню метки: Кок Пирожок [id=98 cardId=BG21_HERO_020 zone=HAND zonePos=2 player=3]/Кок Пирожок [id=98 cardId=BG21_HERO_020 zone=HAND zonePos=2 player=3] [Card] ключ c98 (якорь по карте)
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=HAND zonePos=3 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=HAND zonePos=3 player=3] [Card] (hits=8, dist=15,75, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=HAND zonePos=3 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=HAND zonePos=3 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=HAND zonePos=3 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=HAND zonePos=3 player=3] [Card]
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] (hits=6, dist=15,61, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] луч: Протягиватель кабелей [id=407 cardId=BG29_611 zone=PLAY zonePos=1 player=3]/Протягиватель кабелей [id=407 cardId=BG29_611 zone=PLAY zonePos=1 player=3] [Card] (hits=7, dist=18,60, Main Camera)
+[Info   :  BG Marks] меню метки: Протягиватель кабелей [id=407 cardId=BG29_611 zone=PLAY zonePos=1 player=3]/Протягиватель кабелей [id=407 cardId=BG29_611 zone=PLAY zonePos=1 player=3] [Card] ключ c407 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c407 entity=407 type=Card anchor=Протягиватель кабелей [id=407 cardId=BG29_611 zone=PLAY zonePos=1 player=3]/Протягиватель кабелей [id=407 cardId=BG29_611 zone=PLAY zonePos=1 player=3] [Card]
+[Info   :  BG Marks] луч: Баюбот [id=356 cardId=BG26_146 zone=PLAY zonePos=3 player=11]/Баюбот [id=356 cardId=BG26_146 zone=PLAY zonePos=3 player=11] [Card] (hits=10, dist=18,85, Main Camera)
+[Info   :  BG Marks] меню метки: Баюбот [id=356 cardId=BG26_146 zone=PLAY zonePos=3 player=11]/Баюбот [id=356 cardId=BG26_146 zone=PLAY zonePos=3 player=11] [Card] ключ c356 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c356 entity=356 type=Card anchor=Баюбот [id=356 cardId=BG26_146 zone=PLAY zonePos=3 player=11]/Баюбот [id=356 cardId=BG26_146 zone=PLAY zonePos=3 player=11] [Card]
+[Info   :  BG Marks] луч: Протягиватель кабелей [id=354 cardId=BG29_611 zone=PLAY zonePos=2 player=11]/Протягиватель кабелей [id=354 cardId=BG29_611 zone=PLAY zonePos=2 player=11] [Card] (hits=9, dist=18,80, Main Camera)
+[Info   :  BG Marks] меню метки: Протягиватель кабелей [id=354 cardId=BG29_611 zone=PLAY zonePos=2 player=11]/Протягиватель кабелей [id=354 cardId=BG29_611 zone=PLAY zonePos=2 player=11] [Card] ключ c354 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c354 entity=354 type=Card anchor=Протягиватель кабелей [id=354 cardId=BG29_611 zone=PLAY zonePos=2 player=11]/Протягиватель кабелей [id=354 cardId=BG29_611 zone=PLAY zonePos=2 player=11] [Card]
+[Info   :  BG Marks] луч: Трескучий циклон [id=352 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=352 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] (hits=9, dist=18,88, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=352 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=352 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] ключ c352 (якорь по карте)
+[Info   :  BG Marks] луч: Трескучий циклон [id=352 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=352 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] (hits=10, dist=18,87, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=352 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=352 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] ключ c352 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c352 entity=352 type=Card anchor=Трескучий циклон [id=352 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=352 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card]
+[Info   :  BG Marks] луч: Таверна 2-го уровня [id=345 cardId=TB_BaconShopTechUp02_Button zone=PLAY zonePos=0 player=3]/Таверна 2-го уровня [id=345 cardId=TB_BaconShopTechUp02_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,81, Main Camera)
+[Info   :  BG Marks] меню метки: Таверна 2-го уровня [id=345 cardId=TB_BaconShopTechUp02_Button zone=PLAY zonePos=0 player=3]/Таверна 2-го уровня [id=345 cardId=TB_BaconShopTechUp02_Button zone=PLAY zonePos=0 player=3] [Card] ключ c345 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c345 entity=345 type=Card anchor=Таверна 2-го уровня [id=345 cardId=TB_BaconShopTechUp02_Button zone=PLAY zonePos=0 player=3]/Таверна 2-го уровня [id=345 cardId=TB_BaconShopTechUp02_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] (hits=3, dist=18,94, Main Camera)
+[Info   :  BG Marks] меню метки: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] ключ c50 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card]
+[Info   :  BG Marks] луч: Обновление [id=342 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=342 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,77, Main Camera)
+[Info   :  BG Marks] меню метки: Обновление [id=342 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=342 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c342 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c342 entity=342 type=Card anchor=Обновление [id=342 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=342 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Заморозить [id=343 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=343 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,74, Main Camera)
+[Info   :  BG Marks] меню метки: Заморозить [id=343 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=343 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c343 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c343 entity=343 type=Card anchor=Заморозить [id=343 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=343 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,51, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Yes key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] reason=manual
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,50, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,14, Main Camera)
+[Info   :  BG Marks] меню метки: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] ключ c199 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c199 entity=199 type=Card anchor=Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] (hits=5, dist=18,58, Main Camera)
+[Info   :  BG Marks] меню метки: EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] ключ o-172958 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=o-172958 entity=- type=Transform anchor=EndTurnButton(Clone)/EndTurnButton(Clone) [Transform]
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea/DeckActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea/DeckActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea/PassActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark- kind=Yes key=c407 entity=407 type=Card anchor=Протягиватель кабелей [id=407 cardId=BG29_611 zone=PLAY zonePos=1 player=3]/Протягиватель кабелей [id=407 cardId=BG29_611 zone=PLAY zonePos=1 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Yes key=c356 entity=356 type=Card anchor=Баюбот [id=356 cardId=BG26_146 zone=REMOVEDFROMGAME zonePos=0 player=11]/Баюбот [id=356 cardId=BG26_146 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Yes key=c354 entity=354 type=Card anchor=Протягиватель кабелей [id=354 cardId=BG29_611 zone=REMOVEDFROMGAME zonePos=0 player=11]/Протягиватель кабелей [id=354 cardId=BG29_611 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=No key=c352 entity=352 type=Card anchor=Трескучий циклон [id=352 cardId=BGS_119 zone=REMOVEDFROMGAME zonePos=0 player=11]/Трескучий циклон [id=352 cardId=BGS_119 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c345 entity=345 type=Card anchor=Таверна 2-го уровня [id=345 cardId=TB_BaconShopTechUp02_Button zone=REMOVEDFROMGAME zonePos=0 player=3]/Таверна 2-го уровня [id=345 cardId=TB_BaconShopTechUp02_Button zone=REMOVEDFROMGAME zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c342 entity=342 type=Card anchor=Обновление [id=342 cardId=TB_BaconShop_8p_Reroll_Button zone=REMOVEDFROMGAME zonePos=0 player=3]/Обновление [id=342 cardId=TB_BaconShop_8p_Reroll_Button zone=REMOVEDFROMGAME zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c343 entity=343 type=Card anchor=Заморозить [id=343 cardId=TB_BaconShopLockAll_Button zone=REMOVEDFROMGAME zonePos=0 player=3]/Заморозить [id=343 cardId=TB_BaconShopLockAll_Button zone=REMOVEDFROMGAME zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c199 entity=199 type=Card anchor=Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=o-172958 entity=- type=Transform anchor=EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 11
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Corners/TL_Corner/TL_ShopPhase/TL_ShopPhase_Clickables(Clone)/TL_ShopPhase_Clickables(Clone) [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Corners/TL_Corner/TL_ShopPhase/TL_ShopPhase_Clickables(Clone)/TL_ShopPhase_Clickables(Clone) [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] луч: Таверна 2-го уровня [id=582 cardId=TB_BaconShopTechUp02_Button zone=PLAY zonePos=0 player=3]/Таверна 2-го уровня [id=582 cardId=TB_BaconShopTechUp02_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,71, Main Camera)
+[Info   :  BG Marks] меню метки: Таверна 2-го уровня [id=582 cardId=TB_BaconShopTechUp02_Button zone=PLAY zonePos=0 player=3]/Таверна 2-го уровня [id=582 cardId=TB_BaconShopTechUp02_Button zone=PLAY zonePos=0 player=3] [Card] ключ c582 (якорь по карте)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] луч: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] (hits=10, dist=18,87, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] ключ c689 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c689 entity=689 type=Card anchor=Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card]
+[Info   :  BG Marks] луч: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] (hits=9, dist=16,23, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] ключ c689 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Question key=c689 entity=689 type=Card anchor=Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] reason=manual
+[Info   :  BG Marks] луч: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] (hits=10, dist=18,94, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card] ключ c689 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c689 entity=689 type=Card anchor=Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=1 player=11] [Card]
+[Info   :  BG Marks] луч: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] (hits=9, dist=18,87, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] ключ c689 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c689 entity=689 type=Card anchor=Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] was=Question (замена)
+[Info   :  BG Marks] луч: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] (hits=10, dist=18,92, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] ключ c689 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c689 entity=689 type=Card anchor=Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] was=Yes (замена)
+[Info   :  BG Marks] луч: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] (hits=10, dist=18,91, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] ключ c689 (якорь по карте)
+[Info   :  BG Marks] луч: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] (hits=10, dist=18,91, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] ключ c689 (якорь по карте)
+[Info   :  BG Marks] луч: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] (hits=10, dist=18,89, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] ключ c689 (якорь по карте)
+[Info   :  BG Marks] луч: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] (hits=10, dist=18,89, Main Camera)
+[Info   :  BG Marks] меню метки: Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] ключ c689 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c689 entity=689 type=Card anchor=Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=PLAY zonePos=4 player=11] [Card] was=No (замена)
+[Info   :  BG Marks] луч: Укрепление [id=696 cardId=BG28_503 zone=PLAY zonePos=3 player=11]/Укрепление [id=696 cardId=BG28_503 zone=PLAY zonePos=3 player=11] [Card] (hits=9, dist=18,72, Main Camera)
+[Info   :  BG Marks] меню метки: Укрепление [id=696 cardId=BG28_503 zone=PLAY zonePos=3 player=11]/Укрепление [id=696 cardId=BG28_503 zone=PLAY zonePos=3 player=11] [Card] ключ c696 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c696 entity=696 type=Card anchor=Укрепление [id=696 cardId=BG28_503 zone=PLAY zonePos=3 player=11]/Укрепление [id=696 cardId=BG28_503 zone=PLAY zonePos=3 player=11] [Card]
+[Info   :  BG Marks] луч: Баюбот [id=693 cardId=BG26_146 zone=PLAY zonePos=2 player=11]/Баюбот [id=693 cardId=BG26_146 zone=PLAY zonePos=2 player=11] [Card] (hits=9, dist=18,82, Main Camera)
+[Info   :  BG Marks] меню метки: Баюбот [id=693 cardId=BG26_146 zone=PLAY zonePos=2 player=11]/Баюбот [id=693 cardId=BG26_146 zone=PLAY zonePos=2 player=11] [Card] ключ c693 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c693 entity=693 type=Card anchor=Баюбот [id=693 cardId=BG26_146 zone=PLAY zonePos=2 player=11]/Баюбот [id=693 cardId=BG26_146 zone=PLAY zonePos=2 player=11] [Card]
+[Info   :  BG Marks] луч: Протягиватель кабелей [id=691 cardId=BG29_611 zone=PLAY zonePos=1 player=11]/Протягиватель кабелей [id=691 cardId=BG29_611 zone=PLAY zonePos=1 player=11] [Card] (hits=10, dist=18,93, Main Camera)
+[Info   :  BG Marks] меню метки: Протягиватель кабелей [id=691 cardId=BG29_611 zone=PLAY zonePos=1 player=11]/Протягиватель кабелей [id=691 cardId=BG29_611 zone=PLAY zonePos=1 player=11] [Card] ключ c691 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c691 entity=691 type=Card anchor=Протягиватель кабелей [id=691 cardId=BG29_611 zone=PLAY zonePos=1 player=11]/Протягиватель кабелей [id=691 cardId=BG29_611 zone=PLAY zonePos=1 player=11] [Card]
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] луч: Обновление [id=579 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=579 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,88, Main Camera)
+[Info   :  BG Marks] меню метки: Обновление [id=579 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=579 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c579 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c579 entity=579 type=Card anchor=Обновление [id=579 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=579 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] (hits=3, dist=18,32, Main Camera)
+[Info   :  BG Marks] меню метки: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] ключ c50 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card]
+[Info   :  BG Marks] луч: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] (hits=3, dist=19,11, Main Camera)
+[Info   :  BG Marks] меню метки: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] ключ c50 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] reason=manual
+[Info   :  BG Marks] луч: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] (hits=3, dist=19,15, Main Camera)
+[Info   :  BG Marks] меню метки: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] ключ c50 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card]
+[Info   :  BG Marks] луч: Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,73, Main Camera)
+[Info   :  BG Marks] меню метки: Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c580 (якорь по карте)
+[Info   :  BG Marks] луч: Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,75, Main Camera)
+[Info   :  BG Marks] меню метки: Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c580 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c580 entity=580 type=Card anchor=Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea/DeckActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] луч: EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] (hits=5, dist=18,95, Main Camera)
+[Info   :  BG Marks] меню метки: EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] ключ o-172958 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=o-172958 entity=- type=Transform anchor=EndTurnButton(Clone)/EndTurnButton(Clone) [Transform]
+[Info   :  BG Marks] mark- kind=Yes key=c689 entity=689 type=Card anchor=Трескучий циклон [id=689 cardId=BGS_119 zone=REMOVEDFROMGAME zonePos=0 player=11]/Трескучий циклон [id=689 cardId=BGS_119 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Yes key=c696 entity=696 type=Card anchor=Укрепление [id=696 cardId=BG28_503 zone=REMOVEDFROMGAME zonePos=0 player=11]/Укрепление [id=696 cardId=BG28_503 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Yes key=c693 entity=693 type=Card anchor=Баюбот [id=693 cardId=BG26_146 zone=REMOVEDFROMGAME zonePos=0 player=11]/Баюбот [id=693 cardId=BG26_146 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Yes key=c691 entity=691 type=Card anchor=Протягиватель кабелей [id=691 cardId=BG29_611 zone=REMOVEDFROMGAME zonePos=0 player=11]/Протягиватель кабелей [id=691 cardId=BG29_611 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Yes key=c579 entity=579 type=Card anchor=Обновление [id=579 cardId=TB_BaconShop_8p_Reroll_Button zone=REMOVEDFROMGAME zonePos=0 player=3]/Обновление [id=579 cardId=TB_BaconShop_8p_Reroll_Button zone=REMOVEDFROMGAME zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c580 entity=580 type=Card anchor=Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=REMOVEDFROMGAME zonePos=0 player=3]/Заморозить [id=580 cardId=TB_BaconShopLockAll_Button zone=REMOVEDFROMGAME zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=o-172958 entity=- type=Transform anchor=EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 8
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Мелководный мистик [id=994 cardId=BG32_860 zone=PLAY zonePos=3 player=11]/Мелководный мистик [id=994 cardId=BG32_860 zone=PLAY zonePos=3 player=11] [Card] (hits=9, dist=18,79, Main Camera)
+[Info   :  BG Marks] меню метки: Мелководный мистик [id=994 cardId=BG32_860 zone=PLAY zonePos=3 player=11]/Мелководный мистик [id=994 cardId=BG32_860 zone=PLAY zonePos=3 player=11] [Card] ключ c994 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c994 entity=994 type=Card anchor=Мелководный мистик [id=994 cardId=BG32_860 zone=PLAY zonePos=3 player=11]/Мелководный мистик [id=994 cardId=BG32_860 zone=PLAY zonePos=3 player=11] [Card]
+[Info   :  BG Marks] луч: Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card] (hits=9, dist=18,96, Main Camera)
+[Info   :  BG Marks] меню метки: Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card] ключ c992 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c992 entity=992 type=Card anchor=Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card]
+[Info   :  BG Marks] луч: Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11]/Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11] [Card] (hits=9, dist=18,85, Main Camera)
+[Info   :  BG Marks] меню метки: Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11]/Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11] [Card] ключ c996 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c996 entity=996 type=Card anchor=Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11]/Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11] [Card]
+[Info   :  BG Marks] луч: Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11]/Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11] [Card] (hits=9, dist=16,43, Main Camera)
+[Info   :  BG Marks] меню метки: Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11]/Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11] [Card] ключ c996 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Question key=c996 entity=996 type=Card anchor=Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11]/Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11] [Card] reason=manual
+[Info   :  BG Marks] луч: Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11]/Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11] [Card] (hits=9, dist=18,97, Main Camera)
+[Info   :  BG Marks] меню метки: Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11]/Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11] [Card] ключ c999 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c999 entity=999 type=Card anchor=Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11]/Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11] [Card]
+[Info   :  BG Marks] луч: Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11]/Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11] [Card] (hits=10, dist=16,22, Main Camera)
+[Info   :  BG Marks] меню метки: Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11]/Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11] [Card] ключ c999 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Question key=c999 entity=999 type=Card anchor=Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11]/Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11] [Card] reason=manual
+[Info   :  BG Marks] луч: Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11]/Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11] [Card] (hits=10, dist=18,95, Main Camera)
+[Info   :  BG Marks] меню метки: Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11]/Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11] [Card] ключ c999 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c999 entity=999 type=Card anchor=Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11]/Вербовка новобранца [id=999 cardId=BG28_504 zone=PLAY zonePos=5 player=11] [Card]
+[Info   :  BG Marks] луч: Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11]/Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11] [Card] (hits=10, dist=18,88, Main Camera)
+[Info   :  BG Marks] меню метки: Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11]/Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11] [Card] ключ c996 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c996 entity=996 type=Card anchor=Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11]/Ночной джазист [id=996 cardId=BG26_159 zone=PLAY zonePos=4 player=11] [Card]
+[Info   :  BG Marks] луч: Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card] (hits=9, dist=18,87, Main Camera)
+[Info   :  BG Marks] меню метки: Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card] ключ c992 (якорь по карте)
+[Info   :  BG Marks] луч: Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card] (hits=9, dist=18,91, Main Camera)
+[Info   :  BG Marks] меню метки: Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card] ключ c992 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Question key=c992 entity=992 type=Card anchor=Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card] reason=manual
+[Info   :  BG Marks] луч: Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card] (hits=10, dist=18,71, Main Camera)
+[Info   :  BG Marks] меню метки: Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card] ключ c992 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c992 entity=992 type=Card anchor=Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=2 player=11] [Card]
+[Info   :  BG Marks] луч: Беглянка из Трюмных Вод [id=990 cardId=BG36_520 zone=PLAY zonePos=1 player=11]/Беглянка из Трюмных Вод [id=990 cardId=BG36_520 zone=PLAY zonePos=1 player=11] [Card] (hits=10, dist=19,02, Main Camera)
+[Info   :  BG Marks] меню метки: Беглянка из Трюмных Вод [id=990 cardId=BG36_520 zone=PLAY zonePos=1 player=11]/Беглянка из Трюмных Вод [id=990 cardId=BG36_520 zone=PLAY zonePos=1 player=11] [Card] ключ c990 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c990 entity=990 type=Card anchor=Беглянка из Трюмных Вод [id=990 cardId=BG36_520 zone=PLAY zonePos=1 player=11]/Беглянка из Трюмных Вод [id=990 cardId=BG36_520 zone=PLAY zonePos=1 player=11] [Card]
+[Info   :  BG Marks] луч: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,33, Main Camera)
+[Info   :  BG Marks] меню метки: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] ключ c199 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c199 entity=199 type=Card anchor=Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] (hits=5, dist=14,94, Main Camera)
+[Info   :  BG Marks] меню метки: Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] ключ c1079 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c1079 entity=1079 type=Card anchor=Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card]
+[Info   :  BG Marks] mark- kind=Question key=c994 entity=994 type=Card anchor=Мелководный мистик [id=994 cardId=BG32_860 zone=SETASIDE zonePos=0 player=3]/Мелководный мистик [id=994 cardId=BG32_860 zone=SETASIDE zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c999 entity=999 type=Card anchor=Вербовка новобранца [id=999 cardId=BG28_504 zone=REMOVEDFROMGAME zonePos=0 player=11]/Вербовка новобранца [id=999 cardId=BG28_504 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c996 entity=996 type=Card anchor=Ночной джазист [id=996 cardId=BG26_159 zone=REMOVEDFROMGAME zonePos=0 player=11]/Ночной джазист [id=996 cardId=BG26_159 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c992 entity=992 type=Card anchor=Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=1 player=3]/Беглянка из Трюмных Вод [id=992 cardId=BG36_520 zone=PLAY zonePos=1 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c990 entity=990 type=Card anchor=Беглянка из Трюмных Вод [id=990 cardId=BG36_520 zone=REMOVEDFROMGAME zonePos=0 player=11]/Беглянка из Трюмных Вод [id=990 cardId=BG36_520 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c199 entity=199 type=Card anchor=Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c1079 entity=1079 type=Card anchor=Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 7
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Таверна 3-го уровня [id=1320 cardId=TB_BaconShopTechUp03_Button zone=PLAY zonePos=0 player=3]/Таверна 3-го уровня [id=1320 cardId=TB_BaconShopTechUp03_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,74, Main Camera)
+[Info   :  BG Marks] меню метки: Таверна 3-го уровня [id=1320 cardId=TB_BaconShopTechUp03_Button zone=PLAY zonePos=0 player=3]/Таверна 3-го уровня [id=1320 cardId=TB_BaconShopTechUp03_Button zone=PLAY zonePos=0 player=3] [Card] ключ c1320 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c1320 entity=1320 type=Card anchor=Таверна 3-го уровня [id=1320 cardId=TB_BaconShopTechUp03_Button zone=PLAY zonePos=0 player=3]/Таверна 3-го уровня [id=1320 cardId=TB_BaconShopTechUp03_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Обновление [id=1317 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=1317 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,79, Main Camera)
+[Info   :  BG Marks] меню метки: Обновление [id=1317 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=1317 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c1317 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c1317 entity=1317 type=Card anchor=Обновление [id=1317 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=1317 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] mark- kind=Question key=c1320 entity=1320 type=Card anchor=Таверна 3-го уровня [id=1320 cardId=TB_BaconShopTechUp03_Button zone=SETASIDE zonePos=0 player=3]/Таверна 3-го уровня [id=1320 cardId=TB_BaconShopTechUp03_Button zone=SETASIDE zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c1317 entity=1317 type=Card anchor=Обновление [id=1317 cardId=TB_BaconShop_8p_Reroll_Button zone=REMOVEDFROMGAME zonePos=0 player=3]/Обновление [id=1317 cardId=TB_BaconShop_8p_Reroll_Button zone=REMOVEDFROMGAME zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 2
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Буйный элементаль огня [id=1963 cardId=BGS_126 zone=PLAY zonePos=1 player=11]/Буйный элементаль огня [id=1963 cardId=BGS_126 zone=PLAY zonePos=1 player=11] [Card] (hits=9, dist=19,09, Main Camera)
+[Info   :  BG Marks] меню метки: Буйный элементаль огня [id=1963 cardId=BGS_126 zone=PLAY zonePos=1 player=11]/Буйный элементаль огня [id=1963 cardId=BGS_126 zone=PLAY zonePos=1 player=11] [Card] ключ c1963 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c1963 entity=1963 type=Card anchor=Буйный элементаль огня [id=1963 cardId=BGS_126 zone=PLAY zonePos=1 player=11]/Буйный элементаль огня [id=1963 cardId=BGS_126 zone=PLAY zonePos=1 player=11] [Card]
+[Info   :  BG Marks] луч: Напористый торгаш [id=2051 cardId=BG37_031 zone=PLAY zonePos=3 player=3]/Напористый торгаш [id=2051 cardId=BG37_031 zone=PLAY zonePos=3 player=3] [Card] (hits=7, dist=18,60, Main Camera)
+[Info   :  BG Marks] меню метки: Напористый торгаш [id=2051 cardId=BG37_031 zone=PLAY zonePos=3 player=3]/Напористый торгаш [id=2051 cardId=BG37_031 zone=PLAY zonePos=3 player=3] [Card] ключ c2051 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c2051 entity=2051 type=Card anchor=Напористый торгаш [id=2051 cardId=BG37_031 zone=PLAY zonePos=3 player=3]/Напористый торгаш [id=2051 cardId=BG37_031 zone=PLAY zonePos=3 player=3] [Card]
+[Info   :  BG Marks] луч: Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] (hits=6, dist=14,95, Main Camera)
+[Info   :  BG Marks] меню метки: Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] ключ c1079 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c1079 entity=1079 type=Card anchor=Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card]
+[Info   :  BG Marks] луч: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] (hits=4, dist=18,22, Main Camera)
+[Info   :  BG Marks] меню метки: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] ключ c50 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card]
+[Info   :  BG Marks] луч: Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,63, Main Camera)
+[Info   :  BG Marks] меню метки: Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c1834 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c1834 entity=1834 type=Card anchor=Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,69, Main Camera)
+[Info   :  BG Marks] меню метки: Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c1834 (якорь по карте)
+[Info   :  BG Marks] луч: Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,74, Main Camera)
+[Info   :  BG Marks] меню метки: Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c1834 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Question key=c1834 entity=1834 type=Card anchor=Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=1834 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] reason=manual
+[Info   :  BG Marks] mark- kind=Question key=c1963 entity=1963 type=Card anchor=Буйный элементаль огня [id=1963 cardId=BGS_126 zone=PLAY zonePos=1 player=3]/Буйный элементаль огня [id=1963 cardId=BGS_126 zone=PLAY zonePos=1 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c2051 entity=2051 type=Card anchor=Напористый торгаш [id=2051 cardId=BG37_031 zone=PLAY zonePos=3 player=3]/Напористый торгаш [id=2051 cardId=BG37_031 zone=PLAY zonePos=3 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c1079 entity=1079 type=Card anchor=Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 4
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Хрономальная наставница клана [id=2533 cardId=BG37_Giant_891 zone=SETASIDE zonePos=0 player=3]/Хрономальная наставница клана [id=2533 cardId=BG37_Giant_891 zone=SETASIDE zonePos=0 player=3] [Card] (hits=10, dist=19,05, Main Camera)
+[Info   :  BG Marks] меню метки: Хрономальная наставница клана [id=2533 cardId=BG37_Giant_891 zone=SETASIDE zonePos=0 player=3]/Хрономальная наставница клана [id=2533 cardId=BG37_Giant_891 zone=SETASIDE zonePos=0 player=3] [Card] ключ c2533 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c2533 entity=2533 type=Card anchor=Хрономальная наставница клана [id=2533 cardId=BG37_Giant_891 zone=SETASIDE zonePos=0 player=3]/Хрономальная наставница клана [id=2533 cardId=BG37_Giant_891 zone=SETASIDE zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Хрономальный конторсионист [id=2534 cardId=BG37_Giant_806 zone=SETASIDE zonePos=0 player=3]/Хрономальный конторсионист [id=2534 cardId=BG37_Giant_806 zone=SETASIDE zonePos=0 player=3] [Card] (hits=9, dist=18,82, Main Camera)
+[Info   :  BG Marks] меню метки: Хрономальный конторсионист [id=2534 cardId=BG37_Giant_806 zone=SETASIDE zonePos=0 player=3]/Хрономальный конторсионист [id=2534 cardId=BG37_Giant_806 zone=SETASIDE zonePos=0 player=3] [Card] ключ c2534 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c2534 entity=2534 type=Card anchor=Хрономальный конторсионист [id=2534 cardId=BG37_Giant_806 zone=SETASIDE zonePos=0 player=3]/Хрономальный конторсионист [id=2534 cardId=BG37_Giant_806 zone=SETASIDE zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Хрономальная инвестиция [id=2535 cardId=BG34_Treasure_300 zone=SETASIDE zonePos=0 player=3]/Хрономальная инвестиция [id=2535 cardId=BG34_Treasure_300 zone=SETASIDE zonePos=0 player=3] [Card] (hits=9, dist=18,69, Main Camera)
+[Info   :  BG Marks] меню метки: Хрономальная инвестиция [id=2535 cardId=BG34_Treasure_300 zone=SETASIDE zonePos=0 player=3]/Хрономальная инвестиция [id=2535 cardId=BG34_Treasure_300 zone=SETASIDE zonePos=0 player=3] [Card] ключ c2535 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c2535 entity=2535 type=Card anchor=Хрономальная инвестиция [id=2535 cardId=BG34_Treasure_300 zone=SETASIDE zonePos=0 player=3]/Хрономальная инвестиция [id=2535 cardId=BG34_Treasure_300 zone=SETASIDE zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Хрономальный музыкант [id=2536 cardId=BG34_Giant_001 zone=SETASIDE zonePos=0 player=3]/Хрономальный музыкант [id=2536 cardId=BG34_Giant_001 zone=SETASIDE zonePos=0 player=3] [Card] (hits=9, dist=18,88, Main Camera)
+[Info   :  BG Marks] меню метки: Хрономальный музыкант [id=2536 cardId=BG34_Giant_001 zone=SETASIDE zonePos=0 player=3]/Хрономальный музыкант [id=2536 cardId=BG34_Giant_001 zone=SETASIDE zonePos=0 player=3] [Card] ключ c2536 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c2536 entity=2536 type=Card anchor=Хрономальный музыкант [id=2536 cardId=BG34_Giant_001 zone=SETASIDE zonePos=0 player=3]/Хрономальный музыкант [id=2536 cardId=BG34_Giant_001 zone=SETASIDE zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Сила Гаффа [id=2537 cardId=BG34_HeroPowerSpell_015 zone=SETASIDE zonePos=0 player=3]/Сила Гаффа [id=2537 cardId=BG34_HeroPowerSpell_015 zone=SETASIDE zonePos=0 player=3] [Card] (hits=9, dist=18,96, Main Camera)
+[Info   :  BG Marks] меню метки: Сила Гаффа [id=2537 cardId=BG34_HeroPowerSpell_015 zone=SETASIDE zonePos=0 player=3]/Сила Гаффа [id=2537 cardId=BG34_HeroPowerSpell_015 zone=SETASIDE zonePos=0 player=3] [Card] ключ c2537 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c2537 entity=2537 type=Card anchor=Сила Гаффа [id=2537 cardId=BG34_HeroPowerSpell_015 zone=SETASIDE zonePos=0 player=3]/Сила Гаффа [id=2537 cardId=BG34_HeroPowerSpell_015 zone=SETASIDE zonePos=0 player=3] [Card]
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] луч: EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] (hits=4, dist=18,68, Main Camera)
+[Info   :  BG Marks] меню метки: EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] ключ o-172958 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=o-172958 entity=- type=Transform anchor=EndTurnButton(Clone)/EndTurnButton(Clone) [Transform]
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea/DeckActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea/DeckActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] луч: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,18, Main Camera)
+[Info   :  BG Marks] меню метки: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] ключ c199 (якорь по карте)
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,52, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] луч: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] (hits=5, dist=18,17, Main Camera)
+[Info   :  BG Marks] меню метки: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] ключ c199 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c199 entity=199 type=Card anchor=Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,52, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] луч: Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] (hits=6, dist=14,97, Main Camera)
+[Info   :  BG Marks] меню метки: Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] ключ c1079 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c1079 entity=1079 type=Card anchor=Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card]
+[Info   :  BG Marks] луч: Обновление [id=2471 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=2471 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,75, Main Camera)
+[Info   :  BG Marks] меню метки: Обновление [id=2471 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=2471 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c2471 (якорь по карте)
+[Info   :  BG Marks] луч: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] (hits=3, dist=19,07, Main Camera)
+[Info   :  BG Marks] меню метки: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] ключ c50 (якорь по карте)
+[Info   :  BG Marks] луч: Таверна 4-го уровня [id=2474 cardId=TB_BaconShopTechUp04_Button zone=PLAY zonePos=0 player=3]/Таверна 4-го уровня [id=2474 cardId=TB_BaconShopTechUp04_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,92, Main Camera)
+[Info   :  BG Marks] меню метки: Таверна 4-го уровня [id=2474 cardId=TB_BaconShopTechUp04_Button zone=PLAY zonePos=0 player=3]/Таверна 4-го уровня [id=2474 cardId=TB_BaconShopTechUp04_Button zone=PLAY zonePos=0 player=3] [Card] ключ c2474 (якорь по карте)
+[Info   :  BG Marks] луч: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] (hits=3, dist=19,09, Main Camera)
+[Info   :  BG Marks] меню метки: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] ключ c50 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card]
+[Info   :  BG Marks] луч: Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,70, Main Camera)
+[Info   :  BG Marks] меню метки: Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c2472 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c2472 entity=2472 type=Card anchor=Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,71, Main Camera)
+[Info   :  BG Marks] меню метки: Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c2472 (якорь по карте)
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,51, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] луч: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,21, Main Camera)
+[Info   :  BG Marks] меню метки: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] ключ c199 (якорь по карте)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,52, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Question key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] reason=manual
+[Info   :  BG Marks] луч: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,19, Main Camera)
+[Info   :  BG Marks] меню метки: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] ключ c199 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Question key=c199 entity=199 type=Card anchor=Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] reason=manual
+[Info   :  BG Marks] луч: Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] (hits=5, dist=14,94, Main Camera)
+[Info   :  BG Marks] меню метки: Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] ключ c1079 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Question key=c1079 entity=1079 type=Card anchor=Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3]/Сейф [id=1079 cardId=BG36_520t zone=HAND zonePos=1 player=3] [Card] reason=manual
+[Info   :  BG Marks] mark- kind=Question key=c2533 entity=2533 type=Card anchor=Хрономальная наставница клана [id=2533 cardId=BG37_Giant_891 zone=SETASIDE zonePos=0 player=3]/Хрономальная наставница клана [id=2533 cardId=BG37_Giant_891 zone=SETASIDE zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c2534 entity=2534 type=Card anchor=Хрономальный конторсионист [id=2534 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3]/Хрономальный конторсионист [id=2534 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c2535 entity=2535 type=Card anchor=Хрономальная инвестиция [id=2535 cardId=BG34_Treasure_300 zone=SETASIDE zonePos=0 player=3]/Хрономальная инвестиция [id=2535 cardId=BG34_Treasure_300 zone=SETASIDE zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c2536 entity=2536 type=Card anchor=Хрономальный музыкант [id=2536 cardId=BG34_Giant_001 zone=SETASIDE zonePos=0 player=3]/Хрономальный музыкант [id=2536 cardId=BG34_Giant_001 zone=SETASIDE zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c2537 entity=2537 type=Card anchor=Сила Гаффа [id=2537 cardId=BG34_HeroPowerSpell_015 zone=SETASIDE zonePos=0 player=3]/Сила Гаффа [id=2537 cardId=BG34_HeroPowerSpell_015 zone=SETASIDE zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=o-172958 entity=- type=Transform anchor=EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c2472 entity=2472 type=Card anchor=Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=REMOVEDFROMGAME zonePos=0 player=3]/Заморозить [id=2472 cardId=TB_BaconShopLockAll_Button zone=REMOVEDFROMGAME zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 8
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] (hits=5, dist=18,54, Main Camera)
+[Info   :  BG Marks] меню метки: EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] ключ o-172958 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=o-172958 entity=- type=Transform anchor=EndTurnButton(Clone)/EndTurnButton(Clone) [Transform]
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,53, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea/PassActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] луч: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] (hits=3, dist=19,25, Main Camera)
+[Info   :  BG Marks] меню метки: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] ключ c50 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card]
+[Info   :  BG Marks] mark- kind=Question key=o-172958 entity=- type=Transform anchor=EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 3
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Слияние-привратник [id=5867 cardId=BG36_640 zone=PLAY zonePos=7 player=3]/Слияние-привратник [id=5867 cardId=BG36_640 zone=PLAY zonePos=7 player=3] [Card] (hits=7, dist=19,07, Main Camera)
+[Info   :  BG Marks] меню метки: Слияние-привратник [id=5867 cardId=BG36_640 zone=PLAY zonePos=7 player=3]/Слияние-привратник [id=5867 cardId=BG36_640 zone=PLAY zonePos=7 player=3] [Card] ключ c5867 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c5867 entity=5867 type=Card anchor=Слияние-привратник [id=5867 cardId=BG36_640 zone=PLAY zonePos=7 player=3]/Слияние-привратник [id=5867 cardId=BG36_640 zone=PLAY zonePos=7 player=3] [Card]
+[Info   :  BG Marks] луч: EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] (hits=5, dist=18,52, Main Camera)
+[Info   :  BG Marks] меню метки: EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] ключ o-172958 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=o-172958 entity=- type=Transform anchor=EndTurnButton(Clone)/EndTurnButton(Clone) [Transform]
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea/DeckActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea/DeckActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] луч: Таверна 6-го уровня [id=6959 cardId=TB_BaconShopTechUp06_Button zone=PLAY zonePos=0 player=3]/Таверна 6-го уровня [id=6959 cardId=TB_BaconShopTechUp06_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,76, Main Camera)
+[Info   :  BG Marks] меню метки: Таверна 6-го уровня [id=6959 cardId=TB_BaconShopTechUp06_Button zone=PLAY zonePos=0 player=3]/Таверна 6-го уровня [id=6959 cardId=TB_BaconShopTechUp06_Button zone=PLAY zonePos=0 player=3] [Card] ключ c6959 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c6959 entity=6959 type=Card anchor=Таверна 6-го уровня [id=6959 cardId=TB_BaconShopTechUp06_Button zone=PLAY zonePos=0 player=3]/Таверна 6-го уровня [id=6959 cardId=TB_BaconShopTechUp06_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] (hits=3, dist=19,03, Main Camera)
+[Info   :  BG Marks] меню метки: Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] ключ c50 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card]
+[Info   :  BG Marks] луч: Обновление [id=6798 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=6798 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,82, Main Camera)
+[Info   :  BG Marks] меню метки: Обновление [id=6798 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=6798 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c6798 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c6798 entity=6798 type=Card anchor=Обновление [id=6798 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3]/Обновление [id=6798 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Заморозить [id=6799 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=6799 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,73, Main Camera)
+[Info   :  BG Marks] меню метки: Заморозить [id=6799 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3]/Заморозить [id=6799 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=3] [Card] ключ c6799 (якорь по карте)
+[Info   :  BG Marks] луч: Блестящее кольцо [id=7348 cardId=BG28_168 zone=PLAY zonePos=6 player=11]/Блестящее кольцо [id=7348 cardId=BG28_168 zone=PLAY zonePos=6 player=11] [Card] (hits=10, dist=19,10, Main Camera)
+[Info   :  BG Marks] меню метки: Блестящее кольцо [id=7348 cardId=BG28_168 zone=PLAY zonePos=6 player=11]/Блестящее кольцо [id=7348 cardId=BG28_168 zone=PLAY zonePos=6 player=11] [Card] ключ c7348 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c7348 entity=7348 type=Card anchor=Блестящее кольцо [id=7348 cardId=BG28_168 zone=PLAY zonePos=6 player=11]/Блестящее кольцо [id=7348 cardId=BG28_168 zone=PLAY zonePos=6 player=11] [Card]
+[Info   :  BG Marks] луч: Продажементаль [id=7349 cardId=BGS_115 zone=PLAY zonePos=5 player=11]/Продажементаль [id=7349 cardId=BGS_115 zone=PLAY zonePos=5 player=11] [Card] (hits=9, dist=18,98, Main Camera)
+[Info   :  BG Marks] меню метки: Продажементаль [id=7349 cardId=BGS_115 zone=PLAY zonePos=5 player=11]/Продажементаль [id=7349 cardId=BGS_115 zone=PLAY zonePos=5 player=11] [Card] ключ c7349 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c7349 entity=7349 type=Card anchor=Продажементаль [id=7349 cardId=BGS_115 zone=PLAY zonePos=5 player=11]/Продажементаль [id=7349 cardId=BGS_115 zone=PLAY zonePos=5 player=11] [Card]
+[Info   :  BG Marks] луч: Творец обманок [id=7350 cardId=BG36_354 zone=PLAY zonePos=4 player=11]/Творец обманок [id=7350 cardId=BG36_354 zone=PLAY zonePos=4 player=11] [Card] (hits=9, dist=18,78, Main Camera)
+[Info   :  BG Marks] меню метки: Творец обманок [id=7350 cardId=BG36_354 zone=PLAY zonePos=4 player=11]/Творец обманок [id=7350 cardId=BG36_354 zone=PLAY zonePos=4 player=11] [Card] ключ c7350 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c7350 entity=7350 type=Card anchor=Творец обманок [id=7350 cardId=BG36_354 zone=PLAY zonePos=4 player=11]/Творец обманок [id=7350 cardId=BG36_354 zone=PLAY zonePos=4 player=11] [Card]
+[Info   :  BG Marks] луч: Амбициозный новобранец [id=7351 cardId=BG37_864 zone=PLAY zonePos=3 player=11]/Амбициозный новобранец [id=7351 cardId=BG37_864 zone=PLAY zonePos=3 player=11] [Card] (hits=10, dist=18,80, Main Camera)
+[Info   :  BG Marks] меню метки: Амбициозный новобранец [id=7351 cardId=BG37_864 zone=PLAY zonePos=3 player=11]/Амбициозный новобранец [id=7351 cardId=BG37_864 zone=PLAY zonePos=3 player=11] [Card] ключ c7351 (якорь по карте)
+[Info   :  BG Marks] луч: Хладометатель [id=7352 cardId=BG31_818 zone=PLAY zonePos=2 player=11]/Хладометатель [id=7352 cardId=BG31_818 zone=PLAY zonePos=2 player=11] [Card] (hits=10, dist=18,93, Main Camera)
+[Info   :  BG Marks] меню метки: Хладометатель [id=7352 cardId=BG31_818 zone=PLAY zonePos=2 player=11]/Хладометатель [id=7352 cardId=BG31_818 zone=PLAY zonePos=2 player=11] [Card] ключ c7352 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c7352 entity=7352 type=Card anchor=Хладометатель [id=7352 cardId=BG31_818 zone=PLAY zonePos=2 player=11]/Хладометатель [id=7352 cardId=BG31_818 zone=PLAY zonePos=2 player=11] [Card]
+[Info   :  BG Marks] луч: Амбициозный новобранец [id=7351 cardId=BG37_864 zone=PLAY zonePos=3 player=11]/Амбициозный новобранец [id=7351 cardId=BG37_864 zone=PLAY zonePos=3 player=11] [Card] (hits=11, dist=18,82, Main Camera)
+[Info   :  BG Marks] меню метки: Амбициозный новобранец [id=7351 cardId=BG37_864 zone=PLAY zonePos=3 player=11]/Амбициозный новобранец [id=7351 cardId=BG37_864 zone=PLAY zonePos=3 player=11] [Card] ключ c7351 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c7351 entity=7351 type=Card anchor=Амбициозный новобранец [id=7351 cardId=BG37_864 zone=PLAY zonePos=3 player=11]/Амбициозный новобранец [id=7351 cardId=BG37_864 zone=PLAY zonePos=3 player=11] [Card]
+[Info   :  BG Marks] луч: Исследователь рифов [id=7353 cardId=BG23_016 zone=PLAY zonePos=1 player=11]/Исследователь рифов [id=7353 cardId=BG23_016 zone=PLAY zonePos=1 player=11] [Card] (hits=9, dist=19,24, Main Camera)
+[Info   :  BG Marks] меню метки: Исследователь рифов [id=7353 cardId=BG23_016 zone=PLAY zonePos=1 player=11]/Исследователь рифов [id=7353 cardId=BG23_016 zone=PLAY zonePos=1 player=11] [Card] ключ c7353 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c7353 entity=7353 type=Card anchor=Исследователь рифов [id=7353 cardId=BG23_016 zone=PLAY zonePos=1 player=11]/Исследователь рифов [id=7353 cardId=BG23_016 zone=PLAY zonePos=1 player=11] [Card]
+[Info   :  BG Marks] луч: Хрономальный рыцарь грома [id=6861 cardId=BG37_Giant_830 zone=PLAY zonePos=2 player=3]/Хрономальный рыцарь грома [id=6861 cardId=BG37_Giant_830 zone=PLAY zonePos=2 player=3] [Card] (hits=7, dist=18,87, Main Camera)
+[Info   :  BG Marks] меню метки: Хрономальный рыцарь грома [id=6861 cardId=BG37_Giant_830 zone=PLAY zonePos=2 player=3]/Хрономальный рыцарь грома [id=6861 cardId=BG37_Giant_830 zone=PLAY zonePos=2 player=3] [Card] ключ c6861 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c6861 entity=6861 type=Card anchor=Хрономальный рыцарь грома [id=6861 cardId=BG37_Giant_830 zone=PLAY zonePos=2 player=3]/Хрономальный рыцарь грома [id=6861 cardId=BG37_Giant_830 zone=PLAY zonePos=2 player=3] [Card]
+[Info   :  BG Marks] луч: Бесстрашная авантюристка [id=5865 cardId=BG37_035 zone=PLAY zonePos=3 player=3]/Бесстрашная авантюристка [id=5865 cardId=BG37_035 zone=PLAY zonePos=3 player=3] [Card] (hits=8, dist=18,66, Main Camera)
+[Info   :  BG Marks] меню метки: Бесстрашная авантюристка [id=5865 cardId=BG37_035 zone=PLAY zonePos=3 player=3]/Бесстрашная авантюристка [id=5865 cardId=BG37_035 zone=PLAY zonePos=3 player=3] [Card] ключ c5865 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c5865 entity=5865 type=Card anchor=Бесстрашная авантюристка [id=5865 cardId=BG37_035 zone=PLAY zonePos=3 player=3]/Бесстрашная авантюристка [id=5865 cardId=BG37_035 zone=PLAY zonePos=3 player=3] [Card]
+[Info   :  BG Marks] луч: Пламенный каратель [id=5870 cardId=BG34_500_G zone=PLAY zonePos=4 player=3]/Пламенный каратель [id=5870 cardId=BG34_500_G zone=PLAY zonePos=4 player=3] [Card] (hits=8, dist=18,60, Main Camera)
+[Info   :  BG Marks] меню метки: Пламенный каратель [id=5870 cardId=BG34_500_G zone=PLAY zonePos=4 player=3]/Пламенный каратель [id=5870 cardId=BG34_500_G zone=PLAY zonePos=4 player=3] [Card] ключ c5870 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c5870 entity=5870 type=Card anchor=Пламенный каратель [id=5870 cardId=BG34_500_G zone=PLAY zonePos=4 player=3]/Пламенный каратель [id=5870 cardId=BG34_500_G zone=PLAY zonePos=4 player=3] [Card]
+[Info   :  BG Marks] луч: Протягиватель кабелей [id=5876 cardId=BG29_611 zone=PLAY zonePos=5 player=3]/Протягиватель кабелей [id=5876 cardId=BG29_611 zone=PLAY zonePos=5 player=3] [Card] (hits=8, dist=18,65, Main Camera)
+[Info   :  BG Marks] меню метки: Протягиватель кабелей [id=5876 cardId=BG29_611 zone=PLAY zonePos=5 player=3]/Протягиватель кабелей [id=5876 cardId=BG29_611 zone=PLAY zonePos=5 player=3] [Card] ключ c5876 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c5876 entity=5876 type=Card anchor=Протягиватель кабелей [id=5876 cardId=BG29_611 zone=PLAY zonePos=5 player=3]/Протягиватель кабелей [id=5876 cardId=BG29_611 zone=PLAY zonePos=5 player=3] [Card]
+[Info   :  BG Marks] луч: Эклектичный музыкант [id=7027 cardId=BG37_318 zone=PLAY zonePos=6 player=3]/Эклектичный музыкант [id=7027 cardId=BG37_318 zone=PLAY zonePos=6 player=3] [Card] (hits=8, dist=18,85, Main Camera)
+[Info   :  BG Marks] меню метки: Эклектичный музыкант [id=7027 cardId=BG37_318 zone=PLAY zonePos=6 player=3]/Эклектичный музыкант [id=7027 cardId=BG37_318 zone=PLAY zonePos=6 player=3] [Card] ключ c7027 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c7027 entity=7027 type=Card anchor=Эклектичный музыкант [id=7027 cardId=BG37_318 zone=PLAY zonePos=6 player=3]/Эклектичный музыкант [id=7027 cardId=BG37_318 zone=PLAY zonePos=6 player=3] [Card]
+[Info   :  BG Marks] луч: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,24, Main Camera)
+[Info   :  BG Marks] меню метки: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] ключ c199 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c199 entity=199 type=Card anchor=Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,53, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea/PassActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea/DeckActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea/DeckActionArea [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] луч: Хрономальный конторсионист [id=5859 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3]/Хрономальный конторсионист [id=5859 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3] [Card] (hits=7, dist=19,16, Main Camera)
+[Info   :  BG Marks] меню метки: Хрономальный конторсионист [id=5859 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3]/Хрономальный конторсионист [id=5859 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3] [Card] ключ c5859 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c5859 entity=5859 type=Card anchor=Хрономальный конторсионист [id=5859 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3]/Хрономальный конторсионист [id=5859 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3] [Card]
+[Info   :  BG Marks] mark- kind=Question key=c7351 entity=7351 type=? anchor=null reason=object
+[Info   :  BG Marks] mark- kind=Question key=c5867 entity=5867 type=Card anchor=Слияние-привратник [id=5867 cardId=BG36_640 zone=PLAY zonePos=7 player=3]/Слияние-привратник [id=5867 cardId=BG36_640 zone=PLAY zonePos=7 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=o-172958 entity=- type=Transform anchor=EndTurnButton(Clone)/EndTurnButton(Clone) [Transform] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c6959 entity=6959 type=Card anchor=Таверна 6-го уровня [id=6959 cardId=TB_BaconShopTechUp06_Button zone=REMOVEDFROMGAME zonePos=0 player=3]/Таверна 6-го уровня [id=6959 cardId=TB_BaconShopTechUp06_Button zone=REMOVEDFROMGAME zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c50 entity=50 type=Card anchor=Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11]/Бармен Боб [id=50 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c6798 entity=6798 type=Card anchor=Обновление [id=6798 cardId=TB_BaconShop_8p_Reroll_Button zone=REMOVEDFROMGAME zonePos=0 player=3]/Обновление [id=6798 cardId=TB_BaconShop_8p_Reroll_Button zone=REMOVEDFROMGAME zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c7348 entity=7348 type=Card anchor=Блестящее кольцо [id=7348 cardId=BG28_168 zone=REMOVEDFROMGAME zonePos=0 player=11]/Блестящее кольцо [id=7348 cardId=BG28_168 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c7349 entity=7349 type=Card anchor=Продажементаль [id=7349 cardId=BGS_115 zone=REMOVEDFROMGAME zonePos=0 player=11]/Продажементаль [id=7349 cardId=BGS_115 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c7350 entity=7350 type=Card anchor=Творец обманок [id=7350 cardId=BG36_354 zone=REMOVEDFROMGAME zonePos=0 player=11]/Творец обманок [id=7350 cardId=BG36_354 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c7352 entity=7352 type=Card anchor=Хладометатель [id=7352 cardId=BG31_818 zone=REMOVEDFROMGAME zonePos=0 player=11]/Хладометатель [id=7352 cardId=BG31_818 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Yes key=c7353 entity=7353 type=Card anchor=Исследователь рифов [id=7353 cardId=BG23_016 zone=REMOVEDFROMGAME zonePos=0 player=11]/Исследователь рифов [id=7353 cardId=BG23_016 zone=REMOVEDFROMGAME zonePos=0 player=11] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=No key=c6861 entity=6861 type=Card anchor=Хрономальный рыцарь грома [id=6861 cardId=BG37_Giant_830 zone=PLAY zonePos=2 player=3]/Хрономальный рыцарь грома [id=6861 cardId=BG37_Giant_830 zone=PLAY zonePos=2 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=No key=c5865 entity=5865 type=Card anchor=Бесстрашная авантюристка [id=5865 cardId=BG37_035 zone=PLAY zonePos=3 player=3]/Бесстрашная авантюристка [id=5865 cardId=BG37_035 zone=PLAY zonePos=3 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=No key=c5870 entity=5870 type=Card anchor=Пламенный каратель [id=5870 cardId=BG34_500_G zone=PLAY zonePos=4 player=3]/Пламенный каратель [id=5870 cardId=BG34_500_G zone=PLAY zonePos=4 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=No key=c5876 entity=5876 type=Card anchor=Протягиватель кабелей [id=5876 cardId=BG29_611 zone=PLAY zonePos=5 player=3]/Протягиватель кабелей [id=5876 cardId=BG29_611 zone=PLAY zonePos=5 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=No key=c7027 entity=7027 type=Card anchor=Эклектичный музыкант [id=7027 cardId=BG37_318 zone=PLAY zonePos=6 player=3]/Эклектичный музыкант [id=7027 cardId=BG37_318 zone=PLAY zonePos=6 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c199 entity=199 type=Card anchor=Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Question key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Yes key=c5859 entity=5859 type=Card anchor=Хрономальный конторсионист [id=5859 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3]/Хрономальный конторсионист [id=5859 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 18
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] (hits=4, dist=18,56, Main Camera)
+[Info   :  BG Marks] меню метки: Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] ключ c97 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card]
+[Info   :  BG Marks] луч: Бесстрашная авантюристка [id=10406 cardId=BG37_035 zone=PLAY zonePos=3 player=3]/Бесстрашная авантюристка [id=10406 cardId=BG37_035 zone=PLAY zonePos=3 player=3] [Card] (hits=7, dist=18,69, Main Camera)
+[Info   :  BG Marks] меню метки: Бесстрашная авантюристка [id=10406 cardId=BG37_035 zone=PLAY zonePos=3 player=3]/Бесстрашная авантюристка [id=10406 cardId=BG37_035 zone=PLAY zonePos=3 player=3] [Card] ключ c10406 (якорь по карте)
+[Info   :  BG Marks] луч: Хрономальный конторсионист [id=10391 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3]/Хрономальный конторсионист [id=10391 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3] [Card] (hits=7, dist=19,10, Main Camera)
+[Info   :  BG Marks] меню метки: Хрономальный конторсионист [id=10391 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3]/Хрономальный конторсионист [id=10391 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3] [Card] ключ c10391 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c10391 entity=10391 type=Card anchor=Хрономальный конторсионист [id=10391 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3]/Хрономальный конторсионист [id=10391 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3] [Card]
+[Info   :  BG Marks] mark- kind=No key=c97 entity=97 type=Card anchor=Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3]/Главарь Ванесса [id=97 cardId=BG37_HERO_300 zone=PLAY zonePos=0 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=No key=c10391 entity=10391 type=Card anchor=Хрономальный конторсионист [id=10391 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3]/Хрономальный конторсионист [id=10391 cardId=BG37_Giant_806 zone=PLAY zonePos=1 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 2
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane/DragPlane [Transform] (Main Camera)
+[Info   :  BG Marks] луч: Бесстрашная авантюристка [id=16628 cardId=BG37_035 zone=PLAY zonePos=3 player=3]/Бесстрашная авантюристка [id=16628 cardId=BG37_035 zone=PLAY zonePos=3 player=3] [Card] (hits=7, dist=18,32, Main Camera)
+[Info   :  BG Marks] меню метки: Бесстрашная авантюристка [id=16628 cardId=BG37_035 zone=PLAY zonePos=3 player=3]/Бесстрашная авантюристка [id=16628 cardId=BG37_035 zone=PLAY zonePos=3 player=3] [Card] ключ c16628 (якорь по карте)
+[Info   :  BG Marks] луч: Пламенный каратель [id=16631 cardId=BG34_500_G zone=PLAY zonePos=4 player=3]/Пламенный каратель [id=16631 cardId=BG34_500_G zone=PLAY zonePos=4 player=3] [Card] (hits=8, dist=18,63, Main Camera)
+[Info   :  BG Marks] меню метки: Пламенный каратель [id=16631 cardId=BG34_500_G zone=PLAY zonePos=4 player=3]/Пламенный каратель [id=16631 cardId=BG34_500_G zone=PLAY zonePos=4 player=3] [Card] ключ c16631 (якорь по карте)
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Пламенный каратель [id=18006 cardId=BG34_500_G zone=PLAY zonePos=4 player=3]/Пламенный каратель [id=18006 cardId=BG34_500_G zone=PLAY zonePos=4 player=3] [Card] (hits=7, dist=18,61, Main Camera)
+[Info   :  BG Marks] меню метки: Пламенный каратель [id=18006 cardId=BG34_500_G zone=PLAY zonePos=4 player=3]/Пламенный каратель [id=18006 cardId=BG34_500_G zone=PLAY zonePos=4 player=3] [Card] ключ c18006 (якорь по карте)
+[Info   :  BG Marks] луч: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] (hits=3, dist=18,40, Main Camera)
+[Info   :  BG Marks] меню метки: Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3]/Стратегическое преимущество [id=199 cardId=BG37_HERO_300p zone=PLAY zonePos=0 player=3] [Card] ключ c199 (якорь по карте)
+[Info   :  BG Marks] луч: Воззвание к огню [id=19201 cardId=BG37_892 zone=HAND zonePos=4 player=3]/Воззвание к огню [id=19201 cardId=BG37_892 zone=HAND zonePos=4 player=3] [Card] (hits=4, dist=16,10, Main Camera)
+[Info   :  BG Marks] меню метки: Воззвание к огню [id=19201 cardId=BG37_892 zone=HAND zonePos=4 player=3]/Воззвание к огню [id=19201 cardId=BG37_892 zone=HAND zonePos=4 player=3] [Card] ключ c19201 (якорь по карте)
+[Info   :  BG Marks] луч: Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3]/Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3] [Card] (hits=8, dist=18,89, Main Camera)
+[Info   :  BG Marks] меню метки: Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3]/Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3] [Card] ключ c19060 (якорь по карте)
+[Info   :  BG Marks] луч: Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3]/Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3] [Card] (hits=9, dist=18,90, Main Camera)
+[Info   :  BG Marks] меню метки: Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3]/Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3] [Card] ключ c19060 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c19060 entity=19060 type=Card anchor=Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3]/Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3] [Card]
+[Info   :  BG Marks] mark- kind=Yes key=c19060 entity=19060 type=Card anchor=Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3]/Балинда Каменный Очаг [id=19060 cardId=BG35_883 zone=PLAY zonePos=6 player=3] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 1
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Слияние-привратник [id=19490 cardId=BG36_640_G zone=PLAY zonePos=7 player=3]/Слияние-привратник [id=19490 cardId=BG36_640_G zone=PLAY zonePos=7 player=3] [Card] (hits=8, dist=19,02, Main Camera)
+[Info   :  BG Marks] меню метки: Слияние-привратник [id=19490 cardId=BG36_640_G zone=PLAY zonePos=7 player=3]/Слияние-привратник [id=19490 cardId=BG36_640_G zone=PLAY zonePos=7 player=3] [Card] ключ c19490 (якорь по карте)
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] фаза: вне Battlegrounds (было магазин)
