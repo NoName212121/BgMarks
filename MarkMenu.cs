@@ -7,21 +7,21 @@ namespace BgMarks
 {
     internal static class MarkMenu
     {
-        private static readonly MarkKind[] Kinds = new MarkKind[4]
+        private static readonly MarkKind[] Kinds = new MarkKind[3]
         {
             MarkKind.Question,
             MarkKind.Yes,
-            MarkKind.None,
             MarkKind.No
         };
 
-        private static readonly float[] Angle = new float[4] { -24f, 24f, -68f, 68f };
+        // ❓ — слева сверху, ✅ — справа сверху, ❌ — по центру сверху.
+        private static readonly float[] Angle = new float[3] { -58f, 58f, 0f };
 
-        private static readonly float[] Tail = new float[4] { 20f, -20f, 63f, -63f };
+        private static readonly float[] Tail = new float[3] { 58f, -58f, 0f };
 
         private const float DegToRad = (float)Math.PI / 180f;
 
-        private static readonly Rect[] Rects = new Rect[4];
+        private static readonly Rect[] Rects = new Rect[3];
 
         private static bool _open;
 
@@ -36,6 +36,10 @@ namespace BgMarks
         private static bool _rectValid;
 
         private static float _size;
+
+        private static bool _inputBlocked;
+
+        private static int _unblockFrame = -1;
 
         internal static bool IsOpen
         {
@@ -65,7 +69,20 @@ namespace BgMarks
                 MarkTarget markTarget = Targets.Find(vector);
                 if (markTarget != null)
                 {
-                    Open(markTarget, vector);
+                    if (Marks.Has(markTarget.Key))
+                    {
+                        // Повторный ПКМ по уже помеченному объекту снимает метку
+                        // и не открывает меню.
+                        Marks.Remove(markTarget.Key, "ПКМ по метке");
+                        if (_open)
+                        {
+                            Close();
+                        }
+                    }
+                    else
+                    {
+                        Open(markTarget, vector);
+                    }
                 }
                 else
                 {
@@ -79,11 +96,13 @@ namespace BgMarks
                     }
                 }
             }
+            Hotkeys();
             if (!_open)
             {
                 return;
             }
             Game.SetGameInputBlocked(true);
+            _inputBlocked = true;
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 Close();
@@ -107,6 +126,52 @@ namespace BgMarks
             Close();
         }
 
+        // 1/2/3 — поставить метку под курсором, 0 или Backspace — снять.
+        private static void Hotkeys()
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1))
+            {
+                ApplyHot(0);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha2))
+            {
+                ApplyHot(1);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha3))
+            {
+                ApplyHot(2);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha0) || Input.GetKeyDown(KeyCode.Backspace))
+            {
+                ApplyHot(-1);
+            }
+        }
+
+        private static void ApplyHot(int index)
+        {
+            MarkTarget target = _target;
+            if (!_open || target == null)
+            {
+                target = Targets.Find(Input.mousePosition);
+            }
+            if (target == null)
+            {
+                return;
+            }
+            if (index < 0)
+            {
+                Marks.Remove(target.Key, "горячая клавиша");
+            }
+            else
+            {
+                Marks.Apply(Kinds[index], target);
+            }
+            if (_open)
+            {
+                Close();
+            }
+        }
+
         private static void Open(MarkTarget target, Vector2 anchor)
         {
             _target = target;
@@ -122,9 +187,21 @@ namespace BgMarks
                 _rectValid = true;
             }
             Game.SetGameInputBlocked(true);
+            _inputBlocked = true;
             if (Plugin.Diagnostics.Value)
             {
                 Plugin.Log.LogInfo("меню метки: " + Targets.Path(target.Anchor) + " ключ " + target.Key + ((!_rectValid) ? " (нет проекции, якорь по курсору)" : " (якорь по карте)"));
+            }
+        }
+
+        // Разблокировка ввода отложена на 2 кадра после закрытия меню:
+        // иначе клик по пузырю успевает дойти до игры и нажимает объект под ним.
+        internal static void ReleaseInput()
+        {
+            if (_inputBlocked && !_open && Time.frameCount >= _unblockFrame)
+            {
+                Game.SetGameInputBlocked(false);
+                _inputBlocked = false;
             }
         }
 
@@ -132,7 +209,7 @@ namespace BgMarks
         {
             if (_open)
             {
-                Game.SetGameInputBlocked(false);
+                _unblockFrame = Time.frameCount + 2;
             }
             _open = false;
             _target = null;
@@ -159,10 +236,10 @@ namespace BgMarks
         {
             Rect rect = CurrentRect();
             float num = (float)Screen.height / 1080f;
-            float value = Mathf.Clamp(Plugin.MarkSize.Value * num * 1.1f, 22f, 160f);
+            float value = Mathf.Clamp(Plugin.MarkSize.Value * num * 1.45f, 26f, 200f);
             float num2 = Mathf.Max(rect.width, 48f);
             float num3 = Mathf.Max(rect.height, 48f);
-            value = (_size = Mathf.Clamp(value, num2 * 0.26f, num2 * 0.42f));
+            value = (_size = Mathf.Clamp(value, num2 * 0.34f, num2 * 0.52f));
             float num4 = num2 * 0.6f;
             float num5 = num3 * 0.56f;
             float x = rect.center.x;

@@ -2,7 +2,15 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Пузырьки и значки, запечённые кодом (ни одного файла-ресурса).
+// Пузырьки и значки в стиле «облака» из Дуэтов: плотный тёмный контур,
+// нейтральный пергамент с градиентом и светлой фаской, мягкая тень
+// и изогнутый хвост из угла к цели.
+// Всё по-прежнему рисуется кодом: ни одного файла-ресурса.
+//
+// Ориентация хвоста:
+//   tailTilt > 0  — пузырь слева от цели, хвост из правого нижнего угла вправо-вниз;
+//   tailTilt < 0  — пузырь справа от цели, хвост из левого нижнего угла влево-вниз;
+//   tailTilt = 0  — одиночная метка, хвост из левого нижнего угла влево-вниз.
 
 namespace BgMarks
 {
@@ -16,17 +24,37 @@ namespace BgMarks
 
     internal static class Bubbles
     {
-        private const int Size = 128;
+        private const int Size = 160;
 
         private const float DegToRad = (float)Math.PI / 180f;
 
         private const int MaxTilt = 65;
 
+        // Геометрия пузыря в нормированных координатах (x, y в [-1, 1], y вверх).
+        private const float CenterY = 0.18f;
+        private const float HalfX = 0.62f;
+        private const float HalfY = 0.52f;
+        private const float Radius = 0.33f;
+
+        private const float OutlineWidth = 0.070f;
+
+        // Толщина обводки значка: ~2.5–3 px при размере метки на экране.
+        private const float IconOutlineWidth = 0.060f;
+
         private static readonly Dictionary<int, Texture2D> _cache = new Dictionary<int, Texture2D>();
 
-        private static readonly Color Outline = new Color(0.16f, 0.12f, 0.09f);
+        // Палитра: тёмно-коричневый контур, нейтральный пергамент.
+        private static readonly Color Outline = new Color(0.169f, 0.118f, 0.078f);       // #2B1E14
 
-        private static readonly Color Paper = new Color(0.95f, 0.92f, 0.84f);
+        private static readonly Color PaperTop = new Color(0.949f, 0.937f, 0.914f);     // #F2EFE9
+
+        private static readonly Color PaperBottom = new Color(0.863f, 0.839f, 0.792f);  // #DCD6CA
+
+        private static readonly Color Bevel = new Color(1f, 1f, 1f, 1f);
+
+        private static readonly Color Shadow = new Color(0.10f, 0.07f, 0.04f, 0.26f);
+
+        private static readonly Color IconOutline = new Color(0.118f, 0.078f, 0.047f);  // #1E140C
 
         internal static Texture2D For(MarkKind kind)
         {
@@ -36,13 +64,13 @@ namespace BgMarks
         internal static Texture2D For(MarkKind kind, float tailTilt)
         {
             int num = (int)Math.Round((double)tailTilt / 5.0) * 5;
-            if (num > 65)
+            if (num > MaxTilt)
             {
-                num = 65;
+                num = MaxTilt;
             }
-            if (num < -65)
+            if (num < -MaxTilt)
             {
-                num = -65;
+                num = -MaxTilt;
             }
             int key = (int)kind * 1000 + (num + 100);
             Texture2D value;
@@ -50,7 +78,7 @@ namespace BgMarks
             {
                 return value;
             }
-            value = Build(kind, num, 128);
+            value = Build(kind, num, Size);
             _cache[key] = value;
             return value;
         }
@@ -81,11 +109,30 @@ namespace BgMarks
         {
             Color under = new Color(0f, 0f, 0f, 0f);
             float num = BubbleShape(x, y, tilt);
-            under = Over(under, Outline, Coverage(num + 0.06f, aa));
-            under = Over(under, Paper, Coverage(num, aa));
-            float num2 = IconShape(kind, x, y);
-            under = Over(under, Outline, Coverage(num2 + 0.038f, aa));
-            return Over(under, IconColor(kind), Coverage(num2, aa));
+
+            // 1) Мягкая тень: та же форма, смещённая вниз-вправо.
+            float sh = BubbleShape(x - 0.07f, y + 0.09f, tilt);
+            under = Over(under, Shadow, Coverage(sh, 0.16f));
+
+            // 2) Толстый тёмный контур.
+            under = Over(under, Outline, Coverage(num - OutlineWidth, aa * 1.25f));
+
+            // 3) Пергамент с вертикальным градиентом (сверху светлее).
+            float t = Mathf.Clamp01((y - (CenterY - HalfY)) / (2f * HalfY));
+            Color paper = Color.Lerp(PaperBottom, PaperTop, t);
+            under = Over(under, paper, Coverage(num, aa));
+
+            // 4) Тонкая светлая фаска по внутреннему краю — даёт объём.
+            float bevel = Coverage(num + 0.050f, aa * 1.5f) - Coverage(num + 0.018f, aa * 1.5f);
+            if (bevel > 0f)
+            {
+                under = Over(under, Bevel, 0.45f * bevel);
+            }
+
+            // 5) Значок с жирной обводкой.
+            float icon = IconShape(kind, x, y);
+            under = Over(under, IconOutline, Coverage(icon - IconOutlineWidth, aa * 1.25f));
+            return Over(under, IconColor(kind), Coverage(icon, aa * 1.25f));
         }
 
         private static Color IconColor(MarkKind kind)
@@ -93,50 +140,74 @@ namespace BgMarks
             switch (kind)
             {
             case MarkKind.Yes:
-                return new Color(0.2f, 0.7f, 0.1f);
+                return new Color(0.22f, 0.63f, 0.10f);
             case MarkKind.No:
-                return new Color(0.8f, 0.15f, 0.09f);
+                return new Color(0.80f, 0.16f, 0.08f);
             case MarkKind.Question:
-                return new Color(0.78f, 0.54f, 0.11f);
+                return new Color(0.80f, 0.52f, 0.10f);
             default:
-                return new Color(0.42f, 0.39f, 0.35f);
+                return new Color(45f / 255f, 42f / 255f, 36f / 255f);
             }
         }
 
-        private static float BubbleShape(float x, float y, float tilt)
+        private static float BubbleShape(float x, float y, int tilt)
         {
-            float a = RoundBox(x, y - 0.12f, 0.74f, 0.55f, 0.26f);
+            float a = RoundBox(x, y - CenterY, HalfX, HalfY, Radius);
             float b = TailShape(x, y, tilt);
             return Mathf.Min(a, b);
         }
 
-        private static float TailShape(float x, float y, float tilt)
+        // Изогнутый сужающийся хвост из нижнего угла пузыря к цели.
+        private static float TailShape(float x, float y, int tilt)
         {
-            float f = tilt * ((float)Math.PI / 180f);
-            float num = Mathf.Sin(f);
-            float num2 = 0f - Mathf.Cos(f);
-            float num3 = 0.4f * num;
-            float num4 = -0.26f;
-            float num5 = 0.17f;
-            float num6 = (0f - num2) * num5;
-            float num7 = num * num5;
-            float num8 = 0.62f;
-            return Triangle(x, y, num3 - num6, num4 - num7, num3 + num6, num4 + num7, num3 + num * num8, num4 + num2 * num8);
+            float sign = (tilt >= 0) ? 1f : -1f;
+            if (tilt == 0)
+            {
+                sign = -1f; // одиночная метка: хвост из левого нижнего угла
+            }
+            float ax = 0.30f * sign;
+            float ay = -0.28f;
+            float cx = 0.60f * sign;
+            float cy = -0.50f;
+            float bx = 0.48f * sign;
+            float by = -0.74f;
+            float best = float.MaxValue;
+            const int Steps = 14;
+            for (int i = 0; i <= Steps; i++)
+            {
+                float t = (float)i / (float)Steps;
+                float mt = 1f - t;
+                float px = mt * mt * ax + 2f * mt * t * cx + t * t * bx;
+                float py = mt * mt * ay + 2f * mt * t * cy + t * t * by;
+                float w = 0.22f + (0.035f - 0.22f) * t;
+                float d = Distance(x, y, px, py) - w;
+                if (d < best)
+                {
+                    best = d;
+                }
+            }
+            return best;
         }
 
         private static float IconShape(MarkKind kind, float px, float py)
         {
-            float py2 = py - 0.12f;
+            float py2 = py - CenterY;
             switch (kind)
             {
             case MarkKind.Yes:
-                return Mathf.Min(Segment(px, py2, -0.26f, 0f, -0.05f, -0.23f) - 0.088f, Segment(px, py2, -0.05f, -0.23f, 0.29f, 0.27f) - 0.088f);
+                return Mathf.Min(Segment(px, py2, -0.34f, 0.00f, -0.07f, -0.26f) - 0.115f,
+                    Segment(px, py2, -0.07f, -0.26f, 0.38f, 0.34f) - 0.115f);
             case MarkKind.No:
-                return Mathf.Min(Segment(px, py2, -0.24f, -0.24f, 0.24f, 0.24f) - 0.082f, Segment(px, py2, -0.24f, 0.24f, 0.24f, -0.24f) - 0.082f);
+                return Mathf.Min(Segment(px, py2, -0.33f, -0.33f, 0.33f, 0.33f) - 0.110f,
+                    Segment(px, py2, -0.33f, 0.33f, 0.33f, -0.33f) - 0.110f);
             case MarkKind.Question:
-                return Mathf.Min(Arc(px, py2, 0f, 0.255f, 0.155f, 15f, 200f) - 0.058f, Mathf.Min(Segment(px, py2, 0.12f, 0.3f, 0.005f, 0.03f) - 0.058f, Circle(px, py2, 0.005f, -0.175f, 0.068f)));
+                // Знак "?" уменьшен на ~12%, чтобы дуга не вылезала за край пузыря.
+                return Mathf.Min(Arc(px, py2, 0f, 0.205f, 0.205f, 15f, 205f) - 0.072f,
+                    Mathf.Min(Segment(px, py2, 0.132f, 0.326f, 0.005f, 0.035f) - 0.072f,
+                        Circle(px, py2, 0f, -0.238f, 0.075f)));
             default:
-                return Mathf.Min(Segment(px, py2, -0.15f, -0.15f, 0.15f, 0.15f) - 0.055f, Segment(px, py2, -0.15f, 0.15f, 0.15f, -0.15f) - 0.055f);
+                return Mathf.Min(Segment(px, py2, -0.25f, -0.25f, 0.25f, 0.25f) - 0.092f,
+                    Segment(px, py2, -0.25f, 0.25f, 0.25f, -0.25f) - 0.092f);
             }
         }
 
@@ -180,29 +251,17 @@ namespace BgMarks
         {
             float num = px - cx;
             float num2 = py - cy;
-            float num3 = Mathf.Atan2(num2, num) * 57.29578f;
+            float num3 = Mathf.Atan2(num2, num) * 57.29577951308232f;
             float num4 = Mathf.Repeat(to - from, 360f);
             float num5 = Mathf.Repeat(num3 - from, 360f);
             if (num5 <= num4)
             {
                 return Mathf.Abs(Mathf.Sqrt(num * num + num2 * num2) - radius);
             }
-            float f = from * ((float)Math.PI / 180f);
-            float f2 = to * ((float)Math.PI / 180f);
-            return Mathf.Min(Distance(px, py, cx + Mathf.Cos(f) * radius, cy + Mathf.Sin(f) * radius), Distance(px, py, cx + Mathf.Cos(f2) * radius, cy + Mathf.Sin(f2) * radius));
-        }
-
-        private static float Triangle(float px, float py, float ax, float ay, float bx, float by, float cx, float cy)
-        {
-            float num = Mathf.Min(Segment(px, py, ax, ay, bx, by), Mathf.Min(Segment(px, py, bx, by, cx, cy), Segment(px, py, cx, cy, ax, ay)));
-            return (!SameSide(px, py, ax, ay, bx, by, cx, cy) || !SameSide(px, py, bx, by, cx, cy, ax, ay) || !SameSide(px, py, cx, cy, ax, ay, bx, by)) ? num : (0f - num);
-        }
-
-        private static bool SameSide(float px, float py, float ax, float ay, float bx, float by, float rx, float ry)
-        {
-            float num = (bx - ax) * (py - ay) - (by - ay) * (px - ax);
-            float num2 = (bx - ax) * (ry - ay) - (by - ay) * (rx - ax);
-            return num * num2 >= 0f;
+            float f = from * 0.017453292519943295f;
+            float f2 = to * 0.017453292519943295f;
+            return Mathf.Min(Distance(px, py, cx + Mathf.Cos(f) * radius, cy + Mathf.Sin(f) * radius),
+                Distance(px, py, cx + Mathf.Cos(f2) * radius, cy + Mathf.Sin(f2) * radius));
         }
 
         private static float Coverage(float distance, float aa)
@@ -221,7 +280,9 @@ namespace BgMarks
             {
                 return new Color(0f, 0f, 0f, 0f);
             }
-            return new Color((over.r * alpha + under.r * under.a * (1f - alpha)) / num, (over.g * alpha + under.g * under.a * (1f - alpha)) / num, (over.b * alpha + under.b * under.a * (1f - alpha)) / num, num);
+            return new Color((over.r * alpha + under.r * under.a * (1f - alpha)) / num,
+                (over.g * alpha + under.g * under.a * (1f - alpha)) / num,
+                (over.b * alpha + under.b * under.a * (1f - alpha)) / num, num);
         }
     }
 }

@@ -18,12 +18,12 @@ namespace BgMarks
         Combat
     }
 
-    [BepInPlugin("com.egor.bgmarks", "BG Marks", "0.4.0")]
+    [BepInPlugin("com.egor.bgmarks", "BG Marks", "0.5.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string PluginId = "com.egor.bgmarks";
 
-        public const string Version = "0.4.0";
+        public const string Version = "0.5.0";
 
         internal static ManualLogSource Log;
 
@@ -41,6 +41,8 @@ namespace BgMarks
 
         internal static ConfigEntry<bool> Diagnostics;
 
+        internal static ConfigEntry<bool> SoloOnly;
+
         private const float PhaseHold = 0.4f;
 
         private GamePhase _candidate;
@@ -57,6 +59,18 @@ namespace BgMarks
 
         private bool _reported;
 
+        private bool _wasHeroSelect;
+
+        private bool _heroSelect;
+
+        private float _heroSelectAt = -999f;
+
+        private static bool _modeUnknownLogged;
+
+        private static float _soloCheckAt = -999f;
+
+        private static bool _soloAllowed;
+
         internal static GamePhase Phase { get; private set; }
 
         internal static GamePhase StablePhase { get; private set; }
@@ -71,7 +85,8 @@ namespace BgMarks
             MarkableNames = Config.Bind("Общее", "ExtraTargets", "Button", "Части имён объектов, которые тоже можно помечать (через точку с запятой). Нужно для кнопок таверны и силы героя.");
             ResetTag = Config.Bind("Служебное", "CombatTag", 3533, "Тег клиента, который поднимается при начале боя. Запасной признак боя, если клиент переименует IsInBattlegroundsCombatPhase. Не менять без причины.");
             Diagnostics = Config.Bind("Служебное", "Diagnostics", false, "Писать в лог фазу партии, что найдено под курсором, какие метки ставятся и когда сбрасываются.");
-            Logger.LogInfo("BG Marks 0.4.0 загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
+            SoloOnly = Config.Bind("Общее", "SoloOnly", true, "Работать только в одиночных Battlegrounds. В дуо мод полностью отключается и не мешает родным пингам.");
+            Logger.LogInfo("BG Marks 0.5.0 загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
         }
 
         private static string BuildStamp()
@@ -95,9 +110,23 @@ namespace BgMarks
             try
             {
                 Projection.BeginFrame();
-                if (Enabled.Value)
+                MarkMenu.ReleaseInput();
+                if (Enabled.Value && SoloAllowed())
                 {
                     TrackPhase();
+                    if (Time.realtimeSinceStartup - _heroSelectAt > 0.25f)
+                    {
+                        _heroSelectAt = Time.realtimeSinceStartup;
+                        _heroSelect = Game.IsHeroSelect();
+                    }
+                    bool heroSelect = _heroSelect;
+                    if (_wasHeroSelect && !heroSelect)
+                    {
+                        // Выбор героя закончился: метки с экрана выбора не должны
+                        // переезжать в матч (у портрета героя тот же entity id).
+                        Marks.ClearAll("начало матча");
+                    }
+                    _wasHeroSelect = heroSelect;
                     if (Phase == GamePhase.Shop && StablePhase == GamePhase.Shop)
                     {
                         MarkMenu.Handle();
@@ -198,6 +227,49 @@ namespace BgMarks
             return Input.GetKeyDown(key);
         }
 
+        // Мод работает только в одиночных Battlegrounds.
+        // Неизвестный режим считаем запрещённым: мод молчит.
+        // Проверка дорогая (рефлексия), поэтому кэшируется на 0.5 с.
+        private static bool SoloAllowed()
+        {
+            float realtimeSinceStartup = Time.realtimeSinceStartup;
+            if (realtimeSinceStartup - _soloCheckAt < 0.5f)
+            {
+                return _soloAllowed;
+            }
+            _soloCheckAt = realtimeSinceStartup;
+            _soloAllowed = CheckSolo();
+            return _soloAllowed;
+        }
+
+        private static bool CheckSolo()
+        {
+            if (!SoloOnly.Value)
+            {
+                return true;
+            }
+            if (!Game.InBattlegrounds())
+            {
+                return false;
+            }
+            bool known;
+            bool duos = Game.IsDuos(out known);
+            if (duos)
+            {
+                return false;
+            }
+            if (!known)
+            {
+                if (!_modeUnknownLogged)
+                {
+                    _modeUnknownLogged = true;
+                    Log.LogWarning("BG Marks: режим (соло/дуо) не определён — мод отключён. Если это соло, выключи настройку SoloOnly.");
+                }
+                return false;
+            }
+            return true;
+        }
+
         internal static bool ModifierHeld()
         {
             string value = Modifier.Value;
@@ -218,7 +290,7 @@ namespace BgMarks
 
         private void OnGUI()
         {
-            if (!Enabled.Value || Phase != GamePhase.Shop)
+            if (!Enabled.Value || Phase != GamePhase.Shop || !SoloAllowed())
             {
                 return;
             }

@@ -10,6 +10,7 @@ namespace BgMarks
         internal MarkKind Kind;
         internal MarkTarget Target;
         internal float Born;
+        internal float FadeAt;   // > 0 — метка снимается (fade-out)
     }
 
     internal static class Marks
@@ -62,6 +63,33 @@ namespace BgMarks
         internal static bool Has(string key)
         {
             return !string.IsNullOrEmpty(key) && IndexOf(key) >= 0;
+        }
+
+        internal static void Remove(string key, string reason)
+        {
+            int index = IndexOf(key);
+            if (index >= 0)
+            {
+                FadeOut(index, reason);
+            }
+        }
+
+        private static void FadeOut(int index, string reason)
+        {
+            if (index < 0 || index >= _marks.Count)
+            {
+                return;
+            }
+            PlacedMark placedMark = _marks[index];
+            if (placedMark.FadeAt > 0f)
+            {
+                return;
+            }
+            placedMark.FadeAt = Time.realtimeSinceStartup;
+            if (Plugin.Diagnostics.Value)
+            {
+                Plugin.Log.LogInfo(Describe("-", placedMark.Kind, placedMark.Target) + " reason=" + reason);
+            }
         }
 
         private static string Describe(string op, MarkKind kind, MarkTarget target)
@@ -122,6 +150,14 @@ namespace BgMarks
 
         internal static void Tick()
         {
+            float now = Time.realtimeSinceStartup;
+            for (int num = _marks.Count - 1; num >= 0; num--)
+            {
+                if (_marks[num].FadeAt > 0f && now - _marks[num].FadeAt >= 0.2f)
+                {
+                    _marks.RemoveAt(num);
+                }
+            }
             for (int num = _marks.Count - 1; num >= 0; num--)
             {
                 MarkTarget target = _marks[num].Target;
@@ -147,7 +183,9 @@ namespace BgMarks
                 return;
             }
             float num = (float)Screen.height / 1080f;
-            float num2 = Mathf.Clamp(Plugin.MarkSize.Value * num, 20f, 180f) * 0.92f;
+            // Размер метки — доля ширины карты (0.52), как в эталоне.
+            // Настройка Size работает множителем: 56 (по умолчанию) даёт ровно 0.52.
+            float sizeScale = Plugin.MarkSize.Value / 56f;
             for (int i = 0; i < _marks.Count; i++)
             {
                 MarkTarget target = _marks[i].Target;
@@ -155,15 +193,23 @@ namespace BgMarks
                 Camera camera;
                 if (target != null && !(target.Anchor == null) && (!MarkMenu.IsOpen || !(MarkMenu.TargetKey == target.Key)) && Projection.TryScreenRect(target.Anchor, target.Body, target.Mesh, out rect, out camera))
                 {
-                    float centerX = Mathf.Clamp(rect.center.x, num2 * 0.5f, (float)Screen.width - num2 * 0.5f);
-                    float centerY = Mathf.Clamp(rect.yMax + num2 * 0.52f, num2 * 0.55f, (float)Screen.height - num2 * 0.55f);
+                    float size = Mathf.Clamp(rect.width * 0.52f * sizeScale, 20f * num, 180f * num);
+                    // Метка садится на верхний правый угол портрета, с лёгким нахлёстом на рамку.
+                    float centerX = Mathf.Clamp(rect.center.x + rect.width * 0.35f, size * 0.5f, (float)Screen.width - size * 0.5f);
+                    float centerY = Mathf.Clamp(rect.center.y + rect.height * 0.42f, size * 0.55f, (float)Screen.height - size * 0.55f);
                     float alpha = 1f;
                     float num3 = Time.realtimeSinceStartup - _marks[i].Born;
                     if (num3 < 0.12f)
                     {
                         alpha = Mathf.Clamp01(num3 / 0.12f);
                     }
-                    DrawAt(centerX, centerY, num2, _marks[i].Kind, alpha);
+                    if (_marks[i].FadeAt > 0f)
+                    {
+                        alpha *= Mathf.Clamp01(1f - (Time.realtimeSinceStartup - _marks[i].FadeAt) / 0.2f);
+                    }
+                    // tailTilt = 0 — вариант с хвостом из левого нижнего угла влево-вниз,
+                    // то есть хвост смотрит на карту, а не от неё.
+                    DrawAt(centerX, centerY, size, _marks[i].Kind, alpha);
                 }
             }
         }

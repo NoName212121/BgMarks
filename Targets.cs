@@ -19,6 +19,26 @@ namespace BgMarks
 
     internal static class Targets
     {
+        // Стоп-лист: объекты, которые похожи на цель, но меткой быть не должны.
+        // Проверено по живому логу 0.4.0: Бармен Боб и портрет героя в бою
+        // оказываются Card в зоне PLAY, а кнопка конца хода ловится через
+        // ExtraTargets=Button. Идентификаторы карт — как в cardId клиента.
+        private static readonly string[] DenyCardIds = new string[1]
+        {
+            "TB_BaconShopBob"
+        };
+
+        private static readonly string[] DenyNames = new string[7]
+        {
+            "EndTurnButton",
+            "BaconTimer",
+            "DeckActionArea",
+            "PassActionArea",
+            "DragPlane",
+            "ClickBlocker",
+            "TL_ShopPhase_Clickables"
+        };
+
         private static string _reject;
 
         internal static string Reject
@@ -79,9 +99,20 @@ namespace BgMarks
                         }
                         else
                         {
-                            num = array[j].distance;
-                            num2 = array[j].distance;
-                            markTarget = Make(component, array[j].collider);
+                            MarkTarget candidate = Make(component, array[j].collider);
+                            if (Denied(candidate) || !ZoneAllowed(candidate) || !Visible(candidate))
+                            {
+                                if (_reject == null)
+                                {
+                                    _reject = "deny=" + Path(component) + " zone=" + (candidate.Zone ?? "?");
+                                }
+                            }
+                            else
+                            {
+                                num = array[j].distance;
+                                num2 = array[j].distance;
+                                markTarget = candidate;
+                            }
                         }
                     }
                     if (markTarget != null)
@@ -183,7 +214,7 @@ namespace BgMarks
                     }
                     Rect rect;
                     Camera camera;
-                    if (!ZoneAllowed(markTarget2))
+                    if (!ZoneAllowed(markTarget2) || Denied(markTarget2))
                     {
                         if (_reject == null)
                         {
@@ -192,6 +223,12 @@ namespace BgMarks
                     }
                     else if (Projection.TryScreenRect(monoBehaviour, markTarget2.Body, markTarget2.Mesh, out rect, out camera) && rect.Contains(screen))
                     {
+                        // Цель должна быть реальным прямоугольником на экране,
+                        // а не невидимым объектом за краем доски.
+                        if (rect.width <= 1f || rect.height <= 1f || rect.center.x < 0f || rect.center.y < 0f || rect.center.x > (float)Screen.width || rect.center.y > (float)Screen.height)
+                        {
+                            continue;
+                        }
                         float num2 = rect.width * rect.height;
                         if (num2 < num)
                         {
@@ -236,7 +273,53 @@ namespace BgMarks
             {
                 return true;
             }
-            return zone == "PLAY" || zone == "HAND";
+            // SETASIDE — это предложение таверны (проверено по логу 0.4.0:
+            // карты магазина лежат именно там), поэтому магазин остаётся целью.
+            return zone == "PLAY" || zone == "HAND" || zone == "SETASIDE";
+        }
+
+        // true — метку на этот объект ставить нельзя.
+        private static bool Denied(MarkTarget target)
+        {
+            if (target == null)
+            {
+                return true;
+            }
+            if (target.Anchor != null && !target.Anchor.gameObject.activeInHierarchy)
+            {
+                return true;
+            }
+            if (target.Card)
+            {
+                string cardId = Game.CardId(target.Anchor);
+                if (string.IsNullOrEmpty(cardId))
+                {
+                    return false;
+                }
+                for (int i = 0; i < DenyCardIds.Length; i++)
+                {
+                    if (cardId.IndexOf(DenyCardIds[i], StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        return true;
+                    }
+                }
+                // Портрет героя в игре: cardId вида BG37_HERO_300 в зоне PLAY.
+                // Сила героя оканчивается на "p" (BG37_HERO_300p) — её оставляем.
+                if (target.Zone == "PLAY" && cardId.IndexOf("_HERO_", StringComparison.OrdinalIgnoreCase) >= 0 && !cardId.EndsWith("p", StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+                return false;
+            }
+            string text = Path(target.Anchor);
+            for (int j = 0; j < DenyNames.Length; j++)
+            {
+                if (text.IndexOf(DenyNames[j], StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static MarkTarget Make(Component anchor, Collider body)

@@ -16,6 +16,7 @@ namespace BgMarks
         private static readonly Dictionary<Type, MethodInfo> _entityMethod = new Dictionary<Type, MethodInfo>();
 
         private static readonly Dictionary<Type, MethodInfo> _zoneMethod = new Dictionary<Type, MethodInfo>();
+        private static readonly Dictionary<Type, MethodInfo> _cardIdMethod = new Dictionary<Type, MethodInfo>();
 
         private static readonly Dictionary<Type, MethodInfo> _combatMethod = new Dictionary<Type, MethodInfo>();
 
@@ -34,6 +35,16 @@ namespace BgMarks
         private static MethodInfo _mgrGet;
 
         private static MethodInfo _mgrIsBg;
+
+        private static MethodInfo _mgrGameType;
+
+        private static MethodInfo _mgrDuoMode;
+
+        private static MethodInfo _stateGameType;
+
+        private static MethodInfo _stateDuoMode;
+
+        private static bool _modeResolved;
 
         private static bool _stateResolved;
 
@@ -170,6 +181,174 @@ namespace BgMarks
             {
                 return false;
             }
+        }
+
+        private static void ResolveMode()
+        {
+            if (_modeResolved)
+            {
+                return;
+            }
+            Type type = FindType("GameMgr");
+            if (!(type == null))
+            {
+                _mgrGameType = type.GetMethod("GetGameType", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                _mgrDuoMode = type.GetMethod("IsBattlegroundDuoMode", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+            }
+            Type type2 = FindType("GameState");
+            if (!(type2 == null))
+            {
+                _stateGameType = type2.GetMethod("GetGameType", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                _stateDuoMode = type2.GetMethod("IsBattlegroundDuoMode", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+            }
+            _modeResolved = true;
+        }
+
+        private static object MgrInstance()
+        {
+            if (!_mgrResolved)
+            {
+                ResolveManager();
+            }
+            if (_mgrGet == null)
+            {
+                return null;
+            }
+            try
+            {
+                return _mgrGet.Invoke(null, null);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static object StateInstance()
+        {
+            if (!_stateResolved)
+            {
+                ResolveState();
+            }
+            if (_stateGet == null)
+            {
+                return null;
+            }
+            try
+            {
+                return _stateGet.Invoke(null, null);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static bool BoolMethod(object obj, MethodInfo method)
+        {
+            if (obj == null || method == null)
+            {
+                return false;
+            }
+            try
+            {
+                object obj2 = method.Invoke(obj, null);
+                return obj2 is bool && (bool)obj2;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static bool TypeLooksDuos(object obj, MethodInfo method)
+        {
+            if (obj == null || method == null)
+            {
+                return false;
+            }
+            try
+            {
+                object obj2 = method.Invoke(obj, null);
+                if (obj2 == null)
+                {
+                    return false;
+                }
+                return obj2.ToString().IndexOf("DUO", StringComparison.OrdinalIgnoreCase) >= 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        // true — режим Дуо; known — удалось ли определить режим вообще.
+        // Если ни IsBattlegroundDuoMode, ни GetGameType не нашлись — known = false.
+        internal static bool IsDuos(out bool known)
+        {
+            known = false;
+            ResolveMode();
+            object obj = MgrInstance();
+            object obj2 = StateInstance();
+            if (_mgrDuoMode != null || _stateDuoMode != null)
+            {
+                if (BoolMethod(obj, _mgrDuoMode) || BoolMethod(obj2, _stateDuoMode))
+                {
+                    known = true;
+                    return true;
+                }
+                known = obj != null || obj2 != null;
+                return false;
+            }
+            if (_mgrGameType != null || _stateGameType != null)
+            {
+                known = obj != null || obj2 != null;
+                return TypeLooksDuos(obj, _mgrGameType) || TypeLooksDuos(obj2, _stateGameType);
+            }
+            return false;
+        }
+
+        private static readonly string[] HeroSelectMethods = new string[5]
+        {
+            "IsMulliganManagerActive",
+            "IsMulliganActive",
+            "IsHeroSelectActive",
+            "IsChoosingHero",
+            "IsBaconHeroSelectActive"
+        };
+
+        // Экран выбора героя: перебираем несколько имён методов, чтобы пережить патч.
+        internal static bool IsHeroSelect()
+        {
+            object[] array = new object[3];
+            array[0] = StateInstance();
+            array[1] = CurrentGameEntity();
+            array[2] = MgrInstance();
+            for (int i = 0; i < array.Length; i++)
+            {
+                object obj = array[i];
+                if (obj == null)
+                {
+                    continue;
+                }
+                Type type = obj.GetType();
+                for (int j = 0; j < HeroSelectMethods.Length; j++)
+                {
+                    MethodInfo method = null;
+                    try
+                    {
+                        method = type.GetMethod(HeroSelectMethods[j], BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                    }
+                    catch
+                    {
+                    }
+                    if (BoolMethod(obj, method))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
 
         private static void ResolveManager()
@@ -455,6 +634,63 @@ namespace BgMarks
             {
                 return -1;
             }
+        }
+
+        // CardId сущности (например, BG37_HERO_300) — по нему отсекаем Бармена Боба
+        // и портрет героя. Если отражение не нашло GetCardId, пробуем вытащить
+        // идентификатор из имени объекта: клиент называет карты вида
+        // "Имя [id=.. cardId=BG21_HERO_020 zone=HAND ...]".
+        internal static string CardId(Component card)
+        {
+            object obj = EntityOf(card);
+            if (obj != null)
+            {
+                Type type = obj.GetType();
+                MethodInfo value;
+                if (!_cardIdMethod.TryGetValue(type, out value))
+                {
+                    value = null;
+                    try
+                    {
+                        value = type.GetMethod("GetCardId", Type.EmptyTypes);
+                    }
+                    catch
+                    {
+                    }
+                    _cardIdMethod[type] = value;
+                }
+                if (value != null)
+                {
+                    try
+                    {
+                        object obj2 = value.Invoke(obj, null);
+                        if (obj2 is string && ((string)obj2).Length > 0)
+                        {
+                            return (string)obj2;
+                        }
+                    }
+                    catch
+                    {
+                    }
+                }
+            }
+            string text = ((!(card != null)) ? null : card.name);
+            if (string.IsNullOrEmpty(text))
+            {
+                return null;
+            }
+            int num = text.IndexOf("cardId=", StringComparison.Ordinal);
+            if (num < 0)
+            {
+                return null;
+            }
+            num += 7;
+            int num2 = num;
+            while (num2 < text.Length && text[num2] != ' ' && text[num2] != ']')
+            {
+                num2++;
+            }
+            return text.Substring(num, num2 - num);
         }
 
         internal static string ZoneOf(Component card)
