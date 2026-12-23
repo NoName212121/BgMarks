@@ -14,6 +14,16 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
+# Версия в имени архива должна совпадать с версией в коде, иначе лаунчер
+# увидит один номер, а DLL в логе скажет другой.
+$plugin = Join-Path $root 'Plugin.cs'
+if (Test-Path -LiteralPath $plugin) {
+    $source = Get-Content -LiteralPath $plugin -Raw
+    if ($source -notmatch ('Version\s*=\s*"' + [regex]::Escape($Version) + '"')) {
+        throw "Версия в Plugin.cs не совпадает с -Version $Version. Поправь константу или параметр."
+    }
+}
+
 & (Join-Path $PSScriptRoot 'build.ps1') -HsDir $HsDir
 if ($LASTEXITCODE -ne 0) { throw "Сборка не удалась" }
 

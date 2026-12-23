@@ -1,0 +1,12 @@
+research/
+build/
+dist/
+lib/
+*.dll
+*.log
+
+.freebuff/
+bin/
+obj/
+.vs/
+.aider*
