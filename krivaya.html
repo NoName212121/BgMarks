@@ -1,0 +1,285 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кривая статов — по ходам</title>
+<style>
+  :root{
+    --bg1:#160f0a; --bg2:#2b1c10;
+    --panel:rgba(58,40,24,.72); --panel2:rgba(40,27,16,.85);
+    --line:#6b4a26; --gold:#f0c46a; --gold-dim:#b8934f;
+    --txt:#ecdfcc; --muted:#a9927a;
+    --good:#79d17a; --bad:#e07a6a; --blue:#8fc7e0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(1100px 560px at 50% -10%, #3a2413 0%, transparent 60%),
+      linear-gradient(160deg, var(--bg1), var(--bg2) 70%, #12100c);
+    color:var(--txt); min-height:100vh;
+    font:14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  .wrap{max-width:1000px; margin:0 auto; padding:20px 18px 60px}
+  h1{margin:0 0 4px; font-size:25px; color:var(--gold); letter-spacing:.4px}
+  .sub{color:var(--muted); font-size:13px; margin:0 0 18px}
+
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:16px}
+  .panel h2{margin:0 0 12px; font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:var(--gold-dim)}
+
+  .entry{display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; background:var(--panel2)}
+  .entry label{display:flex; flex-direction:column; gap:4px; font-size:11px; color:var(--muted); letter-spacing:.4px}
+  .entry input{
+    width:110px; background:#1b130c; color:var(--gold); border:1px solid var(--line);
+    border-radius:8px; padding:8px 10px; font:inherit; font-weight:800; font-size:16px; text-align:center;
+  }
+  .entry input#t-hand{color:var(--blue)}
+  .entry button{
+    background:linear-gradient(180deg,#6d4e1c,#4a3413); border:1px solid #c9a24a; color:#ffe9b0;
+    border-radius:8px; padding:9px 18px; font:inherit; font-weight:700; cursor:pointer;
+  }
+  .entry button:hover{filter:brightness(1.15)}
+  .entry .hintline{font-size:11px; color:#8b7355; margin-left:auto}
+
+  table{border-collapse:collapse; width:100%}
+  th,td{border-bottom:1px solid rgba(107,74,38,.35); padding:6px 5px; font-size:12px; text-align:center}
+  th{color:var(--gold-dim); font-size:11px; font-weight:700}
+  th:first-child, td:first-child{text-align:left; padding-left:8px}
+  td input{
+    width:72px; background:#160f08; color:var(--txt); border:1px solid #4b3418;
+    border-radius:5px; padding:3px 4px; font:inherit; font-size:12px; text-align:center;
+  }
+  td b{font-variant-numeric:tabular-nums}
+  .dpos{color:var(--good)} .dneg{color:var(--bad)} .dmut{color:var(--muted)}
+  td button{background:none; border:none; color:#6b4a26; cursor:pointer; font-size:14px}
+  td button:hover{color:var(--bad)}
+
+  svg{width:100%; height:200px; display:block}
+  .axis{stroke:#4b3418; stroke-width:1}
+  .grid{stroke:rgba(107,74,38,.25); stroke-width:1; stroke-dasharray:3 4}
+  .lbl{fill:#8b7355; font-size:10px; font-family:inherit}
+
+  .verdict{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+  @media(max-width:760px){ .verdict{grid-template-columns:1fr 1fr} }
+  .box{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px}
+  .box .k{font-size:10px; color:var(--muted); letter-spacing:.6px; text-transform:uppercase}
+  .box .v{font-size:20px; font-weight:800; margin-top:2px; font-variant-numeric:tabular-nums}
+  .txt{margin-top:12px; font-size:13px; line-height:1.6; color:#c3ae93}
+  .txt b{color:var(--gold)}
+  .empty{color:#6b4a26; font-size:13px; padding:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Кривая статов</h1>
+  <p class="sub">Два числа за ход: сколько статов на столе и сколько в руке. Всё остальное считается само — прирост и ускорение. Это работает при любом патче, потому что не зависит от того, какие сейчас карты.</p>
+
+  <div class="panel entry">
+    <label>Ход<input id="t-turn" type="number" min="1" max="60" value="1"></label>
+    <label>Статы на столе<input id="t-board" type="number" min="0" max="99999" value=""></label>
+    <label>Статы в руке<input id="t-hand" type="number" min="0" max="99999" value="0"></label>
+    <button id="btn-add">Записать</button>
+    <span class="hintline">Enter — записать и перейти к следующему ходу</span>
+  </div>
+
+  <div class="panel">
+    <h2>История</h2>
+    <div id="tblhost"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Кривая</h2>
+    <svg id="chart" viewBox="0 0 960 200" preserveAspectRatio="none"></svg>
+  </div>
+
+  <div class="panel">
+    <h2>Что это значит</h2>
+    <div class="verdict" id="boxes"></div>
+    <div class="txt" id="txt"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var S = { rows: [] };   // {turn, board, hand}
+
+  var COLOR = { total:'#f0c46a', board:'#8fc7e0' };
+
+  function total(r){ return r.board + r.hand; }
+
+  function deltas(){
+    var out = [];
+    for(var i=1;i<S.rows.length;i++){
+      out.push({
+        i:i,
+        dBoard: S.rows[i].board - S.rows[i-1].board,
+        dHand:  S.rows[i].hand  - S.rows[i-1].hand,
+        dTotal: total(S.rows[i]) - total(S.rows[i-1])
+      });
+    }
+    return out;
+  }
+
+  function renderTable(){
+    var host = document.getElementById('tblhost');
+    if(!S.rows.length){
+      host.innerHTML = '<div class="empty">Пока пусто. Запиши первый ход — например, сколько статов на столе и в руке сейчас.</div>';
+      return;
+    }
+    var d = deltas();
+    var html = '<table><tr><th>Ход</th><th>Стол</th><th>Рука</th><th>Всего</th><th>Δ стола</th><th>Δ руки</th><th>Δ всего</th><th></th></tr>';
+    S.rows.forEach(function(r, i){
+      var dd = d[i-1];
+      var cls = function(v){ return v > 0 ? 'dpos' : (v < 0 ? 'dneg' : 'dmut'); };
+      var fmt = function(v){ return (v > 0 ? '+' : '') + v; };
+      html += '<tr>'+
+        '<td>'+r.turn+'</td>'+
+        '<td><input type="number" data-i="'+i+'" data-f="board" value="'+r.board+'"></td>'+
+        '<td><input type="number" data-i="'+i+'" data-f="hand" value="'+r.hand+'"></td>'+
+        '<td><b>'+total(r)+'</b></td>'+
+        '<td class="'+cls(dd?dd.dBoard:0)+'">'+(dd?fmt(dd.dBoard):'—')+'</td>'+
+        '<td class="'+cls(dd?dd.dHand:0)+'">'+(dd?fmt(dd.dHand):'—')+'</td>'+
+        '<td class="'+cls(dd?dd.dTotal:0)+'"><b>'+(dd?fmt(dd.dTotal):'—')+'</b></td>'+
+        '<td><button data-del="'+i+'" title="Удалить">×</button></td>'+
+      '</tr>';
+    });
+    html += '</table>';
+    host.innerHTML = html;
+  }
+
+  function renderChart(){
+    var svg = document.getElementById('chart');
+    if(S.rows.length < 2){ svg.innerHTML = ''; return; }
+    var W = 960, H = 200, padL = 44, padR = 12, padT = 14, padB = 24;
+    var maxV = Math.max.apply(null, S.rows.map(total).concat([1]));
+    var n = S.rows.length;
+    var x = function(i){ return padL + (W - padL - padR) * (n === 1 ? 0.5 : i/(n-1)); };
+    var y = function(v){ return padT + (H - padT - padB) * (1 - v/maxV); };
+
+    var out = [];
+    // сетка
+    for(var g=0; g<=3; g++){
+      var val = maxV * g/3, yy = y(val);
+      out.push('<line class="grid" x1="'+padL+'" y1="'+yy+'" x2="'+(W-padR)+'" y2="'+yy+'"/>');
+      out.push('<text class="lbl" x="4" y="'+(yy+3)+'">'+Math.round(val)+'</text>');
+    }
+    // стол
+    var pb = S.rows.map(function(r,i){ return x(i)+','+y(r.board); }).join(' ');
+    out.push('<polyline fill="none" stroke="'+COLOR.board+'" stroke-width="2" stroke-dasharray="5 4" points="'+pb+'"/>');
+    // всего
+    var pt = S.rows.map(function(r,i){ return x(i)+','+y(total(r)); }).join(' ');
+    out.push('<polyline fill="none" stroke="'+COLOR.total+'" stroke-width="2.5" points="'+pt+'"/>');
+    // точки и подписи
+    S.rows.forEach(function(r,i){
+      out.push('<circle cx="'+x(i)+'" cy="'+y(total(r))+'" r="3.5" fill="'+COLOR.total+'"/>');
+      out.push('<text class="lbl" x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+r.turn+'</text>');
+    });
+    svg.innerHTML = out.join('');
+  }
+
+  function renderVerdict(){
+    var boxes = document.getElementById('boxes');
+    var txt = document.getElementById('txt');
+    if(S.rows.length < 2){
+      boxes.innerHTML = '';
+      txt.innerHTML = 'Нужно минимум два хода, чтобы появился прирост.';
+      return;
+    }
+    var d = deltas();
+    var last = d[d.length-1];
+    var prev = d.length > 1 ? d[d.length-2] : null;
+    var accel = prev ? (last.dTotal - prev.dTotal) : null;
+    var lastRow = S.rows[S.rows.length-1];
+    var handShare = Math.round(100 * lastRow.hand / Math.max(1, total(lastRow)));
+    var avg = Math.round(d.reduce(function(a,b){ return a + b.dTotal; }, 0) / d.length);
+
+    var cls = function(v){ return v > 0 ? 'dpos' : (v < 0 ? 'dneg' : 'dmut'); };
+    boxes.innerHTML =
+      '<div class="box"><div class="k">Прирост за ход</div><div class="v '+cls(last.dTotal)+'">'+
+        (last.dTotal>0?'+':'')+last.dTotal+'</div></div>'+
+      '<div class="box"><div class="k">Ускорение</div><div class="v '+(accel===null?'dmut':cls(accel))+'">'+
+        (accel===null?'—':(accel>0?'+':'')+accel)+'</div></div>'+
+      '<div class="box"><div class="k">Средний прирост</div><div class="v">'+avg+'</div></div>'+
+      '<div class="box"><div class="k">Доля руки</div><div class="v" style="color:var(--blue)">'+handShare+'%</div></div>';
+
+    var msg = '';
+    if(accel === null){
+      msg = 'Пока один прирост — сравнивать не с чем. Запиши следующий ход.';
+    } else if(accel > 0){
+      msg = 'Ускорение положительное: <b>движок разгоняется</b>. Каждый следующий ход даёт больше, чем предыдущий — '+
+            'это признак мультипликатора (удвоение, множители триггеров, батарея в руке), а не линейного роста.';
+    } else if(accel < 0 && last.dTotal > 0){
+      msg = 'Прирост есть, но <b>падает</b>: движок выходит на плато. Обычно значит, что пора конвертировать накопленное '+
+            'в стол, пока лобби не обогнало.';
+    } else if(last.dTotal <= 0){
+      msg = '<b>Прироста нет или он отрицательный.</b> Либо ты тратишь, а не качаешь, либо движок остановился. '+
+            'Это тот самый ход, который надо было увидеть на два хода раньше.';
+    }
+    if(handShare > 40 && last.dTotal > 0){
+      msg += ' Доля руки ' + handShare + '% — больше трети силы лежит не на столе. Если в сборке есть конвертер '+
+             '(карта, забирающая статы из руки), это нормально; если нет — ты теряешь темп.';
+    }
+    txt.innerHTML = msg;
+  }
+
+  function render(){ renderTable(); renderChart(); renderVerdict(); }
+
+  function addRow(){
+    var board = parseInt(document.getElementById('t-board').value, 10);
+    var hand  = parseInt(document.getElementById('t-hand').value, 10);
+    if(isNaN(board)) board = 0;
+    if(isNaN(hand))  hand = 0;
+    var turn = parseInt(document.getElementById('t-turn').value, 10);
+    if(isNaN(turn)) turn = S.rows.length ? S.rows[S.rows.length-1].turn + 1 : 1;
+
+    S.rows.push({turn:turn, board:board, hand:hand});
+    document.getElementById('t-turn').value = turn + 1;
+    document.getElementById('t-board').value = '';
+    document.getElementById('t-hand').value = 0;
+    render();
+    document.getElementById('t-board').focus();
+  }
+
+  document.getElementById('btn-add').addEventListener('click', addRow);
+  ['t-board','t-hand'].forEach(function(id){
+    document.getElementById(id).addEventListener('keydown', function(e){
+      if(e.key === 'Enter') addRow();
+    });
+  });
+
+  document.getElementById('tblhost').addEventListener('input', function(e){
+    var t = e.target;
+    if(!t.getAttribute) return;
+    var f = t.getAttribute('data-f');
+    if(!f) return;
+    var i = parseInt(t.getAttribute('data-i'), 10);
+    var v = parseInt(t.value, 10);
+    if(isNaN(v)) v = 0;
+    S.rows[i][f] = v;
+    renderChart(); renderVerdict();
+  });
+
+  document.getElementById('tblhost').addEventListener('click', function(e){
+    var i = e.target.getAttribute && e.target.getAttribute('data-del');
+    if(i === null || i === undefined) return;
+    S.rows.splice(parseInt(i,10), 1);
+    render();
+  });
+
+  // пример из реальной партии
+  S.rows = [
+    {turn:8,  board:268, hand:0},
+    {turn:9,  board:468, hand:0},
+    {turn:10, board:568, hand:0},
+    {turn:11, board:568, hand:499},
+    {turn:12, board:712, hand:1240}
+  ];
+  document.getElementById('t-turn').value = 13;
+  render();
+})();
+</script>
+</body>
+</html>
