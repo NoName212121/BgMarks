@@ -16,7 +16,6 @@ namespace BgMarks
 {
     internal enum MarkKind
     {
-        None = 0,
         Yes = 1,
         No = 2,
         Question = 3
@@ -55,11 +54,6 @@ namespace BgMarks
         private static readonly Color Shadow = new Color(0.10f, 0.07f, 0.04f, 0.26f);
 
         private static readonly Color IconOutline = new Color(0.118f, 0.078f, 0.047f);  // #1E140C
-
-        internal static Texture2D For(MarkKind kind)
-        {
-            return For(kind, 0f);
-        }
 
         internal static Texture2D For(MarkKind kind, float tailTilt)
         {
@@ -137,17 +131,15 @@ namespace BgMarks
 
         private static Color IconColor(MarkKind kind)
         {
-            switch (kind)
+            if (kind == MarkKind.Yes)
             {
-            case MarkKind.Yes:
                 return new Color(0.22f, 0.63f, 0.10f);
-            case MarkKind.No:
-                return new Color(0.80f, 0.16f, 0.08f);
-            case MarkKind.Question:
-                return new Color(0.80f, 0.52f, 0.10f);
-            default:
-                return new Color(45f / 255f, 42f / 255f, 36f / 255f);
             }
+            if (kind == MarkKind.No)
+            {
+                return new Color(0.80f, 0.16f, 0.08f);
+            }
+            return new Color(0.80f, 0.52f, 0.10f);
         }
 
         private static float BubbleShape(float x, float y, int tilt)
@@ -192,23 +184,20 @@ namespace BgMarks
         private static float IconShape(MarkKind kind, float px, float py)
         {
             float py2 = py - CenterY;
-            switch (kind)
+            if (kind == MarkKind.Yes)
             {
-            case MarkKind.Yes:
                 return Mathf.Min(Segment(px, py2, -0.34f, 0.00f, -0.07f, -0.26f) - 0.115f,
                     Segment(px, py2, -0.07f, -0.26f, 0.38f, 0.34f) - 0.115f);
-            case MarkKind.No:
+            }
+            if (kind == MarkKind.No)
+            {
                 return Mathf.Min(Segment(px, py2, -0.33f, -0.33f, 0.33f, 0.33f) - 0.110f,
                     Segment(px, py2, -0.33f, 0.33f, 0.33f, -0.33f) - 0.110f);
-            case MarkKind.Question:
-                // Знак "?" уменьшен на ~12%, чтобы дуга не вылезала за край пузыря.
-                return Mathf.Min(Arc(px, py2, 0f, 0.205f, 0.205f, 15f, 205f) - 0.072f,
-                    Mathf.Min(Segment(px, py2, 0.132f, 0.326f, 0.005f, 0.035f) - 0.072f,
-                        Circle(px, py2, 0f, -0.238f, 0.075f)));
-            default:
-                return Mathf.Min(Segment(px, py2, -0.25f, -0.25f, 0.25f, 0.25f) - 0.092f,
-                    Segment(px, py2, -0.25f, 0.25f, 0.25f, -0.25f) - 0.092f);
             }
+            // Знак "?" уменьшен на ~12%, чтобы дуга не вылезала за край пузыря.
+            return Mathf.Min(Arc(px, py2, 0f, 0.205f, 0.205f, 15f, 205f) - 0.072f,
+                Mathf.Min(Segment(px, py2, 0.132f, 0.326f, 0.005f, 0.035f) - 0.072f,
+                    Circle(px, py2, 0f, -0.238f, 0.075f)));
         }
 
         private static float RoundBox(float px, float py, float halfX, float halfY, float radius)

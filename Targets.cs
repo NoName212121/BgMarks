@@ -1,17 +1,19 @@
 using System;
 using UnityEngine;
 
-// Что под курсором: луч физики, при неудаче — перебор карт.
+// Что под курсором: только луч физики.
+// Перебора карт по экранным координатам здесь больше нет: при промахе луча он
+// находил карту далеко от курсора и открывал меню со сдвинутым якорем.
 
 namespace BgMarks
 {
     // Объект, на который можно повесить метку.
     internal sealed class MarkTarget
     {
-        internal Component Anchor;      // сам Card (или кнопка) — по нему считается позиция
-        internal Collider Body;         // коллайдер под курсором, если он был
-        internal Renderer Mesh;         // запасной источник габаритов
-        internal bool Card;             // это карта, а не кнопка
+        internal Component Anchor;      // корневой Card — по нему считается позиция
+        internal Collider Body;         // коллайдер, только если он на самом Anchor
+        internal Renderer Mesh;         // габариты для проекции
+        internal bool Card;             // это карта, а не объект из ExtraTargets
         internal int EntityId = -1;     // номер сущности у карт
         internal string Zone;           // зона карты: PLAY, HAND и т.д.
         internal string Key;            // ключ метки: у карт по сущности, у прочего по объекту
@@ -19,16 +21,33 @@ namespace BgMarks
 
     internal static class Targets
     {
-        // Стоп-лист: объекты, которые похожи на цель, но меткой быть не должны.
-        // Проверено по живому логу 0.4.0: Бармен Боб и портрет героя в бою
-        // оказываются Card в зоне PLAY, а кнопка конца хода ловится через
-        // ExtraTargets=Button. Идентификаторы карт — как в cardId клиента.
+        // Жёсткий белый список кнопок таверны. Точные cardId из лога беты 0.5.0:
+        //   Обновить  — TB_BaconShop_8p_Reroll_Button
+        //   Заморозить — TB_BaconShopLockAll_Button
+        //   Улучшить  — TB_BaconShopTechUp0N_Button (N — уровень, на который идёт ап)
+        // Всё остальное, что содержит "Button", меткой быть не может.
+        private static readonly string[] TavernButtons = new string[9]
+        {
+            "TB_BaconShop_8p_Reroll_Button",
+            "TB_BaconShopLockAll_Button",
+            "TB_BaconShopTechUp01_Button",
+            "TB_BaconShopTechUp02_Button",
+            "TB_BaconShopTechUp03_Button",
+            "TB_BaconShopTechUp04_Button",
+            "TB_BaconShopTechUp05_Button",
+            "TB_BaconShopTechUp06_Button",
+            "TB_BaconShopTechUp07_Button"
+        };
+
+        // Стоп-лист по cardId: Бармен Боб — карта в зоне PLAY, но не существо.
         private static readonly string[] DenyCardIds = new string[1]
         {
             "TB_BaconShopBob"
         };
 
-        private static readonly string[] DenyNames = new string[7]
+        // Стоп-лист по пути объекта. Проверяется у любой цели, в том числе у карт:
+        // под открытой книгой знаний карты лежат внутри её пуков.
+        private static readonly string[] DenyNames = new string[11]
         {
             "EndTurnButton",
             "BaconTimer",
@@ -36,7 +55,27 @@ namespace BgMarks
             "PassActionArea",
             "DragPlane",
             "ClickBlocker",
-            "TL_ShopPhase_Clickables"
+            "TL_ShopPhase_Clickables",
+            "BattlegroundsGuidePuck",
+            "ConfirmButton",
+            "BnetBar",
+            "FriendList"
+        };
+
+        // Пути интерфейса: если под курсором такой объект, клик уходит окну, а не доске.
+        // Здесь только окна и книга знаний. Постоянные кнопки (меню, конец хода,
+        // друзья в углу) сюда не входят: их и так отсекает белый список целей,
+        // а лишний маркер мог бы глушить мод над всей доской.
+        private static readonly string[] UiPaths = new string[8]
+        {
+            "FriendList",
+            "Dialog",
+            "OptionsMenu",
+            "GameMenu",
+            "BaconGuide",
+            "BattlegroundsGuidePuck",
+            "Pucks/",
+            "ConfirmButton"
         };
 
         private static string _reject;
@@ -52,54 +91,66 @@ namespace BgMarks
         internal static MarkTarget Find(Vector2 screen)
         {
             _reject = null;
-            MarkTarget markTarget = Ray(screen);
-            if (markTarget != null)
+            MarkTarget target = Ray(screen);
+            if (target != null)
             {
-                return markTarget;
+                return target;
             }
-            return Scan(screen);
+            if (_reject == null)
+            {
+                _reject = "no-target";
+            }
+            return null;
         }
 
         private static MarkTarget Ray(Vector2 screen)
         {
-            Camera[] allCameras = Camera.allCameras;
-            if (allCameras == null)
+            Camera[] cameras = Camera.allCameras;
+            if (cameras == null)
             {
                 return null;
             }
             try
             {
-                foreach (Camera camera in allCameras)
+                foreach (Camera camera in cameras)
                 {
                     if (camera == null || !camera.isActiveAndEnabled || camera.targetTexture != null)
                     {
                         continue;
                     }
                     Ray ray = camera.ScreenPointToRay(new Vector3(screen.x, screen.y, 0f));
-                    RaycastHit[] array = Physics.RaycastAll(ray, 500f);
-                    MarkTarget markTarget = null;
-                    float num = float.MaxValue;
-                    float num2 = 0f;
-                    string text = null;
-                    float num3 = float.MaxValue;
-                    for (int j = 0; j < array.Length; j++)
+                    RaycastHit[] hits = Physics.RaycastAll(ray, 500f);
+                    MarkTarget target = null;
+                    float best = float.MaxValue;
+                    float bestDistance = 0f;
+                    string nearestOther = null;
+                    float nearestOtherDistance = float.MaxValue;
+                    string uiBlocker = null;
+                    float uiBlockerDistance = float.MaxValue;
+                    for (int i = 0; i < hits.Length; i++)
                     {
-                        if (array[j].distance >= num)
+                        if (hits[i].distance >= best)
                         {
                             continue;
                         }
-                        Component component = Markable(array[j].collider);
+                        Component component = Markable(hits[i].collider);
                         if (component == null)
                         {
-                            if (array[j].distance < num3 && array[j].collider != null)
+                            if (hits[i].distance < nearestOtherDistance && hits[i].collider != null)
                             {
-                                num3 = array[j].distance;
-                                text = Path(array[j].collider.transform);
+                                nearestOtherDistance = hits[i].distance;
+                                nearestOther = Path(hits[i].collider.transform);
+                            }
+                            // Окно интерфейса ближе карты: сквозь него метку не ставим.
+                            if (hits[i].collider != null && hits[i].distance < uiBlockerDistance && IsUiPath(hits[i].collider.transform))
+                            {
+                                uiBlockerDistance = hits[i].distance;
+                                uiBlocker = Path(hits[i].collider.transform);
                             }
                         }
                         else
                         {
-                            MarkTarget candidate = Make(component, array[j].collider);
+                            MarkTarget candidate = Make(component, hits[i].collider);
                             if (Denied(candidate) || !ZoneAllowed(candidate) || !Visible(candidate))
                             {
                                 if (_reject == null)
@@ -109,23 +160,31 @@ namespace BgMarks
                             }
                             else
                             {
-                                num = array[j].distance;
-                                num2 = array[j].distance;
-                                markTarget = candidate;
+                                best = hits[i].distance;
+                                bestDistance = hits[i].distance;
+                                target = candidate;
                             }
                         }
                     }
-                    if (markTarget != null)
+                    if (target != null && uiBlockerDistance < bestDistance)
+                    {
+                        if (_reject == null)
+                        {
+                            _reject = "ui=" + uiBlocker;
+                        }
+                        target = null;
+                    }
+                    if (target != null)
                     {
                         if (Plugin.Diagnostics.Value)
                         {
-                            Plugin.Log.LogInfo("луч: " + Path(markTarget.Anchor) + " (hits=" + array.Length + ", dist=" + num2.ToString("0.00") + ", " + CameraName(camera) + ")");
+                            Plugin.Log.LogInfo("луч: " + Path(target.Anchor) + " (hits=" + hits.Length + ", dist=" + bestDistance.ToString("0.00") + ", " + CameraName(camera) + ")");
                         }
-                        return markTarget;
+                        return target;
                     }
-                    if (_reject == null && text != null)
+                    if (_reject == null && nearestOther != null)
                     {
-                        _reject = "allowlist hit=" + text + " (" + CameraName(camera) + ")";
+                        _reject = "allowlist hit=" + nearestOther + " (" + CameraName(camera) + ")";
                     }
                 }
             }
@@ -136,6 +195,9 @@ namespace BgMarks
             return null;
         }
 
+        // Цель — компонент Card, найденный подъёмом от коллайдера к корню.
+        // Кнопки интерфейса (Transform с "Button" в имени) целью больше не считаются:
+        // именно из-за них метки садились на ОК, на шестерёнку и на список друзей.
         private static Component Markable(Collider collider)
         {
             if (collider == null)
@@ -143,8 +205,8 @@ namespace BgMarks
                 return null;
             }
             Transform transform = collider.transform;
-            int num = 0;
-            while (transform != null && num < 10)
+            int depth = 0;
+            while (transform != null && depth < 10)
             {
                 Component[] components = transform.GetComponents<Component>();
                 for (int i = 0; i < components.Length; i++)
@@ -154,24 +216,26 @@ namespace BgMarks
                         return components[i];
                     }
                 }
-                num++;
+                depth++;
                 transform = transform.parent;
             }
+            // Запасной путь: точное имя объекта из ExtraTargets (не подстрока).
             transform = collider.transform;
-            int num2 = 0;
-            while (transform != null && num2 < 3)
+            depth = 0;
+            while (transform != null && depth < 3)
             {
-                if (NameMatches(transform.name))
+                if (NameAllowed(transform.name))
                 {
                     return transform;
                 }
-                num2++;
+                depth++;
                 transform = transform.parent;
             }
             return null;
         }
 
-        private static bool NameMatches(string name)
+        // Сравнение строгое: имя объекта целиком равно одному из значений настройки.
+        private static bool NameAllowed(string name)
         {
             if (string.IsNullOrEmpty(name))
             {
@@ -186,71 +250,12 @@ namespace BgMarks
             for (int i = 0; i < array.Length; i++)
             {
                 string text = array[i].Trim();
-                if (text.Length > 0 && name.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0)
+                if (text.Length > 0 && string.Equals(name, text, StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }
             }
             return false;
-        }
-
-        private static MarkTarget Scan(Vector2 screen)
-        {
-            MarkTarget markTarget = null;
-            float num = float.MaxValue;
-            try
-            {
-                MonoBehaviour[] array = UnityEngine.Object.FindObjectsOfType<MonoBehaviour>();
-                foreach (MonoBehaviour monoBehaviour in array)
-                {
-                    if (monoBehaviour == null || !Game.IsCardType(monoBehaviour.GetType()))
-                    {
-                        continue;
-                    }
-                    MarkTarget markTarget2 = Make(monoBehaviour, null);
-                    if (!Visible(markTarget2))
-                    {
-                        continue;
-                    }
-                    Rect rect;
-                    Camera camera;
-                    if (!ZoneAllowed(markTarget2) || Denied(markTarget2))
-                    {
-                        if (_reject == null)
-                        {
-                            _reject = "zone=" + (markTarget2.Zone ?? "?") + " hit=" + Path(monoBehaviour);
-                        }
-                    }
-                    else if (Projection.TryScreenRect(monoBehaviour, markTarget2.Body, markTarget2.Mesh, out rect, out camera) && rect.Contains(screen))
-                    {
-                        // Цель должна быть реальным прямоугольником на экране,
-                        // а не невидимым объектом за краем доски.
-                        if (rect.width <= 1f || rect.height <= 1f || rect.center.x < 0f || rect.center.y < 0f || rect.center.x > (float)Screen.width || rect.center.y > (float)Screen.height)
-                        {
-                            continue;
-                        }
-                        float num2 = rect.width * rect.height;
-                        if (num2 < num)
-                        {
-                            num = num2;
-                            markTarget = markTarget2;
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Plugin.Log.LogError("перебор карт: " + ex.Message);
-            }
-            if (markTarget != null && Plugin.Diagnostics.Value)
-            {
-                Plugin.Log.LogInfo("перебор: " + Path(markTarget.Anchor));
-            }
-            if (markTarget == null && _reject == null)
-            {
-                _reject = "no-target";
-            }
-            return markTarget;
         }
 
         private static bool Visible(MarkTarget target)
@@ -289,32 +294,49 @@ namespace BgMarks
             {
                 return true;
             }
-            if (target.Card)
+            string path = Path(target.Anchor);
+            for (int i = 0; i < DenyNames.Length; i++)
             {
-                string cardId = Game.CardId(target.Anchor);
-                if (string.IsNullOrEmpty(cardId))
-                {
-                    return false;
-                }
-                for (int i = 0; i < DenyCardIds.Length; i++)
-                {
-                    if (cardId.IndexOf(DenyCardIds[i], StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        return true;
-                    }
-                }
-                // Портрет героя в игре: cardId вида BG37_HERO_300 в зоне PLAY.
-                // Сила героя оканчивается на "p" (BG37_HERO_300p) — её оставляем.
-                if (target.Zone == "PLAY" && cardId.IndexOf("_HERO_", StringComparison.OrdinalIgnoreCase) >= 0 && !cardId.EndsWith("p", StringComparison.OrdinalIgnoreCase))
+                if (path.IndexOf(DenyNames[i], StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     return true;
                 }
+            }
+            if (!target.Card)
+            {
                 return false;
             }
-            string text = Path(target.Anchor);
-            for (int j = 0; j < DenyNames.Length; j++)
+            string cardId = Game.CardId(target.Anchor);
+            if (string.IsNullOrEmpty(cardId))
             {
-                if (text.IndexOf(DenyNames[j], StringComparison.OrdinalIgnoreCase) >= 0)
+                return false;
+            }
+            for (int j = 0; j < DenyCardIds.Length; j++)
+            {
+                if (cardId.IndexOf(DenyCardIds[j], StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+            // Всё, что в клиенте называется кнопкой, пропускаем только из белого списка.
+            if (cardId.IndexOf("Button", StringComparison.OrdinalIgnoreCase) >= 0 && !IsTavernButton(cardId))
+            {
+                return true;
+            }
+            // Портрет героя в игре: cardId вида BG37_HERO_300 в зоне PLAY.
+            // Сила героя оканчивается на "p" (BG37_HERO_300p) — её оставляем.
+            if (target.Zone == "PLAY" && cardId.IndexOf("_HERO_", StringComparison.OrdinalIgnoreCase) >= 0 && !cardId.EndsWith("p", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+            return false;
+        }
+
+        private static bool IsTavernButton(string cardId)
+        {
+            for (int i = 0; i < TavernButtons.Length; i++)
+            {
+                if (string.Equals(cardId, TavernButtons[i], StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }
@@ -324,33 +346,65 @@ namespace BgMarks
 
         private static MarkTarget Make(Component anchor, Collider body)
         {
-            MarkTarget markTarget = new MarkTarget();
-            markTarget.Anchor = anchor;
-            markTarget.Body = body;
-            markTarget.Mesh = anchor.GetComponentInChildren<Renderer>(true);
-            markTarget.Card = Game.IsCardType(anchor.GetType());
-            markTarget.EntityId = ((!markTarget.Card) ? (-1) : Game.EntityId(anchor));
-            markTarget.Zone = ((!markTarget.Card) ? null : Game.ZoneOf(anchor));
-            markTarget.Key = ((markTarget.EntityId <= 0) ? ("o" + anchor.gameObject.GetInstanceID()) : ("c" + markTarget.EntityId));
-            return markTarget;
+            MarkTarget target = new MarkTarget();
+            target.Anchor = anchor;
+            // Якорь — только сам корневой Card. Коллайдер дочернего меша
+            // (кнопки, рамки, портрета) даёт смещённый прямоугольник и «улетевший» ярлык.
+            target.Body = (body != null && body.transform == anchor.transform) ? body : null;
+            target.Mesh = anchor.GetComponentInChildren<Renderer>(true);
+            target.Card = Game.IsCardType(anchor.GetType());
+            target.EntityId = ((!target.Card) ? (-1) : Game.EntityId(anchor));
+            target.Zone = ((!target.Card) ? null : Game.ZoneOf(anchor));
+            target.Key = ((target.EntityId <= 0) ? ("o" + anchor.gameObject.GetInstanceID()) : ("c" + target.EntityId));
+            return target;
         }
 
+        // Путь объекта для стоп-листа: до 4 уровней вверх.
         internal static string Path(Component component)
         {
             if (component == null)
             {
                 return "null";
             }
-            string text = component.name;
-            Transform transform = component.transform;
-            int num = 0;
-            while (transform != null && num < 4)
+            return PathOf(component.transform, 4) + " [" + component.GetType().Name + "]";
+        }
+
+        private static string Path(Transform transform)
+        {
+            return PathOf(transform, 4);
+        }
+
+        private static string PathOf(Transform transform, int depth)
+        {
+            if (transform == null)
             {
-                text = transform.name + "/" + text;
-                transform = transform.parent;
-                num++;
+                return "null";
             }
-            return text + " [" + component.GetType().Name + "]";
+            string text = transform.name;
+            for (int i = 0; i < depth && transform.parent != null; i++)
+            {
+                transform = transform.parent;
+                text = transform.name + "/" + text;
+            }
+            return text;
+        }
+
+        // Объект интерфейса: по нему клик должен уходить окну, а не доске.
+        internal static bool IsUiPath(Transform transform)
+        {
+            if (transform == null)
+            {
+                return false;
+            }
+            string path = PathOf(transform, 8);
+            for (int i = 0; i < UiPaths.Length; i++)
+            {
+                if (path.IndexOf(UiPaths[i], StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static string CameraName(Camera camera)

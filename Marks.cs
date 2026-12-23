@@ -34,7 +34,7 @@ namespace BgMarks
             int num = IndexOf(target.Key);
             if (num >= 0)
             {
-                if (kind == MarkKind.None || _marks[num].Kind == kind)
+                if (_marks[num].Kind == kind)
                 {
                     RemoveAt(num, "manual");
                     return;
@@ -45,8 +45,10 @@ namespace BgMarks
                 }
                 _marks[num].Kind = kind;
                 _marks[num].Target = target;
+                // Метка, которая уже гасла, оживает, а не догорает.
+                _marks[num].FadeAt = 0f;
             }
-            else if (kind != 0)
+            else
             {
                 PlacedMark placedMark = new PlacedMark();
                 placedMark.Kind = kind;
@@ -62,7 +64,10 @@ namespace BgMarks
 
         internal static bool Has(string key)
         {
-            return !string.IsNullOrEmpty(key) && IndexOf(key) >= 0;
+            int index = IndexOf(key);
+            // Гаснущая метка уже не считается поставленной: иначе 0.2 с после
+            // снятия повторный ПКМ не открывает меню.
+            return index >= 0 && _marks[index].FadeAt <= 0f;
         }
 
         internal static void Remove(string key, string reason)

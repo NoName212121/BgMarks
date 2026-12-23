@@ -59,6 +59,22 @@ namespace BgMarks
 
         internal static void Handle()
         {
+            // По клику проверяем окна заново: кэш 0.2 с не должен пропускать
+            // ПКМ сразу после открытия списка друзей или диалога.
+            if (Input.GetMouseButtonDown(1))
+            {
+                Game.InvalidateOverlay();
+            }
+            // Окно клиента поверх доски: ПКМ принадлежит ему, мод молчит.
+            if (Game.IsUiOverlayOpen())
+            {
+                if (Input.GetMouseButtonDown(1) && Plugin.Diagnostics.Value)
+                {
+                    Plugin.Log.LogInfo("mark! blocked=ui-overlay");
+                }
+                Close();
+                return;
+            }
             if (_open && (_target == null || _target.Anchor == null))
             {
                 Close();
@@ -229,7 +245,8 @@ namespace BgMarks
             {
                 return _rect;
             }
-            return new Rect(_anchor.x - 45f, _anchor.y - 60f, 90f, 120f);
+            // Проекции нет — держим меню ровно на курсоре, без сдвига влево-вверх.
+            return new Rect(_anchor.x - 45f, _anchor.y - 45f, 90f, 90f);
         }
 
         private static void Layout()

@@ -18,12 +18,12 @@ namespace BgMarks
         Combat
     }
 
-    [BepInPlugin("com.egor.bgmarks", "BG Marks", "0.5.0")]
+    [BepInPlugin("com.egor.bgmarks", "BG Marks", "1.0.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string PluginId = "com.egor.bgmarks";
 
-        public const string Version = "0.5.0";
+        public const string Version = "1.0.0";
 
         internal static ManualLogSource Log;
 
@@ -43,19 +43,17 @@ namespace BgMarks
 
         internal static ConfigEntry<bool> SoloOnly;
 
-        private const float PhaseHold = 0.4f;
-
         private GamePhase _candidate;
 
         private float _candidateSince;
+
+        private float _phaseCheckAt = -999f;
 
         private bool _phaseReady;
 
         private string _lastError;
 
         private float _lastErrorTime;
-
-        private int _errors;
 
         private bool _reported;
 
@@ -80,13 +78,13 @@ namespace BgMarks
             Log = Logger;
             Enabled = Config.Bind("Общее", "Enabled", true, "Показывать метки. Правая кнопка мыши по существу, карте таверны, заклинанию или кнопке открывает меню метки.");
             Modifier = Config.Bind("Общее", "Modifier", "Нет", new ConfigDescription("Клавиша, которую надо удерживать вместе с правой кнопкой, чтобы открыть меню меток.", new AcceptableValueList<string>("Нет", "Ctrl", "Alt", "Shift")));
-            MarkSize = Config.Bind("Общее", "Size", 56f, new ConfigDescription("Размер метки в пикселях при высоте экрана 1080. На других разрешениях масштабируется сам.", new AcceptableValueRange<float>(28f, 96f)));
+            MarkSize = Config.Bind("Общее", "Size", 56f, new ConfigDescription("Множитель размера метки: 56 — эталон (метка 0,52 ширины карты). На других разрешениях масштабируется сам.", new AcceptableValueRange<float>(28f, 96f)));
             ClearKey = Config.Bind("Общее", "ClearKey", "Delete", "Клавиша, сбрасывающая все метки. Имя клавиши Unity, например Delete или Backspace.");
-            MarkableNames = Config.Bind("Общее", "ExtraTargets", "Button", "Части имён объектов, которые тоже можно помечать (через точку с запятой). Нужно для кнопок таверны и силы героя.");
+            MarkableNames = Config.Bind("Общее", "ExtraTargets", "", "Точные имена объектов, которые тоже можно разрешить помечать (через точку с запятой). По умолчанию пусто: кнопки таверны и сила героя распознаются сами. Поиск по части имени больше не используется.");
             ResetTag = Config.Bind("Служебное", "CombatTag", 3533, "Тег клиента, который поднимается при начале боя. Запасной признак боя, если клиент переименует IsInBattlegroundsCombatPhase. Не менять без причины.");
             Diagnostics = Config.Bind("Служебное", "Diagnostics", false, "Писать в лог фазу партии, что найдено под курсором, какие метки ставятся и когда сбрасываются.");
             SoloOnly = Config.Bind("Общее", "SoloOnly", true, "Работать только в одиночных Battlegrounds. В дуо мод полностью отключается и не мешает родным пингам.");
-            Logger.LogInfo("BG Marks 0.5.0 загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
+            Logger.LogInfo("BG Marks 1.0.0 загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
         }
 
         private static string BuildStamp()
@@ -109,10 +107,10 @@ namespace BgMarks
         {
             try
             {
-                Projection.BeginFrame();
                 MarkMenu.ReleaseInput();
                 if (Enabled.Value && SoloAllowed())
                 {
+                    Projection.BeginFrame();
                     TrackPhase();
                     if (Time.realtimeSinceStartup - _heroSelectAt > 0.25f)
                     {
@@ -129,6 +127,7 @@ namespace BgMarks
                     _wasHeroSelect = heroSelect;
                     if (Phase == GamePhase.Shop && StablePhase == GamePhase.Shop)
                     {
+                        // Handle сам молчит, если поверх доски открыто окно клиента.
                         MarkMenu.Handle();
                         Marks.Tick();
                     }
@@ -136,7 +135,8 @@ namespace BgMarks
                     {
                         MarkMenu.Close();
                     }
-                    if (KeyDown(ClearKey.Value) && Marks.Count > 0)
+                    // Delete не должен стирать метки, пока открыт чат или окно игры.
+                    if (!Game.IsWindowOpen() && KeyDown(ClearKey.Value) && Marks.Count > 0)
                     {
                         Marks.ClearAll("горячая клавиша");
                     }
@@ -164,20 +164,28 @@ namespace BgMarks
 
         private void TrackPhase()
         {
-            GamePhase gamePhase2 = (Phase = Game.CurrentPhase());
+            // Фаза меняется не чаще раза в 0.1 с: рефлексия каждый кадр не нужна,
+            // а гистерезис 0.4 с всё равно сглаживает переходы.
+            float now = Time.realtimeSinceStartup;
+            if (now - _phaseCheckAt < 0.1f)
+            {
+                return;
+            }
+            _phaseCheckAt = now;
+            GamePhase current = (Phase = Game.CurrentPhase());
             if (!_phaseReady)
             {
                 _phaseReady = true;
-                StablePhase = gamePhase2;
-                _candidate = gamePhase2;
-                _candidateSince = Time.realtimeSinceStartup;
+                StablePhase = current;
+                _candidate = current;
+                _candidateSince = now;
             }
-            else if (gamePhase2 != _candidate)
+            else if (current != _candidate)
             {
-                _candidate = gamePhase2;
-                _candidateSince = Time.realtimeSinceStartup;
+                _candidate = current;
+                _candidateSince = now;
             }
-            else if (_candidate != StablePhase && !(Time.realtimeSinceStartup - _candidateSince < 0.4f))
+            else if (_candidate != StablePhase && !(now - _candidateSince < 0.4f))
             {
                 GamePhase stablePhase = StablePhase;
                 StablePhase = _candidate;
@@ -290,7 +298,7 @@ namespace BgMarks
 
         private void OnGUI()
         {
-            if (!Enabled.Value || Phase != GamePhase.Shop || !SoloAllowed())
+            if (!Enabled.Value || Phase != GamePhase.Shop || !SoloAllowed() || Game.IsWindowOpen())
             {
                 return;
             }
@@ -326,7 +334,6 @@ namespace BgMarks
             {
                 _lastError = text;
                 _lastErrorTime = realtimeSinceStartup;
-                _errors++;
                 Log.LogError(text);
             }
         }

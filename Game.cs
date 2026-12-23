@@ -20,6 +20,8 @@ namespace BgMarks
 
         private static readonly Dictionary<Type, MethodInfo> _combatMethod = new Dictionary<Type, MethodInfo>();
 
+        private static readonly Dictionary<Type, MethodInfo[]> _heroMethods = new Dictionary<Type, MethodInfo[]>();
+
         private static readonly Dictionary<Type, bool> _isCard = new Dictionary<Type, bool>();
 
         private static Dictionary<string, Type> _gameTypes;
@@ -59,6 +61,54 @@ namespace BgMarks
         private static MethodInfo _inputSetDialog;
 
         private static bool _inputBlocked;
+
+        private static bool _inputWarned;
+
+        private static readonly UiCheck[] UiChecks = new UiCheck[9]
+        {
+            new UiCheck("ChatMgr", "IsFriendListShowing"),
+            new UiCheck("ChatMgr", "IsFriendsListShowing"),
+            new UiCheck("DialogManager", "ShowingDialog"),
+            new UiCheck("GameMenu", "IsShown"),
+            new UiCheck("OptionsMenu", "IsShown"),
+            new UiCheck("BaconGuide", "IsShown"),
+            new UiCheck("BaconGuide", "IsOpen"),
+            new UiCheck("BaconGuide", "IsShowing"),
+            new UiCheck("BattlegroundsGuide", "IsShown")
+        };
+
+        private static float _overlayAt = -999f;
+
+        private static bool _overlayOpen;
+
+        private static bool _windowOpen;
+
+        // Окно клиента, которое перекрывает доску. Методы ищутся по имени:
+        // если патч их переименует, проверка просто не сработает, а не упадёт.
+        private sealed class UiCheck
+        {
+            internal string TypeName;
+
+            internal string MethodName;
+
+            internal Type Type;
+
+            internal MethodInfo Get;
+
+            internal MethodInfo Predicate;
+
+            internal bool Failed;
+
+            internal int Retries;
+
+            internal float NextTry;
+
+            internal UiCheck(string typeName, string methodName)
+            {
+                TypeName = typeName;
+                MethodName = methodName;
+            }
+        }
 
         internal static Type FindType(string name)
         {
@@ -201,7 +251,9 @@ namespace BgMarks
                 _stateGameType = type2.GetMethod("GetGameType", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
                 _stateDuoMode = type2.GetMethod("IsBattlegroundDuoMode", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
             }
-            _modeResolved = true;
+            // Флаг ставим, только если что-то нашли: иначе один неудачный кадр
+            // навсегда оставлял мод без режима.
+            _modeResolved = _mgrGameType != null || _mgrDuoMode != null || _stateGameType != null || _stateDuoMode != null;
         }
 
         private static object MgrInstance()
@@ -331,24 +383,40 @@ namespace BgMarks
                 {
                     continue;
                 }
-                Type type = obj.GetType();
-                for (int j = 0; j < HeroSelectMethods.Length; j++)
+                MethodInfo[] methods = HeroMethodsFor(obj.GetType());
+                for (int j = 0; j < methods.Length; j++)
                 {
-                    MethodInfo method = null;
-                    try
-                    {
-                        method = type.GetMethod(HeroSelectMethods[j], BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
-                    }
-                    catch
-                    {
-                    }
-                    if (BoolMethod(obj, method))
+                    if (BoolMethod(obj, methods[j]))
                     {
                         return true;
                     }
                 }
             }
             return false;
+        }
+
+        // Методы экрана выбора героя ищем один раз на тип, а не каждые 0.25 с.
+        private static MethodInfo[] HeroMethodsFor(Type type)
+        {
+            MethodInfo[] value;
+            if (_heroMethods.TryGetValue(type, out value))
+            {
+                return value;
+            }
+            value = new MethodInfo[HeroSelectMethods.Length];
+            for (int i = 0; i < value.Length; i++)
+            {
+                try
+                {
+                    value[i] = type.GetMethod(HeroSelectMethods[i], BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                }
+                catch
+                {
+                    value[i] = null;
+                }
+            }
+            _heroMethods[type] = value;
+            return value;
         }
 
         private static void ResolveManager()
@@ -504,8 +572,12 @@ namespace BgMarks
             }
             catch (Exception ex)
             {
-                if (Plugin.Log != null)
+                // Не долбим отражение каждый кадр и не спамим лог: если сигнатура
+                // не сошлась, повтор всё равно не поможет.
+                _inputBlocked = blocked;
+                if (!_inputWarned && Plugin.Log != null)
                 {
+                    _inputWarned = true;
                     Plugin.Log.LogWarning("блокировка ввода: " + ex.Message);
                 }
             }
@@ -522,6 +594,170 @@ namespace BgMarks
             _inputSetDialog = type.GetMethod("SetGameDialogActive", BindingFlags.Instance | BindingFlags.Public, null, new Type[1] { typeof(bool) }, null);
             _inputResolved = _inputGet != null && _inputSetDialog != null;
             return _inputResolved;
+        }
+
+        // Перекрытие доски окном клиента: список друзей, подтверждение, пауза,
+        // настройки, книга знаний таверны. Результат кэшируется на 0.2 с:
+        // отражение и физический луч каждый кадр слишком дороги.
+        internal static bool IsUiOverlayOpen()
+        {
+            RefreshOverlay();
+            return _overlayOpen;
+        }
+
+        // Только окна, без проверки курсора: по этому признаку прячем отрисовку.
+        internal static bool IsWindowOpen()
+        {
+            RefreshOverlay();
+            return _windowOpen;
+        }
+
+        // Следующая проверка будет не из кэша: нужно перед кликом.
+        internal static void InvalidateOverlay()
+        {
+            _overlayAt = -999f;
+        }
+
+        private static void RefreshOverlay()
+        {
+            float now = Time.realtimeSinceStartup;
+            if (now - _overlayAt < 0.2f)
+            {
+                return;
+            }
+            _overlayAt = now;
+            string reason;
+            bool windows = WindowsOpen(out reason);
+            if (windows && !_windowOpen && Plugin.Diagnostics.Value && Plugin.Log != null)
+            {
+                Plugin.Log.LogInfo("окно клиента: " + reason + " — мод молчит");
+            }
+            _windowOpen = windows;
+            _overlayOpen = windows || PointerOverUi();
+        }
+
+        private static bool WindowsOpen(out string reason)
+        {
+            reason = null;
+            for (int i = 0; i < UiChecks.Length; i++)
+            {
+                if (UiCheckOn(UiChecks[i]))
+                {
+                    reason = UiChecks[i].TypeName + "." + UiChecks[i].MethodName;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool UiCheckOn(UiCheck check)
+        {
+            if (check.Failed)
+            {
+                return false;
+            }
+            if (check.Predicate == null)
+            {
+                if (check.Type == null)
+                {
+                    // Поиск типа дорогой (пересборка карты имён), поэтому не чаще
+                    // одной попытки в 1.5 с и не больше трёх: к началу матча
+                    // Assembly-CSharp уже загружена, дальше ждать нечего.
+                    float now = Time.realtimeSinceStartup;
+                    if (check.Retries >= 3 || now < check.NextTry)
+                    {
+                        return false;
+                    }
+                    check.Retries++;
+                    check.NextTry = now + 1.5f;
+                    check.Type = FindType(check.TypeName);
+                    if (check.Type == null)
+                    {
+                        return false;
+                    }
+                }
+                MethodInfo get;
+                MethodInfo predicate;
+                try
+                {
+                    get = check.Type.GetMethod("Get", BindingFlags.Static | BindingFlags.Public | BindingFlags.FlattenHierarchy, null, Type.EmptyTypes, null);
+                    predicate = check.Type.GetMethod(check.MethodName, BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                }
+                catch
+                {
+                    check.Failed = true;
+                    return false;
+                }
+                if (get == null || predicate == null || predicate.ReturnType != typeof(bool))
+                {
+                    check.Failed = true;
+                    return false;
+                }
+                check.Get = get;
+                check.Predicate = predicate;
+            }
+            object instance;
+            try
+            {
+                instance = check.Get.Invoke(null, null);
+            }
+            catch
+            {
+                return false;
+            }
+            return BoolMethod(instance, check.Predicate);
+        }
+
+        // Курсор над интерфейсом: камера окон (BnetCamera и подобные) видит под
+        // курсором активный коллайдер UI-слоя. Сквозь такое окно доска ПКМ не получает.
+        private static bool PointerOverUi()
+        {
+            Vector2 mouse = Input.mousePosition;
+            Camera main = Camera.main;
+            Camera[] cameras = Camera.allCameras;
+            if (cameras == null)
+            {
+                return false;
+            }
+            for (int i = 0; i < cameras.Length; i++)
+            {
+                Camera camera = cameras[i];
+                if (camera == null || !camera.isActiveAndEnabled || camera.targetTexture != null || camera == main)
+                {
+                    continue;
+                }
+                Ray ray = camera.ScreenPointToRay(new Vector3(mouse.x, mouse.y, 0f));
+                RaycastHit[] hits = Physics.RaycastAll(ray, 500f);
+                if (hits == null || hits.Length == 0)
+                {
+                    continue;
+                }
+                float nearest = float.MaxValue;
+                Collider blocker = null;
+                for (int j = 0; j < hits.Length; j++)
+                {
+                    if (hits[j].collider == null || hits[j].distance >= nearest)
+                    {
+                        continue;
+                    }
+                    nearest = hits[j].distance;
+                    blocker = hits[j].collider;
+                }
+                if (blocker == null)
+                {
+                    continue;
+                }
+                // Камера должна рисовать слой этого коллайдера, иначе это не UI-слой.
+                if ((camera.cullingMask & (1 << blocker.gameObject.layer)) == 0)
+                {
+                    continue;
+                }
+                if (Targets.IsUiPath(blocker.transform))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         internal static int TagValue(object entity, int tagId)
