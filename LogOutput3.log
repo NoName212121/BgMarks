@@ -1,0 +1,83 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Hearthstone (19.12.2026 22:02:15)
+[Info   :   BepInEx] Running under Unity v6000.3.25.14801824
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 3 plugins to load
+[Warning:   BepInEx] Skipping [BG Marks 1.0.0] because a newer version exists (BG Marks 1.0.0)
+[Info   :   BepInEx] Loading [BG Marks 1.0.0]
+[Info   :  BG Marks] BG Marks 1.0.0 загружен (сборка от 2026-12-23 17:34): ПКМ по объекту — меню метки
+[Info   :   BepInEx] Loading [HS Tweaks 1.0.5]
+[Info   : HS Tweaks] patched: speed
+[Info   : HS Tweaks] patched: board tracker
+[Info   : HS Tweaks] patched: menu button
+[Info   : HS Tweaks] patched: duos board switch
+[Info   : HS Tweaks] patched: combat action detection
+[Info   : HS Tweaks] HS Tweaks loaded: speed control + BG board tracker + settings UI
+[Message:   BepInEx] Chainloader startup complete
+[Info   :  BG Marks] клиент: GameMgr +, GameState +, GameEntity +бой, Card +, UniversalInputManager +; фаза: вне Battlegrounds
+[Info   :  BG Marks] фаза: магазин (было лобби)
+[Info   :  BG Marks] луч: Счастье [id=273 cardId=BG36_110 zone=PLAY zonePos=3 player=13] [Card] (hits=9, dist=18,79, Main Camera)
+[Info   :  BG Marks] меню метки: Счастье [id=273 cardId=BG36_110 zone=PLAY zonePos=3 player=13] [Card] ключ c273 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c273 entity=273 type=Card anchor=Счастье [id=273 cardId=BG36_110 zone=PLAY zonePos=3 player=13] [Card]
+[Info   :  BG Marks] луч: Счастье [id=273 cardId=BG36_110 zone=PLAY zonePos=3 player=13] [Card] (hits=9, dist=18,79, Main Camera)
+[Info   :  BG Marks] mark- kind=No key=c273 entity=273 type=Card anchor=Счастье [id=273 cardId=BG36_110 zone=PLAY zonePos=3 player=13] [Card] reason=ПКМ по метке
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Терпеливый разведчик [id=969 cardId=BG24_715 zone=PLAY zonePos=3 player=13] [Card] (hits=9, dist=18,80, Main Camera)
+[Info   :  BG Marks] меню метки: Терпеливый разведчик [id=969 cardId=BG24_715 zone=PLAY zonePos=3 player=13] [Card] ключ c969 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c969 entity=969 type=Card anchor=Терпеливый разведчик [id=969 cardId=BG24_715 zone=PLAY zonePos=3 player=13] [Card]
+[Info   :  BG Marks] mark- kind=Question key=c969 entity=969 type=Card anchor=Терпеливый разведчик [id=969 cardId=BG24_715 zone=PLAY zonePos=3 player=5] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 1
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Блестящее кольцо [id=1527 cardId=BG28_168 zone=PLAY zonePos=5 player=13] [Card] (hits=10, dist=18,83, Main Camera)
+[Info   :  BG Marks] меню метки: Блестящее кольцо [id=1527 cardId=BG28_168 zone=PLAY zonePos=5 player=13] [Card] ключ c1527 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c1527 entity=1527 type=Card anchor=Блестящее кольцо [id=1527 cardId=BG28_168 zone=PLAY zonePos=5 player=13] [Card]
+[Info   :  BG Marks] mark- kind=Yes key=c1527 entity=1527 type=Card anchor=Блестящее кольцо [id=1527 cardId=BG28_168 zone=REMOVEDFROMGAME zonePos=0 player=13] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 1
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Восставший всадник [id=1882 cardId=BG25_001 zone=PLAY zonePos=4 player=13] [Card] (hits=9, dist=18,79, Main Camera)
+[Info   :  BG Marks] меню метки: Восставший всадник [id=1882 cardId=BG25_001 zone=PLAY zonePos=4 player=13] [Card] ключ c1882 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c1882 entity=1882 type=Card anchor=Восставший всадник [id=1882 cardId=BG25_001 zone=PLAY zonePos=4 player=13] [Card]
+[Info   :  BG Marks] mark- kind=Yes key=c1882 entity=1882 type=Card anchor=Восставший всадник [id=1882 cardId=BG25_001 zone=REMOVEDFROMGAME zonePos=0 player=13] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 1
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Морская похлебка [id=4894 cardId=BG32_337 zone=HAND zonePos=2 player=5] [Card] (hits=5, dist=16,23, Main Camera)
+[Info   :  BG Marks] меню метки: Морская похлебка [id=4894 cardId=BG32_337 zone=HAND zonePos=2 player=5] [Card] ключ c4894 (якорь по карте)
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Палеомурлок-разведчик [id=6715 cardId=BGS_020 zone=PLAY zonePos=1 player=13] [Card] (hits=9, dist=19,13, Main Camera)
+[Info   :  BG Marks] меню метки: Палеомурлок-разведчик [id=6715 cardId=BGS_020 zone=PLAY zonePos=1 player=13] [Card] ключ c6715 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c6715 entity=6715 type=Card anchor=Палеомурлок-разведчик [id=6715 cardId=BGS_020 zone=PLAY zonePos=1 player=13] [Card]
+[Info   :  BG Marks] луч: Водный счетовод [id=6714 cardId=BG26_137 zone=PLAY zonePos=2 player=13] [Card] (hits=9, dist=18,88, Main Camera)
+[Info   :  BG Marks] меню метки: Водный счетовод [id=6714 cardId=BG26_137 zone=PLAY zonePos=2 player=13] [Card] ключ c6714 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c6714 entity=6714 type=Card anchor=Водный счетовод [id=6714 cardId=BG26_137 zone=PLAY zonePos=2 player=13] [Card]
+[Info   :  BG Marks] луч: Глубоководный вождь [id=6712 cardId=BG35_143 zone=PLAY zonePos=4 player=13] [Card] (hits=9, dist=18,79, Main Camera)
+[Info   :  BG Marks] меню метки: Глубоководный вождь [id=6712 cardId=BG35_143 zone=PLAY zonePos=4 player=13] [Card] ключ c6712 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c6712 entity=6712 type=Card anchor=Глубоководный вождь [id=6712 cardId=BG35_143 zone=PLAY zonePos=4 player=13] [Card]
+[Info   :  BG Marks] mark- kind=Yes key=c6715 entity=6715 type=Card anchor=Палеомурлок-разведчик [id=6715 cardId=BGS_020 zone=REMOVEDFROMGAME zonePos=0 player=13] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Yes key=c6714 entity=6714 type=Card anchor=Водный счетовод [id=6714 cardId=BG26_137 zone=REMOVEDFROMGAME zonePos=0 player=13] [Card] reason=начался бой
+[Info   :  BG Marks] mark- kind=Yes key=c6712 entity=6712 type=Card anchor=Глубоководный вождь [id=6712 cardId=BG35_143 zone=REMOVEDFROMGAME zonePos=0 player=13] [Card] reason=начался бой
+[Info   :  BG Marks] метки сброшены (начался бой), было 3
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] луч: Инквизитор снов [id=8301 cardId=BG32_892 zone=PLAY zonePos=3 player=13] [Card] (hits=9, dist=18,82, Main Camera)
+[Info   :  BG Marks] меню метки: Инквизитор снов [id=8301 cardId=BG32_892 zone=PLAY zonePos=3 player=13] [Card] ключ c8301 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c8301 entity=8301 type=Card anchor=Инквизитор снов [id=8301 cardId=BG32_892 zone=PLAY zonePos=3 player=13] [Card]
+[Info   :  BG Marks] mark- kind=No key=c8301 entity=8301 type=? anchor=null reason=object
+[Info   :  BG Marks] фаза: бой (было магазин)

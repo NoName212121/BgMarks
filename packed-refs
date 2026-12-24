@@ -1,0 +1,8 @@
+# pack-refs with: peeled fully-peeled sorted 
+018a083ba90f9c6e39c76eb3f888a4efa31af9fe refs/remotes/origin/0.3
+d3dc3cdcff52353d7756f64123122f6f924c33a4 refs/remotes/origin/0.4
+7c44f6e209723cdc1cf507cdf7084546ebabf7e5 refs/remotes/origin/0.4.1
+502061c8e57aa5a793bd140f8973f8fc50d22208 refs/remotes/origin/0.5
+c2556d75d7c77c75a2aa42e89b4e12972878bb45 refs/remotes/origin/1.0
+7b2e7f68f6ff55662747dfbc0bb2175791527125 refs/remotes/origin/BgMarks0.1
+6d70de5cb5142126e3db500f042a24d581cf6eb9 refs/remotes/origin/main

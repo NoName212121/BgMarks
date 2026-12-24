@@ -1,0 +1,16 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = https://github.com/NoName212121/BgMarks.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "1.0"]
+	remote = origin
+	merge = refs/heads/1.0
+[user]
+	name = NoName212121
+	email = NoName212121@users.noreply.github.com
