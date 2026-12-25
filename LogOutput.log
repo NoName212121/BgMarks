@@ -10,210 +10,233 @@
 [Message:   BepInEx] Preloader finished
 [Message:   BepInEx] Chainloader ready
 [Message:   BepInEx] Chainloader started
-[Info   :   BepInEx] 2 plugins to load
-[Info   :   BepInEx] Loading [BG Marks 1.0.2]
-[Info   :  BG Marks] BG Marks 1.0.2 загружен (сборка от 2026-12-24 08:27): ПКМ по объекту — меню метки
-[Info   :   BepInEx] Loading [HS Tweaks 1.0.5]
-[Info   : HS Tweaks] patched: speed
-[Info   : HS Tweaks] patched: board tracker
-[Info   : HS Tweaks] patched: menu button
-[Info   : HS Tweaks] patched: duos board switch
-[Info   : HS Tweaks] patched: combat action detection
-[Info   : HS Tweaks] HS Tweaks loaded: speed control + BG board tracker + settings UI
+[Info   :   BepInEx] 1 plugin to load
+[Info   :   BepInEx] Loading [BG Marks 1.0.4]
+[Info   :  BG Marks] BG Marks 1.0.4 загружен (сборка от 2026-12-25 10:15): ПКМ по объекту — меню метки
 [Message:   BepInEx] Chainloader startup complete
 [Info   :  BG Marks] клиент: GameMgr +, GameState +, GameEntity +бой, Card +, UniversalInputManager +; фаза: вне Battlegrounds
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: магазин (было лобби)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/ZoneMgr/Zone_Friendly_Play (Main Camera)
-[Info   :  BG Marks] mark! blocked=deny=Ал'акир [id=76 cardId=TB_BaconShop_HERO_76 zone=PLAY zonePos=0 player=4] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=Ал'акир [id=76 cardId=TB_BaconShop_HERO_76 zone=PLAY zonePos=0 player=4] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=Ал'акир [id=76 cardId=TB_BaconShop_HERO_76 zone=PLAY zonePos=0 player=4] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/TargettingSlushZoneForPhone (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/TargettingSlushZoneForPhone (Main Camera)
-[Info   :  BG Marks] mark! blocked=deny=Ал'акир [id=76 cardId=TB_BaconShop_HERO_76 zone=PLAY zonePos=0 player=4] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=Ал'акир [id=76 cardId=TB_BaconShop_HERO_76 zone=PLAY zonePos=0 player=4] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=Ал'акир [id=76 cardId=TB_BaconShop_HERO_76 zone=PLAY zonePos=0 player=4] [Card] zone=PLAY
-[Info   :  BG Marks] луч: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=3 player=12] [Card] (hits=9, dist=18,83, Main Camera)
-[Info   :  BG Marks] меню метки: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=3 player=12] [Card] ключ c396 (якорь по карте)
-[Info   :  BG Marks] луч: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=3 player=12] [Card] (hits=9, dist=18,79, Main Camera)
-[Info   :  BG Marks] меню метки: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=3 player=12] [Card] ключ c396 (якорь по карте)
-[Info   :  BG Marks] луч: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=3 player=12] [Card] (hits=9, dist=18,80, Main Camera)
-[Info   :  BG Marks] меню метки: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=3 player=12] [Card] ключ c396 (якорь по карте)
-[Info   :  BG Marks] луч: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=3 player=12] [Card] (hits=9, dist=18,78, Main Camera)
-[Info   :  BG Marks] меню метки: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=3 player=12] [Card] ключ c396 (якорь по карте)
-[Info   :  BG Marks] луч: Иглошкур-геомант [id=394 cardId=BG20_100 zone=PLAY zonePos=2 player=12] [Card] (hits=9, dist=18,82, Main Camera)
-[Info   :  BG Marks] меню метки: Иглошкур-геомант [id=394 cardId=BG20_100 zone=PLAY zonePos=2 player=12] [Card] ключ c394 (якорь по карте)
-[Info   :  BG Marks] луч: Баюбот [id=392 cardId=BG26_146 zone=PLAY zonePos=1 player=12] [Card] (hits=9, dist=19,01, Main Camera)
-[Info   :  BG Marks] меню метки: Баюбот [id=392 cardId=BG26_146 zone=PLAY zonePos=1 player=12] [Card] ключ c392 (якорь по карте)
-[Info   :  BG Marks] луч: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=2 player=12] [Card] (hits=9, dist=18,74, Main Camera)
-[Info   :  BG Marks] меню метки: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=2 player=12] [Card] ключ c396 (якорь по карте)
-[Info   :  BG Marks] mark+ kind=Yes key=c396 entity=396 type=Card anchor=Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=2 player=12] [Card] size=96 screen=1920x1080
-[Info   :  BG Marks] луч: Баюбот [id=392 cardId=BG26_146 zone=PLAY zonePos=1 player=12] [Card] (hits=9, dist=18,92, Main Camera)
-[Info   :  BG Marks] меню метки: Баюбот [id=392 cardId=BG26_146 zone=PLAY zonePos=1 player=12] [Card] ключ c392 (якорь по карте)
-[Info   :  BG Marks] луч: Иглошкур-геомант [id=394 cardId=BG20_100 zone=PLAY zonePos=1 player=4] [Card] (hits=7, dist=18,60, Main Camera)
-[Info   :  BG Marks] меню метки: Иглошкур-геомант [id=394 cardId=BG20_100 zone=PLAY zonePos=1 player=4] [Card] ключ c394 (якорь по карте)
-[Info   :  BG Marks] mark+ kind=Pin key=c394 entity=394 type=Card anchor=Иглошкур-геомант [id=394 cardId=BG20_100 zone=PLAY zonePos=1 player=4] [Card] size=96 screen=1920x1080
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] луч: Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=2 player=12] [Card] (hits=9, dist=18,79, Main Camera)
-[Info   :  BG Marks] mark- kind=Yes key=c396 entity=396 type=Card anchor=Счастье [id=396 cardId=BG36_110 zone=PLAY zonePos=2 player=12] [Card] reason=ПКМ по метке
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] окно клиента: книга существ (RootObject/Pucks) — мод молчит
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: бой (было магазин)
 [Info   :  BG Marks] фаза: магазин (было бой)
-[Info   :  BG Marks] mark- kind=Pin key=c394 entity=394 type=? anchor=null reason=object
-[Info   :  BG Marks] луч: Баюбот [id=686 cardId=BG26_146 zone=PLAY zonePos=3 player=12] [Card] (hits=9, dist=18,76, Main Camera)
-[Info   :  BG Marks] меню метки: Баюбот [id=686 cardId=BG26_146 zone=PLAY zonePos=3 player=12] [Card] ключ c686 (якорь по карте)
-[Info   :  BG Marks] mark+ kind=No key=c686 entity=686 type=Card anchor=Баюбот [id=686 cardId=BG26_146 zone=PLAY zonePos=3 player=12] [Card] size=96 screen=1920x1080
-[Info   :  BG Marks] луч: Зловещая пророчица [id=684 cardId=BG31_330 zone=PLAY zonePos=2 player=12] [Card] (hits=9, dist=18,78, Main Camera)
-[Info   :  BG Marks] меню метки: Зловещая пророчица [id=684 cardId=BG31_330 zone=PLAY zonePos=2 player=12] [Card] ключ c684 (якорь по карте)
-[Info   :  BG Marks] mark+ kind=No key=c684 entity=684 type=Card anchor=Зловещая пророчица [id=684 cardId=BG31_330 zone=PLAY zonePos=2 player=12] [Card] size=96 screen=1920x1080
-[Info   :  BG Marks] луч: Собиратель завсегдатаев [id=682 cardId=BG37_400 zone=PLAY zonePos=1 player=12] [Card] (hits=9, dist=18,94, Main Camera)
-[Info   :  BG Marks] меню метки: Собиратель завсегдатаев [id=682 cardId=BG37_400 zone=PLAY zonePos=1 player=12] [Card] ключ c682 (якорь по карте)
-[Info   :  BG Marks] mark+ kind=No key=c682 entity=682 type=Card anchor=Собиратель завсегдатаев [id=682 cardId=BG37_400 zone=PLAY zonePos=1 player=12] [Card] size=96 screen=1920x1080
-[Info   :  BG Marks] луч: Баюбот [id=686 cardId=BG26_146 zone=PLAY zonePos=3 player=12] [Card] (hits=9, dist=18,77, Main Camera)
-[Info   :  BG Marks] mark- kind=No key=c686 entity=686 type=Card anchor=Баюбот [id=686 cardId=BG26_146 zone=PLAY zonePos=3 player=12] [Card] reason=ПКМ по метке
-[Info   :  BG Marks] луч: Зловещая пророчица [id=684 cardId=BG31_330 zone=PLAY zonePos=2 player=12] [Card] (hits=9, dist=18,76, Main Camera)
-[Info   :  BG Marks] mark- kind=No key=c684 entity=684 type=Card anchor=Зловещая пророчица [id=684 cardId=BG31_330 zone=PLAY zonePos=2 player=12] [Card] reason=ПКМ по метке
-[Info   :  BG Marks] луч: Собиратель завсегдатаев [id=682 cardId=BG37_400 zone=PLAY zonePos=1 player=12] [Card] (hits=9, dist=18,92, Main Camera)
-[Info   :  BG Marks] mark- kind=No key=c682 entity=682 type=Card anchor=Собиратель завсегдатаев [id=682 cardId=BG37_400 zone=PLAY zonePos=1 player=12] [Card] reason=ПКМ по метке
-[Info   :  BG Marks] луч: Баюбот [id=686 cardId=BG26_146 zone=PLAY zonePos=3 player=12] [Card] (hits=9, dist=18,83, Main Camera)
-[Info   :  BG Marks] меню метки: Баюбот [id=686 cardId=BG26_146 zone=PLAY zonePos=3 player=12] [Card] ключ c686 (якорь по карте)
-[Info   :  BG Marks] mark+ kind=Question key=c686 entity=686 type=Card anchor=Баюбот [id=686 cardId=BG26_146 zone=PLAY zonePos=3 player=12] [Card] size=96 screen=1920x1080
-[Info   :  BG Marks] луч: Баюбот [id=686 cardId=BG26_146 zone=PLAY zonePos=3 player=12] [Card] (hits=9, dist=18,76, Main Camera)
-[Info   :  BG Marks] mark- kind=Question key=c686 entity=686 type=Card anchor=Баюбот [id=686 cardId=BG26_146 zone=PLAY zonePos=3 player=12] [Card] reason=ПКМ по метке
-[Info   :  BG Marks] луч: Обновление [id=657 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=4] [Card] (hits=3, dist=18,77, Main Camera)
-[Info   :  BG Marks] меню метки: Обновление [id=657 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=4] [Card] ключ c657 (якорь по карте)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: магазин (было бой)
-[Info   :  BG Marks] луч: Иглошкур-геомант [id=1569 cardId=BG20_100 zone=PLAY zonePos=1 player=12] [Card] (hits=9, dist=19,07, Main Camera)
-[Info   :  BG Marks] меню метки: Иглошкур-геомант [id=1569 cardId=BG20_100 zone=PLAY zonePos=1 player=12] [Card] ключ c1569 (якорь по карте)
-[Info   :  BG Marks] mark+ kind=No key=c1569 entity=1569 type=Card anchor=Иглошкур-геомант [id=1569 cardId=BG20_100 zone=PLAY zonePos=1 player=12] [Card] size=96 screen=1920x1080
-[Info   :  BG Marks] mark- kind=No key=c1569 entity=1569 type=Card anchor=Иглошкур-геомант [id=1569 cardId=BG20_100 zone=SETASIDE zonePos=0 player=4] [Card] reason=начался бой, pin=keep
-[Info   :  BG Marks] метки сброшены (начался бой), снято 1, пинов осталось 0
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] луч: Золотой призер [id=1995 cardId=BG32_236 zone=PLAY zonePos=3 player=13] [Card] (hits=9, dist=18,78, Main Camera)
+[Info   :  BG Marks] меню метки: Золотой призер [id=1995 cardId=BG32_236 zone=PLAY zonePos=3 player=13] [Card] ключ c1995 (якорь по карте)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
+[Info   :  BG Marks] луч: Услужливый лаборант [id=4264 cardId=BG35_150 zone=PLAY zonePos=4 player=13] [Card] (hits=9, dist=18,86, Main Camera)
+[Info   :  BG Marks] меню метки: Услужливый лаборант [id=4264 cardId=BG35_150 zone=PLAY zonePos=4 player=13] [Card] ключ c4264 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c4264 entity=4264 type=Card anchor=Услужливый лаборант [id=4264 cardId=BG35_150 zone=PLAY zonePos=4 player=13] [Card] size=96 screen=1920x1080
+[Info   :  BG Marks] луч: Промоутер боли [id=4263 cardId=BG37_007 zone=PLAY zonePos=5 player=5] [Card] (hits=7, dist=18,76, Main Camera)
+[Info   :  BG Marks] меню метки: Промоутер боли [id=4263 cardId=BG37_007 zone=PLAY zonePos=5 player=5] [Card] ключ c4263 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Question key=c4263 entity=4263 type=Card anchor=Промоутер боли [id=4263 cardId=BG37_007 zone=PLAY zonePos=5 player=5] [Card] size=96 screen=1920x1080
+[Info   :  BG Marks] луч: Промоутер боли [id=4111 cardId=BG37_007 zone=PLAY zonePos=6 player=5] [Card] (hits=7, dist=18,96, Main Camera)
+[Info   :  BG Marks] меню метки: Промоутер боли [id=4111 cardId=BG37_007 zone=PLAY zonePos=6 player=5] [Card] ключ c4111 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c4111 entity=4111 type=Card anchor=Промоутер боли [id=4111 cardId=BG37_007 zone=PLAY zonePos=6 player=5] [Card] size=96 screen=1920x1080
+[Info   :  BG Marks] луч: Баюбот [id=3470 cardId=BG26_146 zone=PLAY zonePos=4 player=5] [Card] (hits=7, dist=18,59, Main Camera)
+[Info   :  BG Marks] меню метки: Баюбот [id=3470 cardId=BG26_146 zone=PLAY zonePos=4 player=5] [Card] ключ c3470 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c3470 entity=3470 type=Card anchor=Баюбот [id=3470 cardId=BG26_146 zone=PLAY zonePos=4 player=5] [Card] size=96 screen=1920x1080
+[Info   :  BG Marks] луч: Могучая У'ча [id=4114 cardId=BG37_330 zone=PLAY zonePos=3 player=5] [Card] (hits=7, dist=18,60, Main Camera)
+[Info   :  BG Marks] меню метки: Могучая У'ча [id=4114 cardId=BG37_330 zone=PLAY zonePos=3 player=5] [Card] ключ c4114 (якорь по карте)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] mark+ kind=Yes key=c4114 entity=4114 type=Card anchor=Могучая У'ча [id=4114 cardId=BG37_330 zone=PLAY zonePos=3 player=5] [Card] size=96 screen=1920x1080
+[Info   :  BG Marks] окно клиента: книга существ (RootObject/Pucks) — мод молчит
+[Info   :  BG Marks] окно клиента: книга существ (RootObject/Pucks) — мод молчит
+[Info   :  BG Marks] окно клиента: книга существ (RootObject/Pucks) — мод молчит
+[Info   :  BG Marks] окно клиента: книга существ (RootObject/Pucks) — мод молчит
+[Info   :  BG Marks] окно клиента: книга существ (RootObject/Pucks) — мод молчит
+[Info   :  BG Marks] книга: открыта=True (книга существ (RootObject/Pucks)), тип Puck=True, путь Pucks=True
+[Info   :  BG Marks] окно клиента: книга существ (RootObject/Pucks) — мод молчит
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] mark! blocked=ui-overlay
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] луч: Летучая обезьяна [id=3469 cardId=BG37_326 zone=PLAY zonePos=2 player=5] [Card] (hits=7, dist=18,74, Main Camera)
+[Info   :  BG Marks] меню метки: Летучая обезьяна [id=3469 cardId=BG37_326 zone=PLAY zonePos=2 player=5] [Card] ключ c3469 (якорь по карте)
+[Info   :  BG Marks] mark- kind=Yes key=c4114 entity=4114 type=Card anchor=Могучая У'ча [id=4114 cardId=BG37_330 zone=PLAY zonePos=3 player=5] [Card] reason=начался бой, pin=keep
+[Info   :  BG Marks] mark- kind=No key=c3470 entity=3470 type=Card anchor=Баюбот [id=3470 cardId=BG26_146 zone=PLAY zonePos=4 player=5] [Card] reason=начался бой, pin=keep
+[Info   :  BG Marks] mark- kind=Yes key=c4111 entity=4111 type=Card anchor=Промоутер боли [id=4111 cardId=BG37_007 zone=PLAY zonePos=6 player=5] [Card] reason=начался бой, pin=keep
+[Info   :  BG Marks] mark- kind=Question key=c4263 entity=4263 type=Card anchor=Промоутер боли [id=4263 cardId=BG37_007 zone=PLAY zonePos=5 player=5] [Card] reason=начался бой, pin=keep
+[Info   :  BG Marks] mark- kind=No key=c4264 entity=4264 type=Card anchor=Услужливый лаборант [id=4264 cardId=BG35_150 zone=REMOVEDFROMGAME zonePos=0 player=13] [Card] reason=начался бой, pin=keep
+[Info   :  BG Marks] метки сброшены (начался бой), снято 5, пинов осталось 0
 [Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: магазин (было бой)
-[Info   :  BG Marks] луч: Хрономальный волынщик [id=3840 cardId=BG34_Giant_069 zone=PLAY zonePos=3 player=4] [Card] (hits=7, dist=18,66, Main Camera)
-[Info   :  BG Marks] меню метки: Хрономальный волынщик [id=3840 cardId=BG34_Giant_069 zone=PLAY zonePos=3 player=4] [Card] ключ c3840 (якорь по карте)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] луч: Банан в меню [id=6980 cardId=BG28_897 zone=HAND zonePos=1 player=5] [Card] (hits=5, dist=15,97, Main Camera)
+[Info   :  BG Marks] меню метки: Банан в меню [id=6980 cardId=BG28_897 zone=HAND zonePos=1 player=5] [Card] ключ c6980 (якорь по карте)
+[Info   :  BG Marks] луч: Банан в меню [id=6980 cardId=BG28_897 zone=HAND zonePos=1 player=5] [Card] (hits=5, dist=15,95, Main Camera)
+[Info   :  BG Marks] меню метки: Банан в меню [id=6980 cardId=BG28_897 zone=HAND zonePos=1 player=5] [Card] ключ c6980 (якорь по карте)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] луч: Летучая обезьяна [id=5715 cardId=BG37_326 zone=PLAY zonePos=5 player=5] [Card] (hits=7, dist=18,66, Main Camera)
+[Info   :  BG Marks] меню метки: Летучая обезьяна [id=5715 cardId=BG37_326 zone=PLAY zonePos=5 player=5] [Card] ключ c5715 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c5715 entity=5715 type=Card anchor=Летучая обезьяна [id=5715 cardId=BG37_326 zone=PLAY zonePos=5 player=5] [Card] size=96 screen=1920x1080
+[Info   :  BG Marks] луч: Создательница прототипа [id=7845 cardId=BG37_018 zone=PLAY zonePos=6 player=5] [Card] (hits=7, dist=18,84, Main Camera)
+[Info   :  BG Marks] меню метки: Создательница прототипа [id=7845 cardId=BG37_018 zone=PLAY zonePos=6 player=5] [Card] ключ c7845 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c7845 entity=7845 type=Card anchor=Создательница прототипа [id=7845 cardId=BG37_018 zone=PLAY zonePos=6 player=5] [Card] size=96 screen=1920x1080
+[Info   :  BG Marks] луч: Промоутер боли [id=7588 cardId=BG37_007_G zone=PLAY zonePos=4 player=5] [Card] (hits=7, dist=18,60, Main Camera)
+[Info   :  BG Marks] меню метки: Промоутер боли [id=7588 cardId=BG37_007_G zone=PLAY zonePos=4 player=5] [Card] ключ c7588 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c7588 entity=7588 type=Card anchor=Промоутер боли [id=7588 cardId=BG37_007_G zone=PLAY zonePos=4 player=5] [Card] size=96 screen=1920x1080
+[Info   :  BG Marks] луч: Королева богомолов [id=7712 cardId=BG22_402 zone=PLAY zonePos=2 player=5] [Card] (hits=7, dist=18,80, Main Camera)
+[Info   :  BG Marks] меню метки: Королева богомолов [id=7712 cardId=BG22_402 zone=PLAY zonePos=2 player=5] [Card] ключ c7712 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=No key=c7712 entity=7712 type=Card anchor=Королева богомолов [id=7712 cardId=BG22_402 zone=PLAY zonePos=2 player=5] [Card] size=96 screen=1920x1080
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] луч: Хрономальный бессмертный [id=6380 cardId=BG34_Giant_597 zone=PLAY zonePos=3 player=5] [Card] (hits=7, dist=18,69, Main Camera)
+[Info   :  BG Marks] меню метки: Хрономальный бессмертный [id=6380 cardId=BG34_Giant_597 zone=PLAY zonePos=3 player=5] [Card] ключ c6380 (якорь по карте)
+[Info   :  BG Marks] mark+ kind=Yes key=c6380 entity=6380 type=Card anchor=Хрономальный бессмертный [id=6380 cardId=BG34_Giant_597 zone=PLAY zonePos=3 player=5] [Card] size=96 screen=1920x1080
+[Info   :  BG Marks] mark- kind=Yes key=c6380 entity=6380 type=Card anchor=Хрономальный бессмертный [id=6380 cardId=BG34_Giant_597 zone=PLAY zonePos=3 player=5] [Card] reason=начался бой, pin=keep
+[Info   :  BG Marks] mark- kind=No key=c7712 entity=7712 type=Card anchor=Королева богомолов [id=7712 cardId=BG22_402 zone=PLAY zonePos=2 player=5] [Card] reason=начался бой, pin=keep
+[Info   :  BG Marks] mark- kind=Yes key=c7588 entity=7588 type=Card anchor=Промоутер боли [id=7588 cardId=BG37_007_G zone=PLAY zonePos=4 player=5] [Card] reason=начался бой, pin=keep
+[Info   :  BG Marks] mark- kind=No key=c7845 entity=7845 type=Card anchor=Создательница прототипа [id=7845 cardId=BG37_018 zone=PLAY zonePos=6 player=5] [Card] reason=начался бой, pin=keep
+[Info   :  BG Marks] mark- kind=No key=c5715 entity=5715 type=Card anchor=Летучая обезьяна [id=5715 cardId=BG37_326 zone=PLAY zonePos=5 player=5] [Card] reason=начался бой, pin=keep
+[Info   :  BG Marks] метки сброшены (начался бой), снято 5, пинов осталось 0
 [Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: магазин (было бой)
-[Info   :  BG Marks] луч: Безжалостный страж [id=8300 cardId=BG37_510 zone=PLAY zonePos=5 player=4] [Card] (hits=7, dist=18,65, Main Camera)
-[Info   :  BG Marks] меню метки: Безжалостный страж [id=8300 cardId=BG37_510 zone=PLAY zonePos=5 player=4] [Card] ключ c8300 (якорь по карте)
-[Info   :  BG Marks] луч: Безжалостный страж [id=8300 cardId=BG37_510 zone=PLAY zonePos=5 player=4] [Card] (hits=7, dist=18,70, Main Camera)
-[Info   :  BG Marks] меню метки: Безжалостный страж [id=8300 cardId=BG37_510 zone=PLAY zonePos=5 player=4] [Card] ключ c8300 (якорь по карте)
-[Info   :  BG Marks] mark+ kind=No key=c8300 entity=8300 type=Card anchor=Безжалостный страж [id=8300 cardId=BG37_510 zone=PLAY zonePos=5 player=4] [Card] size=96 screen=1920x1080
-[Info   :  BG Marks] луч: Хрономальная Морхи [id=7006 cardId=BG37_Giant_899 zone=PLAY zonePos=6 player=4] [Card] (hits=7, dist=18,92, Main Camera)
-[Info   :  BG Marks] меню метки: Хрономальная Морхи [id=7006 cardId=BG37_Giant_899 zone=PLAY zonePos=6 player=4] [Card] ключ c7006 (якорь по карте)
-[Info   :  BG Marks] mark+ kind=No key=c7006 entity=7006 type=Card anchor=Хрономальная Морхи [id=7006 cardId=BG37_Giant_899 zone=PLAY zonePos=6 player=4] [Card] size=96 screen=1920x1080
-[Info   :  BG Marks] луч: Бесстрашная авантюристка [id=7005 cardId=BG37_035 zone=PLAY zonePos=5 player=4] [Card] (hits=7, dist=18,66, Main Camera)
-[Info   :  BG Marks] меню метки: Бесстрашная авантюристка [id=7005 cardId=BG37_035 zone=PLAY zonePos=5 player=4] [Card] ключ c7005 (якорь по карте)
-[Info   :  BG Marks] луч: Хрономальный свинобразик [id=7950 cardId=BG34_Giant_608 zone=PLAY zonePos=2 player=4] [Card] (hits=7, dist=18,88, Main Camera)
-[Info   :  BG Marks] меню метки: Хрономальный свинобразик [id=7950 cardId=BG34_Giant_608 zone=PLAY zonePos=2 player=4] [Card] ключ c7950 (якорь по карте)
-[Info   :  BG Marks] луч: Хрономальный волынщик [id=8215 cardId=BG34_Giant_069_G zone=PLAY zonePos=3 player=4] [Card] (hits=7, dist=18,69, Main Camera)
-[Info   :  BG Marks] меню метки: Хрономальный волынщик [id=8215 cardId=BG34_Giant_069_G zone=PLAY zonePos=3 player=4] [Card] ключ c8215 (якорь по карте)
-[Info   :  BG Marks] mark+ kind=Pin key=c8215 entity=8215 type=Card anchor=Хрономальный волынщик [id=8215 cardId=BG34_Giant_069_G zone=PLAY zonePos=3 player=4] [Card] size=96 screen=1920x1080
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] луч: Обновление [id=7917 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=4] [Card] (hits=3, dist=18,88, Main Camera)
-[Info   :  BG Marks] меню метки: Обновление [id=7917 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=4] [Card] ключ c7917 (якорь по карте)
-[Info   :  BG Marks] луч: Заморозить [id=7918 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=4] [Card] (hits=4, dist=18,64, Main Camera)
-[Info   :  BG Marks] меню метки: Заморозить [id=7918 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=4] [Card] ключ c7918 (якорь по карте)
-[Info   :  BG Marks] луч: Заморозить [id=7918 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=4] [Card] (hits=4, dist=18,69, Main Camera)
-[Info   :  BG Marks] меню метки: Заморозить [id=7918 cardId=TB_BaconShopLockAll_Button zone=PLAY zonePos=0 player=4] [Card] ключ c7918 (якорь по карте)
-[Info   :  BG Marks] луч: Обновление [id=7917 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=4] [Card] (hits=3, dist=18,83, Main Camera)
-[Info   :  BG Marks] меню метки: Обновление [id=7917 cardId=TB_BaconShop_8p_Reroll_Button zone=PLAY zonePos=0 player=4] [Card] ключ c7917 (якорь по карте)
-[Info   :  BG Marks] mark! blocked=deny=Бармен Боб [id=54 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=12] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=Бармен Боб [id=54 cardId=TB_BaconShopBob zone=PLAY zonePos=0 player=12] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=Таверна 6-го уровня [id=7920 cardId=TB_BaconShopTechUp06_Button zone=PLAY zonePos=0 player=4] [Card] zone=PLAY
-[Info   :  BG Marks] луч: Таверна 6-го уровня [id=7920 cardId=TB_BaconShopTechUp06_Button zone=PLAY zonePos=0 player=4] [Card] (hits=3, dist=18,86, Main Camera)
-[Info   :  BG Marks] меню метки: Таверна 6-го уровня [id=7920 cardId=TB_BaconShopTechUp06_Button zone=PLAY zonePos=0 player=4] [Card] ключ c7920 (якорь по карте)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/PassActionArea (Main Camera)
-[Info   :  BG Marks] окно клиента: ChatMgr.IsFriendListShowing — мод молчит
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=ui-overlay
-[Info   :  BG Marks] mark! blocked=deny=Вокалибри [id=8490 cardId=BG26_805 zone=PLAY zonePos=2 player=12] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=Зловещая пророчица [id=8491 cardId=BG31_330 zone=PLAY zonePos=1 player=12] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck5/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck6/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] mark! blocked=deny=Мстительный проповедник [id=8489 cardId=BG37_054 zone=PLAY zonePos=3 player=12] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck7/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck7/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck7/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] луч: Безжалостный страж [id=8300 cardId=BG37_510 zone=PLAY zonePos=7 player=4] [Card] (hits=7, dist=19,10, Main Camera)
-[Info   :  BG Marks] mark- kind=No key=c8300 entity=8300 type=Card anchor=Безжалостный страж [id=8300 cardId=BG37_510 zone=PLAY zonePos=7 player=4] [Card] reason=ПКМ по метке
-[Info   :  BG Marks] луч: Хрономальная Морхи [id=7006 cardId=BG37_Giant_899 zone=PLAY zonePos=6 player=4] [Card] (hits=7, dist=18,88, Main Camera)
-[Info   :  BG Marks] mark- kind=No key=c7006 entity=7006 type=Card anchor=Хрономальная Морхи [id=7006 cardId=BG37_Giant_899 zone=PLAY zonePos=6 player=4] [Card] reason=ПКМ по метке
-[Info   :  BG Marks] луч: Хрономальный волынщик [id=8215 cardId=BG34_Giant_069_G zone=PLAY zonePos=3 player=4] [Card] (hits=7, dist=18,65, Main Camera)
-[Info   :  BG Marks] mark- kind=Pin key=c8215 entity=8215 type=Card anchor=Хрономальный волынщик [id=8215 cardId=BG34_Giant_069_G zone=PLAY zonePos=3 player=4] [Card] reason=ПКМ по метке
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck7/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] mark! blocked=deny=Вокалибри [id=8490 cardId=BG26_805 zone=PLAY zonePos=2 player=12] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck6/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] луч: Хрономальный восстановитель [id=7004 cardId=BG37_Giant_816 zone=PLAY zonePos=4 player=4] [Card] (hits=8, dist=18,59, Main Camera)
-[Info   :  BG Marks] меню метки: Хрономальный восстановитель [id=7004 cardId=BG37_Giant_816 zone=PLAY zonePos=4 player=4] [Card] ключ c7004 (якорь по карте)
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck7/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck7/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] луч: Хрономальный восстановитель [id=7004 cardId=BG37_Giant_816 zone=PLAY zonePos=4 player=4] [Card] (hits=8, dist=18,61, Main Camera)
-[Info   :  BG Marks] меню метки: Хрономальный восстановитель [id=7004 cardId=BG37_Giant_816 zone=PLAY zonePos=4 player=4] [Card] ключ c7004 (якорь по карте)
-[Info   :  BG Marks] луч: Хрономальный восстановитель [id=7004 cardId=BG37_Giant_816 zone=PLAY zonePos=4 player=4] [Card] (hits=8, dist=18,60, Main Camera)
-[Info   :  BG Marks] меню метки: Хрономальный восстановитель [id=7004 cardId=BG37_Giant_816 zone=PLAY zonePos=4 player=4] [Card] ключ c7004 (якорь по карте)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/BoardStandardGame(Clone)/Colliders/DeckActionArea (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] mark! blocked=allowlist hit=Bacon(Clone)/Colliders/DragPlane (Main Camera)
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck7/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] mark! blocked=deny=Мстительный проповедник [id=8489 cardId=BG37_054 zone=PLAY zonePos=3 player=12] [Card] zone=PLAY
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck7/BattlegroundsGuidePuck/Minion [Card] zone=?
-[Info   :  BG Marks] mark! blocked=deny=RootObject/Pucks/Puck7/BattlegroundsGuidePuck/Minion [Card] zone=?
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
 [Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] фаза: магазин (было бой)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] фаза: бой (было магазин)
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
+[Info   :  BG Marks] окно клиента: GameMenu.IsShown — мод молчит
+[Info   :  BG Marks] книга: открыта=False (), тип Puck=True, путь Pucks=False
