@@ -49,13 +49,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="Plugin.cs" />
-    <Compile Include="Game.cs" />
-    <Compile Include="Projection.cs" />
-    <Compile Include="Targets.cs" />
-    <Compile Include="Bubbles.cs" />
-    <Compile Include="Marks.cs" />
-    <Compile Include="MarkMenu.cs" />
+    <Compile Include="src\Plugin.cs" />
+    <Compile Include="src\Game.cs" />
+    <Compile Include="src\Projection.cs" />
+    <Compile Include="src\Targets.cs" />
+    <Compile Include="src\Bubbles.cs" />
+    <Compile Include="src\Marks.cs" />
+    <Compile Include="src\MarkMenu.cs" />
   </ItemGroup>
 
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

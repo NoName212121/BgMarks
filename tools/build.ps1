@@ -111,7 +111,7 @@ Get-ChildItem -LiteralPath $lib -Filter *.dll | ForEach-Object {
 $references += '/reference:System.dll'
 $references += '/reference:System.Core.dll'
 
-$sources = Get-ChildItem -LiteralPath $root -Filter *.cs | ForEach-Object { '"' + $_.FullName + '"' }
+$sources = Get-ChildItem -LiteralPath (Join-Path $root 'src') -Filter *.cs | ForEach-Object { '"' + $_.FullName + '"' }
 
 Write-Step "Компиляция"
 $arguments = @(

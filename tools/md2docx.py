@@ -96,8 +96,9 @@ def convert(md_path, out_path, title='Документ'):
 
 
 if __name__ == '__main__':
-    base = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(base, 'HANDOFF.md')
-    dst = os.path.join(base, 'Поля_Сражений_HANDOFF.docx')
+    tools_dir = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.dirname(tools_dir)
+    src = os.path.join(root, 'docs', 'HANDOFF.md')
+    dst = os.path.join(root, 'docs', 'Поля_Сражений_HANDOFF.docx')
     convert(src, dst, title='Поля Сражений: передача знаний')
     print('saved:', dst, os.path.getsize(dst), 'bytes')
