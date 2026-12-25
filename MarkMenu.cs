@@ -1,27 +1,30 @@
-using System;
 using UnityEngine;
 
-// Колесо из пузырьков вокруг цели.
+// Меню из четырёх пузырьков у цели.
+//
+// Пузырьки собраны плотным «облаком» у верхнего края карты, как в Дуэтах:
+//   ❓  ✅        верхний ряд (над кромкой карты)
+//   📌  ❌        нижний ряд (нахлёстом на верх карты)
+// Расстояния считаются в размерах самого пузырька, а не в долях карты:
+// поэтому на большой карте (герой, кнопка) меню не разлетается на соседние карты.
 
 namespace BgMarks
 {
     internal static class MarkMenu
     {
-        private static readonly MarkKind[] Kinds = new MarkKind[3]
+        private static readonly MarkKind[] Kinds = new MarkKind[4]
         {
             MarkKind.Question,
             MarkKind.Yes,
+            MarkKind.Pin,
             MarkKind.No
         };
 
-        // ❓ — слева сверху, ✅ — справа сверху, ❌ — по центру сверху.
-        private static readonly float[] Angle = new float[3] { -58f, 58f, 0f };
+        // Половина расстояния между колонками и между рядами, в размерах пузырька.
+        private const float SpreadX = 0.56f;
+        private const float SpreadY = 0.46f;
 
-        private static readonly float[] Tail = new float[3] { 58f, -58f, 0f };
-
-        private const float DegToRad = (float)Math.PI / 180f;
-
-        private static readonly Rect[] Rects = new Rect[3];
+        private static readonly Rect[] Rects = new Rect[4];
 
         private static bool _open;
 
@@ -36,6 +39,10 @@ namespace BgMarks
         private static bool _rectValid;
 
         private static float _size;
+
+        private static float _centerX;
+
+        private static float _centerY;
 
         private static bool _inputBlocked;
 
@@ -65,7 +72,7 @@ namespace BgMarks
             {
                 Game.InvalidateOverlay();
             }
-            // Окно клиента поверх доски: ПКМ принадлежит ему, мод молчит.
+            // Окно клиента поверх доски (в том числе книга существ): ПКМ принадлежит ему.
             if (Game.IsUiOverlayOpen())
             {
                 if (Input.GetMouseButtonDown(1) && Plugin.Diagnostics.Value)
@@ -130,19 +137,39 @@ namespace BgMarks
                 return;
             }
             Vector2 point = Input.mousePosition;
-            for (int i = 0; i < Rects.Length; i++)
+            int num = HitIndex(point);
+            if (num >= 0)
             {
-                if (Rects[i].Contains(point))
-                {
-                    Marks.Apply(Kinds[i], _target);
-                    Close();
-                    return;
-                }
+                Marks.Apply(Kinds[num], _target);
             }
             Close();
         }
 
-        // 1/2/3 — поставить метку под курсором, 0 или Backspace — снять.
+        // Какой пузырёк под курсором. Квадраты пузырьков нахлёстываются,
+        // поэтому из всех, что содержат точку, берём ближайший по центру.
+        private static int HitIndex(Vector2 point)
+        {
+            int num = -1;
+            float num2 = float.MaxValue;
+            for (int i = 0; i < Rects.Length; i++)
+            {
+                if (Rects[i].Contains(point))
+                {
+                    float num3 = point.x - Rects[i].center.x;
+                    float num4 = point.y - Rects[i].center.y;
+                    float num5 = num3 * num3 + num4 * num4;
+                    if (num5 < num2)
+                    {
+                        num2 = num5;
+                        num = i;
+                    }
+                }
+            }
+            return num;
+        }
+
+        // 1/2/3/4 — поставить метку под курсором, 0 или Backspace — снять.
+        // 1 — ❓, 2 — ✅, 3 — ❌, 4 — 📌 (порядок как в README).
         private static void Hotkeys()
         {
             if (Input.GetKeyDown(KeyCode.Alpha1))
@@ -154,6 +181,10 @@ namespace BgMarks
                 ApplyHot(1);
             }
             else if (Input.GetKeyDown(KeyCode.Alpha3))
+            {
+                ApplyHot(3);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha4))
             {
                 ApplyHot(2);
             }
@@ -252,23 +283,29 @@ namespace BgMarks
         private static void Layout()
         {
             Rect rect = CurrentRect();
-            float num = (float)Screen.height / 1080f;
-            float value = Mathf.Clamp(Plugin.MarkSize.Value * num * 1.45f, 26f, 200f);
-            float num2 = Mathf.Max(rect.width, 48f);
-            float num3 = Mathf.Max(rect.height, 48f);
-            value = (_size = Mathf.Clamp(value, num2 * 0.34f, num2 * 0.52f));
-            float num4 = num2 * 0.6f;
-            float num5 = num3 * 0.56f;
-            float x = rect.center.x;
-            float y = rect.center.y;
-            for (int i = 0; i < Rects.Length; i++)
-            {
-                float f = Angle[i] * ((float)Math.PI / 180f);
-                float num6 = x + Mathf.Sin(f) * num4;
-                float num7 = y + Mathf.Cos(f) * num5;
-                Rects[i] = new Rect(num6 - value * 0.5f, num7 - value * 0.5f, value, value);
-            }
+            float size = (_size = Marks.SizePx());
+            // Кластер стоит на верхней кромке карты: по горизонтали — центр карты,
+            // по вертикали — верхний край. Пузырьки перекрывают друг друга.
+            _centerX = rect.center.x;
+            _centerY = rect.center.y + rect.height * 0.5f;
+            float dx = size * SpreadX;
+            float dy = size * SpreadY;
+            Rects[0] = MakeRect(_centerX - dx, _centerY + dy, size);
+            Rects[1] = MakeRect(_centerX + dx, _centerY + dy, size);
+            Rects[2] = MakeRect(_centerX - dx, _centerY - dy, size);
+            Rects[3] = MakeRect(_centerX + dx, _centerY - dy, size);
             ClampToScreen();
+        }
+
+        private static Rect MakeRect(float x, float y, float size)
+        {
+            return new Rect(x - size * 0.5f, y - size * 0.5f, size, size);
+        }
+
+        // Угол хвоста: пузырёк показывает хвостом на центр кластера.
+        private static float TailAngle(float x, float y)
+        {
+            return Mathf.Atan2(_centerX - x, y - _centerY) * 57.29577951308232f;
         }
 
         private static void ClampToScreen()
@@ -331,15 +368,16 @@ namespace BgMarks
             {
                 Layout();
                 Vector2 point = Input.mousePosition;
+                int num5 = HitIndex(point);
                 float num = Mathf.Clamp01((Time.realtimeSinceStartup - _openedAt) / 0.12f);
                 float num2 = 1f - (1f - num) * (1f - num);
                 float num3 = 0.7f + 0.3f * num2;
                 for (int i = 0; i < Rects.Length; i++)
                 {
                     Rect rect = Rects[i];
-                    bool flag = rect.Contains(point);
+                    bool flag = num5 == i;
                     float num4 = num3 * ((!flag) ? 1f : 1.08f);
-                    Marks.DrawAt(rect.center.x, rect.center.y, _size * num4, Kinds[i], (!flag) ? 0.95f : 1f, Tail[i]);
+                    Marks.DrawAt(rect.center.x, rect.center.y, _size * num4, Kinds[i], (!flag) ? 0.95f : 1f, TailAngle(rect.center.x, rect.center.y));
                 }
             }
         }

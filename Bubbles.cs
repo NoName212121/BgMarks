@@ -4,13 +4,12 @@ using UnityEngine;
 
 // Пузырьки и значки в стиле «облака» из Дуэтов: плотный тёмный контур,
 // нейтральный пергамент с градиентом и светлой фаской, мягкая тень
-// и изогнутый хвост из угла к цели.
+// и изогнутый хвост, повёрнутый к цели.
 // Всё по-прежнему рисуется кодом: ни одного файла-ресурса.
 //
-// Ориентация хвоста:
-//   tailTilt > 0  — пузырь слева от цели, хвост из правого нижнего угла вправо-вниз;
-//   tailTilt < 0  — пузырь справа от цели, хвост из левого нижнего угла влево-вниз;
-//   tailTilt = 0  — одиночная метка, хвост из левого нижнего угла влево-вниз.
+// Хвост задаётся углом tailAngle (градусы, 0 — вниз, 90 — вправо,
+// 180 — вверх, -90 — влево). Так пузырёк меню всегда показывает хвостом
+// на центр кластера, а одиночная метка — на карту.
 
 namespace BgMarks
 {
@@ -18,7 +17,8 @@ namespace BgMarks
     {
         Yes = 1,
         No = 2,
-        Question = 3
+        Question = 3,
+        Pin = 4
     }
 
     internal static class Bubbles
@@ -27,7 +27,7 @@ namespace BgMarks
 
         private const float DegToRad = (float)Math.PI / 180f;
 
-        private const int MaxTilt = 65;
+        private const int MaxAngle = 180;
 
         // Геометрия пузыря в нормированных координатах (x, y в [-1, 1], y вверх).
         private const float CenterY = 0.18f;
@@ -55,18 +55,18 @@ namespace BgMarks
 
         private static readonly Color IconOutline = new Color(0.118f, 0.078f, 0.047f);  // #1E140C
 
-        internal static Texture2D For(MarkKind kind, float tailTilt)
+        internal static Texture2D For(MarkKind kind, float tailAngle)
         {
-            int num = (int)Math.Round((double)tailTilt / 5.0) * 5;
-            if (num > MaxTilt)
+            int num = (int)Math.Round((double)tailAngle / 5.0) * 5;
+            if (num > MaxAngle)
             {
-                num = MaxTilt;
+                num = MaxAngle;
             }
-            if (num < -MaxTilt)
+            if (num < -MaxAngle)
             {
-                num = -MaxTilt;
+                num = -MaxAngle;
             }
-            int key = (int)kind * 1000 + (num + 100);
+            int key = (int)kind * 1000 + (num + 200);
             Texture2D value;
             if (_cache.TryGetValue(key, out value) && value != null)
             {
@@ -139,6 +139,10 @@ namespace BgMarks
             {
                 return new Color(0.80f, 0.16f, 0.08f);
             }
+            if (kind == MarkKind.Pin)
+            {
+                return new Color(0.13f, 0.45f, 0.80f);
+            }
             return new Color(0.80f, 0.52f, 0.10f);
         }
 
@@ -149,29 +153,29 @@ namespace BgMarks
             return Mathf.Min(a, b);
         }
 
-        // Изогнутый сужающийся хвост из нижнего угла пузыря к цели.
+        // Изогнутый сужающийся хвост, повёрнутый на угол tilt:
+        // 0 — вниз (пузырь над целью), 180 — вверх (пузырь под целью),
+        // 90 — вправо (пузырь слева), -90 — влево (пузырь справа).
         private static float TailShape(float x, float y, int tilt)
         {
-            float sign = (tilt >= 0) ? 1f : -1f;
-            if (tilt == 0)
-            {
-                sign = -1f; // одиночная метка: хвост из левого нижнего угла
-            }
-            float ax = 0.30f * sign;
-            float ay = -0.28f;
-            float cx = 0.60f * sign;
-            float cy = -0.50f;
-            float bx = 0.48f * sign;
-            float by = -0.74f;
+            float f = (float)tilt * DegToRad;
+            float dx = Mathf.Sin(f);
+            float dy = 0f - Mathf.Cos(f);
+            float ax = dx * 0.28f;
+            float ay = CenterY + dy * 0.28f;
+            float bx = dx * 0.80f;
+            float by = CenterY + dy * 0.80f;
+            float bend = 0.10f;
+            float cx = dx * 0.56f - dy * bend;
+            float cy = CenterY + dy * 0.56f + dx * bend;
             float best = float.MaxValue;
-            const int Steps = 14;
-            for (int i = 0; i <= Steps; i++)
+            for (int i = 0; i <= 16; i++)
             {
-                float t = (float)i / (float)Steps;
+                float t = (float)i / 16f;
                 float mt = 1f - t;
                 float px = mt * mt * ax + 2f * mt * t * cx + t * t * bx;
                 float py = mt * mt * ay + 2f * mt * t * cy + t * t * by;
-                float w = 0.22f + (0.035f - 0.22f) * t;
+                float w = 0.20f + (0.03f - 0.20f) * t;
                 float d = Distance(x, y, px, py) - w;
                 if (d < best)
                 {
@@ -183,21 +187,28 @@ namespace BgMarks
 
         private static float IconShape(MarkKind kind, float px, float py)
         {
-            float py2 = py - CenterY;
+            float cy = py - CenterY;
             if (kind == MarkKind.Yes)
             {
-                return Mathf.Min(Segment(px, py2, -0.34f, 0.00f, -0.07f, -0.26f) - 0.115f,
-                    Segment(px, py2, -0.07f, -0.26f, 0.38f, 0.34f) - 0.115f);
+                return Mathf.Min(Segment(px, cy, -0.34f, 0.00f, -0.07f, -0.26f) - 0.115f,
+                    Segment(px, cy, -0.07f, -0.26f, 0.38f, 0.34f) - 0.115f);
             }
             if (kind == MarkKind.No)
             {
-                return Mathf.Min(Segment(px, py2, -0.33f, -0.33f, 0.33f, 0.33f) - 0.110f,
-                    Segment(px, py2, -0.33f, 0.33f, 0.33f, -0.33f) - 0.110f);
+                return Mathf.Min(Segment(px, cy, -0.33f, -0.33f, 0.33f, 0.33f) - 0.110f,
+                    Segment(px, cy, -0.33f, 0.33f, 0.33f, -0.33f) - 0.110f);
+            }
+            if (kind == MarkKind.Pin)
+            {
+                // Булавка: круглая головка, перекладина и ножка.
+                return Mathf.Min(Circle(px, cy, 0f, 0.24f, 0.155f),
+                    Mathf.Min(RoundBox(px, cy - 0.06f, 0.20f, 0.045f, 0.03f),
+                        Segment(px, cy, 0f, -0.08f, 0f, -0.40f) - 0.045f));
             }
             // Знак "?" уменьшен на ~12%, чтобы дуга не вылезала за край пузыря.
-            return Mathf.Min(Arc(px, py2, 0f, 0.205f, 0.205f, 15f, 205f) - 0.072f,
-                Mathf.Min(Segment(px, py2, 0.132f, 0.326f, 0.005f, 0.035f) - 0.072f,
-                    Circle(px, py2, 0f, -0.238f, 0.075f)));
+            return Mathf.Min(Arc(px, cy, 0f, 0.205f, 0.205f, 15f, 205f) - 0.072f,
+                Mathf.Min(Segment(px, cy, 0.132f, 0.326f, 0.005f, 0.035f) - 0.072f,
+                    Circle(px, cy, 0f, -0.238f, 0.075f)));
         }
 
         private static float RoundBox(float px, float py, float halfX, float halfY, float radius)

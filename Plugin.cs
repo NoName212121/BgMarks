@@ -18,12 +18,12 @@ namespace BgMarks
         Combat
     }
 
-    [BepInPlugin("com.egor.bgmarks", "BG Marks", "1.0.0")]
+    [BepInPlugin("com.egor.bgmarks", "BG Marks", "1.0.3")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string PluginId = "com.egor.bgmarks";
 
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.3";
 
         internal static ManualLogSource Log;
 
@@ -42,6 +42,8 @@ namespace BgMarks
         internal static ConfigEntry<bool> Diagnostics;
 
         internal static ConfigEntry<bool> SoloOnly;
+
+        private static ConfigEntry<int> _sizeVersion;
 
         private GamePhase _candidate;
 
@@ -78,13 +80,20 @@ namespace BgMarks
             Log = Logger;
             Enabled = Config.Bind("Общее", "Enabled", true, "Показывать метки. Правая кнопка мыши по существу, карте таверны, заклинанию или кнопке открывает меню метки.");
             Modifier = Config.Bind("Общее", "Modifier", "Нет", new ConfigDescription("Клавиша, которую надо удерживать вместе с правой кнопкой, чтобы открыть меню меток.", new AcceptableValueList<string>("Нет", "Ctrl", "Alt", "Shift")));
-            MarkSize = Config.Bind("Общее", "Size", 56f, new ConfigDescription("Множитель размера метки: 56 — эталон (метка 0,52 ширины карты). На других разрешениях масштабируется сам.", new AcceptableValueRange<float>(28f, 96f)));
+            MarkSize = Config.Bind("Общее", "Size", 96f, new ConfigDescription("Высота метки в пикселях при 1080p: 96 — как в дуо. На других разрешениях масштабируется от высоты экрана и не зависит от размера карты.", new AcceptableValueRange<float>(48f, 160f)));
             ClearKey = Config.Bind("Общее", "ClearKey", "Delete", "Клавиша, сбрасывающая все метки. Имя клавиши Unity, например Delete или Backspace.");
             MarkableNames = Config.Bind("Общее", "ExtraTargets", "", "Точные имена объектов, которые тоже можно разрешить помечать (через точку с запятой). По умолчанию пусто: кнопки таверны и сила героя распознаются сами. Поиск по части имени больше не используется.");
             ResetTag = Config.Bind("Служебное", "CombatTag", 3533, "Тег клиента, который поднимается при начале боя. Запасной признак боя, если клиент переименует IsInBattlegroundsCombatPhase. Не менять без причины.");
             Diagnostics = Config.Bind("Служебное", "Diagnostics", false, "Писать в лог фазу партии, что найдено под курсором, какие метки ставятся и когда сбрасываются.");
             SoloOnly = Config.Bind("Общее", "SoloOnly", true, "Работать только в одиночных Battlegrounds. В дуо мод полностью отключается и не мешает родным пингам.");
-            Logger.LogInfo("BG Marks 1.0.0 загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
+            _sizeVersion = Config.Bind("Служебное", "SizeVersion", 0, "Служебное: версия смысла параметра Size. Не менять вручную.");
+            if (_sizeVersion.Value < 2)
+            {
+                // В 1.0.0 Size был множителем, с 1.0.2 это высота метки в пикселях (1080p).
+                MarkSize.Value = 96f;
+                _sizeVersion.Value = 2;
+            }
+            Logger.LogInfo("BG Marks 1.0.3 загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
         }
 
         private static string BuildStamp()
@@ -199,7 +208,8 @@ namespace BgMarks
             switch (to)
             {
             case GamePhase.Combat:
-                Marks.ClearAll("начался бой");
+                // В бой уходят только булавки.
+                Marks.ClearAll("начался бой", true);
                 break;
             case GamePhase.Shop:
                 if (from != GamePhase.Combat)
@@ -208,7 +218,7 @@ namespace BgMarks
                 }
                 break;
             default:
-                Marks.ClearAll((from != 0) ? "выход из партии" : "выход из игры");
+                Marks.ClearAll((from != GamePhase.Outside) ? "выход из партии" : "выход из игры");
                 break;
             }
             if (Diagnostics.Value)
@@ -298,7 +308,9 @@ namespace BgMarks
 
         private void OnGUI()
         {
-            if (!Enabled.Value || Phase != GamePhase.Shop || !SoloAllowed() || Game.IsWindowOpen())
+            // В бою рисуются только булавки; при открытом окне клиента
+            // (друзья, настройки, книга существ) метки не рисуются вовсе.
+            if (!Enabled.Value || !SoloAllowed() || Game.IsWindowOpen() || (Phase != GamePhase.Shop && (Phase != GamePhase.Combat || !Marks.HasPins)))
             {
                 return;
             }

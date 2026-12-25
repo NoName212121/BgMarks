@@ -2,6 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Хранилище меток и их отрисовка.
+//
+// Метка живёт, пока её карта лежит на доске или в таверне (зона PLAY / SETASIDE).
+// Как только карта уходит в руку (купили), в сброс или сгорает — метка снимается:
+// за картой в руку она больше не переезжает.
 
 namespace BgMarks
 {
@@ -23,6 +27,31 @@ namespace BgMarks
             {
                 return _marks.Count;
             }
+        }
+
+        // Есть ли живая булавка: только ради неё метки рисуются в бою.
+        internal static bool HasPins
+        {
+            get
+            {
+                for (int i = 0; i < _marks.Count; i++)
+                {
+                    if (_marks[i].Kind == MarkKind.Pin && _marks[i].FadeAt <= 0f)
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+
+        // Размер метки в пикселях: настройка Size задана для 1080p и
+        // масштабируется от высоты экрана, от размера карты не зависит.
+        internal static float SizePx()
+        {
+            float scale = (float)Screen.height / 1080f;
+            float value = Mathf.Clamp(Plugin.MarkSize.Value, 32f, 200f) * scale;
+            return Mathf.Clamp(value, 24f, (float)Screen.height * 0.22f);
         }
 
         internal static void Apply(MarkKind kind, MarkTarget target)
@@ -57,7 +86,7 @@ namespace BgMarks
                 _marks.Add(placedMark);
                 if (Plugin.Diagnostics.Value)
                 {
-                    Plugin.Log.LogInfo(Describe("+", kind, target));
+                    Plugin.Log.LogInfo(Describe("+", kind, target) + " size=" + Mathf.RoundToInt(SizePx()) + " screen=" + Screen.width + "x" + Screen.height);
                 }
             }
         }
@@ -132,53 +161,98 @@ namespace BgMarks
             return -1;
         }
 
-        internal static void ClearAll(string reason)
+        // keepPins = true — при начале боя стираются все метки, кроме булавок.
+        internal static void ClearAll(string reason, bool keepPins = false)
         {
             if (_marks.Count == 0)
             {
                 return;
             }
-            if (Plugin.Diagnostics.Value)
+            if (!keepPins)
             {
-                for (int i = 0; i < _marks.Count; i++)
+                if (Plugin.Diagnostics.Value)
                 {
-                    PlacedMark placedMark = _marks[i];
-                    if (placedMark != null && placedMark.Target != null)
+                    for (int i = 0; i < _marks.Count; i++)
                     {
-                        Plugin.Log.LogInfo(Describe("-", placedMark.Kind, placedMark.Target) + " reason=" + reason);
+                        PlacedMark placedMark = _marks[i];
+                        if (placedMark != null && placedMark.Target != null)
+                        {
+                            Plugin.Log.LogInfo(Describe("-", placedMark.Kind, placedMark.Target) + " reason=" + reason);
+                        }
                     }
+                    Plugin.Log.LogInfo("метки сброшены (" + reason + "), было " + _marks.Count);
                 }
-                Plugin.Log.LogInfo("метки сброшены (" + reason + "), было " + _marks.Count);
+                _marks.Clear();
+                return;
             }
-            _marks.Clear();
+            int removed = 0;
+            for (int i = _marks.Count - 1; i >= 0; i--)
+            {
+                PlacedMark placedMark = _marks[i];
+                if (placedMark.Kind != MarkKind.Pin)
+                {
+                    if (Plugin.Diagnostics.Value && placedMark.Target != null)
+                    {
+                        Plugin.Log.LogInfo(Describe("-", placedMark.Kind, placedMark.Target) + " reason=" + reason + ", pin=keep");
+                    }
+                    _marks.RemoveAt(i);
+                    removed++;
+                }
+            }
+            if (Plugin.Diagnostics.Value && removed > 0)
+            {
+                Plugin.Log.LogInfo("метки сброшены (" + reason + "), снято " + removed + ", пинов осталось " + _marks.Count);
+            }
         }
 
         internal static void Tick()
         {
             float now = Time.realtimeSinceStartup;
-            for (int num = _marks.Count - 1; num >= 0; num--)
+            for (int i = _marks.Count - 1; i >= 0; i--)
             {
-                if (_marks[num].FadeAt > 0f && now - _marks[num].FadeAt >= 0.2f)
+                if (_marks[i].FadeAt > 0f && now - _marks[i].FadeAt >= 0.2f)
                 {
-                    _marks.RemoveAt(num);
+                    _marks.RemoveAt(i);
                 }
             }
-            for (int num = _marks.Count - 1; num >= 0; num--)
+            for (int i = _marks.Count - 1; i >= 0; i--)
             {
-                MarkTarget target = _marks[num].Target;
+                MarkTarget target = _marks[i].Target;
                 if (target == null || target.Anchor == null)
                 {
-                    RemoveAt(num, "object");
+                    RemoveAt(i, "object");
                 }
                 else if (target.Card)
                 {
-                    int num2 = Game.EntityId(target.Anchor);
-                    if (num2 > 0 && num2 != target.EntityId)
+                    int num = Game.EntityId(target.Anchor);
+                    if (num > 0 && num != target.EntityId)
                     {
-                        RemoveAt(num, "entity " + target.EntityId + ">" + num2);
+                        RemoveAt(i, "entity " + target.EntityId + ">" + num);
+                    }
+                    else
+                    {
+                        // Карта ушла с доски: куплена в руку, сброшена или сгорела.
+                        // За картой в руку метка не едет — снимаем.
+                        string zone = Game.ZoneOf(target.Anchor);
+                        if (ZoneGone(zone))
+                        {
+                            RemoveAt(i, "зона " + zone);
+                        }
                     }
                 }
             }
+        }
+
+        // Зоны, в которых метка жить не должна: рука, колода, сброс, «убрано из игры».
+        // PLAY — доска и таверна, SETASIDE — карты, отложенные на время боя
+        // (там живут булавки, переживающие бой).
+        private static bool ZoneGone(string zone)
+        {
+            if (string.IsNullOrEmpty(zone))
+            {
+                return false;
+            }
+            return zone != "PLAY" && zone != "SETASIDE";
         }
 
         internal static void Draw()
@@ -187,35 +261,45 @@ namespace BgMarks
             {
                 return;
             }
-            float num = (float)Screen.height / 1080f;
-            // Размер метки — доля ширины карты (0.52), как в эталоне.
-            // Настройка Size работает множителем: 56 (по умолчанию) даёт ровно 0.52.
-            float sizeScale = Plugin.MarkSize.Value / 56f;
             for (int i = 0; i < _marks.Count; i++)
             {
                 MarkTarget target = _marks[i].Target;
+                if (target == null || target.Anchor == null || !target.Anchor.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+                if (MarkMenu.IsOpen && MarkMenu.TargetKey == target.Key)
+                {
+                    continue;
+                }
+                // В бою рисуются только булавки.
+                if (Plugin.Phase != GamePhase.Shop && _marks[i].Kind != MarkKind.Pin)
+                {
+                    continue;
+                }
                 Rect rect;
                 Camera camera;
-                if (target != null && !(target.Anchor == null) && (!MarkMenu.IsOpen || !(MarkMenu.TargetKey == target.Key)) && Projection.TryScreenRect(target.Anchor, target.Body, target.Mesh, out rect, out camera))
+                if (!Projection.TryScreenRect(target.Anchor, target.Body, target.Mesh, out rect, out camera))
                 {
-                    float size = Mathf.Clamp(rect.width * 0.52f * sizeScale, 20f * num, 180f * num);
-                    // Метка садится на верхний правый угол портрета, с лёгким нахлёстом на рамку.
-                    float centerX = Mathf.Clamp(rect.center.x + rect.width * 0.35f, size * 0.5f, (float)Screen.width - size * 0.5f);
-                    float centerY = Mathf.Clamp(rect.center.y + rect.height * 0.42f, size * 0.55f, (float)Screen.height - size * 0.55f);
-                    float alpha = 1f;
-                    float num3 = Time.realtimeSinceStartup - _marks[i].Born;
-                    if (num3 < 0.12f)
-                    {
-                        alpha = Mathf.Clamp01(num3 / 0.12f);
-                    }
-                    if (_marks[i].FadeAt > 0f)
-                    {
-                        alpha *= Mathf.Clamp01(1f - (Time.realtimeSinceStartup - _marks[i].FadeAt) / 0.2f);
-                    }
-                    // tailTilt = 0 — вариант с хвостом из левого нижнего угла влево-вниз,
-                    // то есть хвост смотрит на карту, а не от неё.
-                    DrawAt(centerX, centerY, size, _marks[i].Kind, alpha);
+                    continue;
                 }
+                float size = SizePx();
+                // Метка садится на верхний правый угол портрета, с лёгким нахлёстом на рамку.
+                float centerX = Mathf.Clamp(rect.center.x + rect.width * 0.35f, size * 0.5f, (float)Screen.width - size * 0.5f);
+                float centerY = Mathf.Clamp(rect.center.y + rect.height * 0.42f, size * 0.55f, (float)Screen.height - size * 0.55f);
+                float alpha = 1f;
+                float age = Time.realtimeSinceStartup - _marks[i].Born;
+                if (age < 0.12f)
+                {
+                    alpha = Mathf.Clamp01(age / 0.12f);
+                }
+                if (_marks[i].FadeAt > 0f)
+                {
+                    alpha *= Mathf.Clamp01(1f - (Time.realtimeSinceStartup - _marks[i].FadeAt) / 0.2f);
+                }
+                // Хвост смотрит на центр карты.
+                float tailAngle = Mathf.Atan2(rect.center.x - centerX, centerY - rect.center.y) * 57.29577951308232f;
+                DrawAt(centerX, centerY, size, _marks[i].Kind, alpha, tailAngle);
             }
         }
 
@@ -224,9 +308,9 @@ namespace BgMarks
             DrawAt(centerX, centerY, size, kind, alpha, 0f);
         }
 
-        internal static void DrawAt(float centerX, float centerY, float size, MarkKind kind, float alpha, float tailTilt)
+        internal static void DrawAt(float centerX, float centerY, float size, MarkKind kind, float alpha, float tailAngle)
         {
-            Texture2D texture2D = Bubbles.For(kind, tailTilt);
+            Texture2D texture2D = Bubbles.For(kind, tailAngle);
             if (!(texture2D == null))
             {
                 Color color = GUI.color;
