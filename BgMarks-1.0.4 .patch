@@ -1,0 +1,756 @@
+diff --git a/AssemblyInfo.cs b/AssemblyInfo.cs
+new file mode 100644
+index 0000000..0f71f56
+--- /dev/null
++++ b/AssemblyInfo.cs
+@@ -0,0 +1,7 @@
++using System.Reflection;
++
++[assembly: AssemblyTitle("BgMarks")]
++[assembly: AssemblyProduct("BgMarks")]
++[assembly: AssemblyVersion("1.0.4.0")]
++[assembly: AssemblyFileVersion("1.0.4.0")]
++[assembly: AssemblyInformationalVersion("1.0.4")]
+diff --git a/BgMarks.csproj b/BgMarks.csproj
+index 6b16e04..5e19508 100644
+--- a/BgMarks.csproj
++++ b/BgMarks.csproj
+@@ -49,6 +49,7 @@
+   </ItemGroup>
+ 
+   <ItemGroup>
++    <Compile Include="AssemblyInfo.cs" />
+     <Compile Include="Plugin.cs" />
+     <Compile Include="Game.cs" />
+     <Compile Include="Projection.cs" />
+diff --git a/Game.cs b/Game.cs
+index df1ddaf..0281431 100644
+--- a/Game.cs
++++ b/Game.cs
+@@ -7,6 +7,19 @@ using UnityEngine;
+ 
+ namespace BgMarks
+ {
++    // Публичные bool-методы Entity без параметров (проверено по Assembly-CSharp.dll).
++    internal enum EntityCheck
++    {
++        GameModeButton,
++        HeroPower,
++        Hero,
++        Minion,
++        BaconSpell,
++        Spell,
++        SecretLike,
++        Friendly
++    }
++
+     internal static class Game
+     {
+         private static readonly Dictionary<Type, MethodInfo> _tagMethod = new Dictionary<Type, MethodInfo>();
+@@ -20,6 +33,20 @@ namespace BgMarks
+ 
+         private static readonly Dictionary<Type, MethodInfo> _combatMethod = new Dictionary<Type, MethodInfo>();
+ 
++        private static readonly Dictionary<Type, MethodInfo[]> _entityChecks = new Dictionary<Type, MethodInfo[]>();
++
++        private static readonly string[] EntityCheckNames = new string[8]
++        {
++            "IsGameModeButton",
++            "IsHeroPower",
++            "IsHero",
++            "IsMinion",
++            "IsBaconSpell",
++            "IsSpell",
++            "IsSecretLike",
++            "IsControlledByFriendlySidePlayer"
++        };
++
+         private static readonly Dictionary<Type, MethodInfo[]> _heroMethods = new Dictionary<Type, MethodInfo[]>();
+ 
+         private static readonly Dictionary<Type, bool> _isCard = new Dictionary<Type, bool>();
+@@ -596,6 +623,56 @@ namespace BgMarks
+             return _inputResolved;
+         }
+ 
++        private static bool _textInputResolved;
++
++        private static MethodInfo _textInputActive;
++
++        // Активен ли текстовый ввод (чат, переименование): хоткеи меток молчат.
++        // Если метода нет в клиенте — просто false.
++        internal static bool IsTextInputActive()
++        {
++            if (!_textInputResolved)
++            {
++                _textInputResolved = true;
++                Type type = FindType("UniversalInputManager");
++                if (type != null)
++                {
++                    try
++                    {
++                        _textInputActive = type.GetMethod("IsTextInputActive", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
++                    }
++                    catch
++                    {
++                        _textInputActive = null;
++                    }
++                    if (_textInputActive != null && _textInputActive.ReturnType != typeof(bool))
++                    {
++                        _textInputActive = null;
++                    }
++                }
++            }
++            if (_textInputActive == null)
++            {
++                return false;
++            }
++            if (_inputGet == null)
++            {
++                ResolveInput();
++            }
++            if (_inputGet == null)
++            {
++                return false;
++            }
++            try
++            {
++                return BoolMethod(_inputGet.Invoke(null, null), _textInputActive);
++            }
++            catch
++            {
++                return false;
++            }
++        }
++
+         // Перекрытие доски окном клиента: список друзей, подтверждение, пауза,
+         // настройки, книга знаний таверны. Результат кэшируется на 0.2 с:
+         // отражение и физический луч каждый кадр слишком дороги.
+@@ -802,6 +879,53 @@ namespace BgMarks
+             }
+         }
+ 
++        // bool-метод Entity через кэшируемую рефлексию.
++        // null — сущность или метод не найдены: вызывающий берёт запасную проверку.
++        internal static bool? EntityFlag(Component card, EntityCheck check)
++        {
++            object obj = EntityOf(card);
++            if (obj == null)
++            {
++                return null;
++            }
++            Type type = obj.GetType();
++            MethodInfo[] value;
++            if (!_entityChecks.TryGetValue(type, out value))
++            {
++                value = new MethodInfo[EntityCheckNames.Length];
++                for (int i = 0; i < value.Length; i++)
++                {
++                    try
++                    {
++                        value[i] = type.GetMethod(EntityCheckNames[i], BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
++                    }
++                    catch
++                    {
++                        value[i] = null;
++                    }
++                    if (value[i] != null && value[i].ReturnType != typeof(bool))
++                    {
++                        value[i] = null;
++                    }
++                }
++                _entityChecks[type] = value;
++            }
++            MethodInfo methodInfo = value[(int)check];
++            if (methodInfo == null)
++            {
++                return null;
++            }
++            try
++            {
++                object obj2 = methodInfo.Invoke(obj, null);
++                return (obj2 is bool) ? (bool?)(bool)obj2 : null;
++            }
++            catch
++            {
++                return null;
++            }
++        }
++
+         private static object EntityOf(Component card)
+         {
+             if (card == null)
+diff --git a/MarkMenu.cs b/MarkMenu.cs
+index 8f594e7..80b866c 100644
+--- a/MarkMenu.cs
++++ b/MarkMenu.cs
+@@ -119,6 +119,16 @@ namespace BgMarks
+                     }
+                 }
+             }
++            // ЛКМ по помеченной кнопке режима или силе героя снимает обычную
++            // метку (как в Дуо); Pin на кнопке остаётся.
++            if (!_open && Marks.Count > 0 && Input.GetMouseButtonDown(0))
++            {
++                MarkTarget markTarget = Targets.Find(Input.mousePosition);
++                if (markTarget != null && Marks.Has(markTarget.Key) && Targets.IsButtonOrHeroPower(markTarget))
++                {
++                    Marks.RemoveNormal(markTarget.Key, "ЛКМ по кнопке");
++                }
++            }
+             Hotkeys();
+             if (!_open)
+             {
+@@ -172,6 +182,11 @@ namespace BgMarks
+         // 1 — ❓, 2 — ✅, 3 — ❌, 4 — 📌 (порядок как в README).
+         private static void Hotkeys()
+         {
++            // Текстовый ввод (чат, переименование): цифры и Backspace принадлежат ему.
++            if (Game.IsTextInputActive())
++            {
++                return;
++            }
+             if (Input.GetKeyDown(KeyCode.Alpha1))
+             {
+                 ApplyHot(0);
+diff --git a/Marks.cs b/Marks.cs
+index aeba7ed..d9ed3ce 100644
+--- a/Marks.cs
++++ b/Marks.cs
+@@ -1,3 +1,4 @@
++using System;
+ using System.Collections.Generic;
+ using UnityEngine;
+ 
+@@ -15,12 +16,15 @@ namespace BgMarks
+         internal MarkTarget Target;
+         internal float Born;
+         internal float FadeAt;   // > 0 — метка снимается (fade-out)
++        internal bool CombatRecovery; // пин пережил бой: запасной поиск по CardId только в окне восстановления
+     }
+ 
+     internal static class Marks
+     {
+         private static readonly List<PlacedMark> _marks = new List<PlacedMark>();
+ 
++        private static float _rebindAt = -999f;
++
+         internal static int Count
+         {
+             get
+@@ -108,6 +112,16 @@ namespace BgMarks
+             }
+         }
+ 
++        // ЛКМ по помеченной кнопке снимает только обычную метку; Pin остаётся.
++        internal static void RemoveNormal(string key, string reason)
++        {
++            int index = IndexOf(key);
++            if (index >= 0 && _marks[index].Kind != MarkKind.Pin)
++            {
++                FadeOut(index, reason);
++            }
++        }
++
+         private static void FadeOut(int index, string reason)
+         {
+             if (index < 0 || index >= _marks.Count)
+@@ -205,6 +219,19 @@ namespace BgMarks
+             }
+         }
+ 
++        // Combat -> Shop: оставшиеся пины получают право на запасной поиск
++        // по CardId в окне восстановления стола. Обычная продажа в Shop — нет.
++        internal static void BeginCombatRecovery()
++        {
++            for (int i = 0; i < _marks.Count; i++)
++            {
++                if (_marks[i].Kind == MarkKind.Pin)
++                {
++                    _marks[i].CombatRecovery = true;
++                }
++            }
++        }
++
+         internal static void Tick()
+         {
+             float now = Time.realtimeSinceStartup;
+@@ -215,37 +242,236 @@ namespace BgMarks
+                     _marks.RemoveAt(i);
+                 }
+             }
++            // После боя клиент пару секунд восстанавливает стол: в это окно
++            // пины не удаляются, а перецепляются к живым картам в PLAY.
++            bool grace = now < Plugin.CombatGraceUntil;
++            bool lostPins = false;
+             for (int i = _marks.Count - 1; i >= 0; i--)
+             {
+-                MarkTarget target = _marks[i].Target;
++                PlacedMark placedMark = _marks[i];
++                MarkTarget target = placedMark.Target;
++                bool pin = placedMark.Kind == MarkKind.Pin;
+                 if (target == null || target.Anchor == null)
+                 {
+-                    RemoveAt(i, "object");
++                    if (pin && target != null)
++                    {
++                        lostPins = true;
++                        if (grace)
++                        {
++                            continue;
++                        }
++                    }
++                    else
++                    {
++                        RemoveAt(i, "object");
++                        continue;
++                    }
+                 }
+                 else if (target.Card)
+                 {
++                    string zone = Game.ZoneOf(target.Anchor);
++                    if (zone == "HAND")
++                    {
++                        // Купили из таверны в руку: за покупкой метка не едет.
++                        // Метка, поставленная на карту в руке, там и живёт.
++                        if (target.OriginZone != "HAND")
++                        {
++                            RemoveAt(i, "зона HAND");
++                            continue;
++                        }
++                        target.Zone = zone;
++                        continue;
++                    }
++                    else if (target.OriginZone == "HAND" && zone == "PLAY")
++                    {
++                        // Разыграна из руки на стол: обычные метки снимаем,
++                        // пин остаётся на разыгранном существе.
++                        if (!pin)
++                        {
++                            RemoveAt(i, "разыграна из руки");
++                            continue;
++                        }
++                        target.OriginZone = "PLAY";
++                    }
+                     int num = Game.EntityId(target.Anchor);
+-                    if (num > 0 && num != target.EntityId)
++                    bool entityChanged = num > 0 && num != target.EntityId;
++                    if (ZoneGone(zone) || entityChanged)
+                     {
+-                        RemoveAt(i, "entity " + target.EntityId + ">" + num);
++                        if (pin)
++                        {
++                            lostPins = true;
++                            if (grace)
++                            {
++                                continue;
++                            }
++                        }
++                        else
++                        {
++                            RemoveAt(i, entityChanged ? ("entity " + target.EntityId + ">" + num) : ("зона " + zone));
++                            continue;
++                        }
+                     }
+-                    else
++                    else if (!string.IsNullOrEmpty(zone))
+                     {
+-                        // Карта ушла с доски: куплена в руку, сброшена или сгорела.
+-                        // За картой в руку метка не едет — снимаем.
+-                        string zone = Game.ZoneOf(target.Anchor);
+-                        if (ZoneGone(zone))
++                        target.Zone = zone;
++                    }
++                }
++            }
++            if (lostPins)
++            {
++                RebindPins(now, !grace);
++            }
++            if (!grace)
++            {
++                // Окно восстановления закрылось: целые пины теряют право на
++                // запасной поиск, чтобы продажа снимала пин, а не перепрыгивала на копию.
++                for (int i = 0; i < _marks.Count; i++)
++                {
++                    PlacedMark placedMark = _marks[i];
++                    if (placedMark.Kind == MarkKind.Pin && placedMark.CombatRecovery && placedMark.Target != null && !PinLost(placedMark.Target))
++                    {
++                        placedMark.CombatRecovery = false;
++                    }
++                }
++            }
++        }
++
++        // Потерян ли пин: объект исчез, зона ушла в сброс/руку или сменилась сущность.
++        private static bool PinLost(MarkTarget target)
++        {
++            if (target.Anchor == null)
++            {
++                return true;
++            }
++            if (!target.Card)
++            {
++                return false;
++            }
++            string zone = Game.ZoneOf(target.Anchor);
++            if (zone == "HAND")
++            {
++                return target.OriginZone != "HAND";
++            }
++            if (ZoneGone(zone))
++            {
++                return true;
++            }
++            int num = Game.EntityId(target.Anchor);
++            return num > 0 && num != target.EntityId;
++        }
++
++        // Перецепка потерянных пинов к живым Card в зоне PLAY. Поиск не чаще
++        // раза в 0.25 с и только когда есть потерянные пины. final — окно grace
++        // истекло: включается запасной поиск по CardId и удаление ненайденных.
++        private static void RebindPins(float now, bool final)
++        {
++            if (now - _rebindAt < 0.25f)
++            {
++                return;
++            }
++            _rebindAt = now;
++            List<Component> live = new List<Component>();
++            Type cardType = Game.FindType("Card");
++            if (cardType != null)
++            {
++                UnityEngine.Object[] objects = UnityEngine.Object.FindObjectsOfType(cardType);
++                for (int i = 0; i < objects.Length; i++)
++                {
++                    Component component = objects[i] as Component;
++                    if (component != null && component.gameObject.activeInHierarchy && Game.ZoneOf(component) == "PLAY")
++                    {
++                        live.Add(component);
++                    }
++                }
++            }
++            for (int i = _marks.Count - 1; i >= 0; i--)
++            {
++                PlacedMark placedMark = _marks[i];
++                if (placedMark.Kind != MarkKind.Pin || placedMark.FadeAt > 0f || placedMark.Target == null || !PinLost(placedMark.Target))
++                {
++                    continue;
++                }
++                MarkTarget target = placedMark.Target;
++                Component found = null;
++                bool byEntity = false;
++                if (target.EntityId > 0)
++                {
++                    for (int j = 0; j < live.Count; j++)
++                    {
++                        if (Game.EntityId(live[j]) == target.EntityId)
++                        {
++                            found = live[j];
++                            byEntity = true;
++                            break;
++                        }
++                    }
++                }
++                // Запасной вариант: ещё не помеченная союзная карта с тем же CardId.
++                // Только для пинов, переживших бой, и только своих карт: продажа
++                // в магазине не должна перепрыгивать на вторую копию.
++                if (found == null && final && placedMark.CombatRecovery && target.WasFriendly && !string.IsNullOrEmpty(target.CardId))
++                {
++                    for (int j = 0; j < live.Count; j++)
++                    {
++                        Component component = live[j];
++                        if (Game.CardId(component) != target.CardId)
++                        {
++                            continue;
++                        }
++                        int num = Game.EntityId(component);
++                        if (num > 0 && Has("c" + num))
++                        {
++                            continue;
++                        }
++                        bool? friendly = Game.EntityFlag(component, EntityCheck.Friendly);
++                        if (friendly.HasValue && !friendly.Value)
+                         {
+-                            RemoveAt(i, "зона " + zone);
++                            continue;
+                         }
++                        found = component;
++                        break;
+                     }
+                 }
++                if (found != null)
++                {
++                    Retarget(target, found);
++                    placedMark.CombatRecovery = false;
++                    if (Plugin.Diagnostics.Value)
++                    {
++                        Plugin.Log.LogInfo("пин перецеплен по " + (byEntity ? "EntityId" : "CardId") + ": " + Targets.Path(found) + " ключ " + target.Key);
++                    }
++                }
++                else if (final)
++                {
++                    placedMark.CombatRecovery = false;
++                    string reason = "object";
++                    if (target.Anchor != null)
++                    {
++                        string zone = Game.ZoneOf(target.Anchor);
++                        reason = ZoneGone(zone) ? ("зона " + zone) : ("entity " + target.EntityId);
++                    }
++                    RemoveAt(i, reason);
++                }
+             }
+         }
+ 
+-        // Зоны, в которых метка жить не должна: рука, колода, сброс, «убрано из игры».
++        private static void Retarget(MarkTarget target, Component anchor)
++        {
++            target.Anchor = anchor;
++            target.Body = anchor.GetComponent<Collider>();
++            target.Mesh = Targets.PickMesh(anchor);
++            target.Card = true;
++            target.EntityId = Game.EntityId(anchor);
++            target.Zone = Game.ZoneOf(anchor);
++            target.OriginZone = target.Zone;
++            target.CardId = Game.CardId(anchor);
++            target.WasFriendly = Game.EntityFlag(anchor, EntityCheck.Friendly) == true;
++            target.Key = ((target.EntityId <= 0) ? ("o" + anchor.gameObject.GetInstanceID()) : ("c" + target.EntityId));
++        }
++
++        // Зоны, в которых метка жить не должна: колода, сброс, «убрано из игры».
+         // PLAY — доска и таверна, SETASIDE — карты, отложенные на время боя
+-        // (там живут булавки, переживающие бой).
++        // (там живут булавки, переживающие бой). HAND разбирается в Tick отдельно.
+         private static bool ZoneGone(string zone)
+         {
+             if (string.IsNullOrEmpty(zone))
+diff --git a/Plugin.cs b/Plugin.cs
+index d891a1d..13f6b10 100644
+--- a/Plugin.cs
++++ b/Plugin.cs
+@@ -18,12 +18,12 @@ namespace BgMarks
+         Combat
+     }
+ 
+-    [BepInPlugin("com.egor.bgmarks", "BG Marks", "1.0.3")]
++    [BepInPlugin("com.egor.bgmarks", "BG Marks", "1.0.4")]
+     public sealed class Plugin : BaseUnityPlugin
+     {
+         public const string PluginId = "com.egor.bgmarks";
+ 
+-        public const string Version = "1.0.3";
++        public const string Version = "1.0.4";
+ 
+         internal static ManualLogSource Log;
+ 
+@@ -75,6 +75,10 @@ namespace BgMarks
+ 
+         internal static GamePhase StablePhase { get; private set; }
+ 
++        // Окно ожидания восстановления стола после боя: пины не удаляются,
++        // а перецепляются к живым картам в PLAY (см. Marks.RebindPins).
++        internal static float CombatGraceUntil = -999f;
++
+         private void Awake()
+         {
+             Log = Logger;
+@@ -93,7 +97,7 @@ namespace BgMarks
+                 MarkSize.Value = 96f;
+                 _sizeVersion.Value = 2;
+             }
+-            Logger.LogInfo("BG Marks 1.0.3 загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
++            Logger.LogInfo("BG Marks 1.0.4 загружен" + BuildStamp() + ": ПКМ по объекту — меню метки");
+         }
+ 
+         private static string BuildStamp()
+@@ -144,8 +148,9 @@ namespace BgMarks
+                     {
+                         MarkMenu.Close();
+                     }
+-                    // Delete не должен стирать метки, пока открыт чат или окно игры.
+-                    if (!Game.IsWindowOpen() && KeyDown(ClearKey.Value) && Marks.Count > 0)
++                    // Delete не должен стирать метки, пока открыт чат, окно игры
++                    // или активен текстовый ввод.
++                    if (!Game.IsWindowOpen() && !Game.IsTextInputActive() && KeyDown(ClearKey.Value) && Marks.Count > 0)
+                     {
+                         Marks.ClearAll("горячая клавиша");
+                     }
+@@ -216,6 +221,11 @@ namespace BgMarks
+                 {
+                     Marks.ClearAll("новая игра");
+                 }
++                else
++                {
++                    CombatGraceUntil = Time.realtimeSinceStartup + 3.5f;
++                    Marks.BeginCombatRecovery();
++                }
+                 break;
+             default:
+                 Marks.ClearAll((from != GamePhase.Outside) ? "выход из партии" : "выход из игры");
+diff --git a/Targets.cs b/Targets.cs
+index c6f8817..21c5b13 100644
+--- a/Targets.cs
++++ b/Targets.cs
+@@ -16,6 +16,9 @@ namespace BgMarks
+         internal bool Card;             // это карта, а не объект из ExtraTargets
+         internal int EntityId = -1;     // номер сущности у карт
+         internal string Zone;           // зона карты: PLAY, HAND и т.д.
++        internal string CardId;         // cardId сущности — запасной поиск при перецепке пина
++        internal string OriginZone;     // зона при постановке метки: рука ведёт себя особым образом
++        internal bool WasFriendly;      // своя карта на момент постановки: запасной поиск по CardId только для своих
+         internal string Key;            // ключ метки: у карт по сущности, у прочего по объекту
+     }
+ 
+@@ -133,6 +136,11 @@ namespace BgMarks
+                         {
+                             continue;
+                         }
++                        // Камера должна рисовать слой коллайдера (как в Game.PointerOverUi).
++                        if (hits[i].collider == null || (camera.cullingMask & (1 << hits[i].collider.gameObject.layer)) == 0)
++                        {
++                            continue;
++                        }
+                         Component component = Markable(hits[i].collider);
+                         if (component == null)
+                         {
+@@ -311,6 +319,13 @@ namespace BgMarks
+             {
+                 return false;
+             }
++            bool? modeButton = Game.EntityFlag(target.Anchor, EntityCheck.GameModeButton);
++            bool? heroPower = Game.EntityFlag(target.Anchor, EntityCheck.HeroPower);
++            // Кнопки режима и сила героя разрешены; белый список и "p" — запасной путь.
++            if ((modeButton.HasValue && modeButton.Value) || (heroPower.HasValue && heroPower.Value))
++            {
++                return false;
++            }
+             for (int j = 0; j < DenyCardIds.Length; j++)
+             {
+                 if (cardId.IndexOf(DenyCardIds[j], StringComparison.OrdinalIgnoreCase) >= 0)
+@@ -319,19 +334,78 @@ namespace BgMarks
+                 }
+             }
+             // Всё, что в клиенте называется кнопкой, пропускаем только из белого списка.
+-            if (cardId.IndexOf("Button", StringComparison.OrdinalIgnoreCase) >= 0 && !IsTavernButton(cardId))
++            if (cardId.IndexOf("Button", StringComparison.OrdinalIgnoreCase) >= 0 && (modeButton.HasValue || !IsTavernButton(cardId)))
+             {
+                 return true;
+             }
+-            // Портрет героя в игре: cardId вида BG37_HERO_300 в зоне PLAY.
+-            // Сила героя оканчивается на "p" (BG37_HERO_300p) — её оставляем.
+-            if (target.Zone == "PLAY" && cardId.IndexOf("_HERO_", StringComparison.OrdinalIgnoreCase) >= 0 && !cardId.EndsWith("p", StringComparison.OrdinalIgnoreCase))
++            // Секреты, ауры и триггеры на столе; заклинания таверны остаются разрешёнными.
++            if (target.Zone == "PLAY")
+             {
+-                return true;
++                bool? spell = Game.EntityFlag(target.Anchor, EntityCheck.Spell);
++                bool? secret = Game.EntityFlag(target.Anchor, EntityCheck.SecretLike);
++                if ((spell.HasValue && spell.Value) || (secret.HasValue && secret.Value))
++                {
++                    bool? baconSpell = Game.EntityFlag(target.Anchor, EntityCheck.BaconSpell);
++                    if (!(baconSpell.HasValue && baconSpell.Value))
++                    {
++                        return true;
++                    }
++                }
++            }
++            // Герои: Бармен Боб и чужие герои запрещены, свой дружеский герой
++            // в зоне PLAY разрешён (нижний портрет игрока, как в Дуо).
++            bool? hero = Game.EntityFlag(target.Anchor, EntityCheck.Hero);
++            bool heroLike;
++            if (hero.HasValue)
++            {
++                heroLike = hero.Value;
++            }
++            else
++            {
++                bool powerFallback = heroPower.HasValue ? heroPower.Value : cardId.EndsWith("p", StringComparison.OrdinalIgnoreCase);
++                heroLike = cardId.IndexOf("_HERO_", StringComparison.OrdinalIgnoreCase) >= 0 && !powerFallback;
++            }
++            if (heroLike)
++            {
++                bool? friendly = Game.EntityFlag(target.Anchor, EntityCheck.Friendly);
++                if (friendly.HasValue)
++                {
++                    return !(target.Zone == "PLAY" && friendly.Value);
++                }
++                // Метод дружественности не найден — прежний фильтр по зоне PLAY.
++                if (target.Zone == "PLAY")
++                {
++                    return true;
++                }
+             }
+             return false;
+         }
+ 
++        // Кнопка режима или сила героя: для автоснятия метки по ЛКМ (как в Дуо).
++        internal static bool IsButtonOrHeroPower(MarkTarget target)
++        {
++            if (target == null || !target.Card)
++            {
++                return false;
++            }
++            bool? mode = Game.EntityFlag(target.Anchor, EntityCheck.GameModeButton);
++            bool? power = Game.EntityFlag(target.Anchor, EntityCheck.HeroPower);
++            if ((mode.HasValue && mode.Value) || (power.HasValue && power.Value))
++            {
++                return true;
++            }
++            if (mode.HasValue || power.HasValue)
++            {
++                return false;
++            }
++            string cardId = Game.CardId(target.Anchor);
++            if (string.IsNullOrEmpty(cardId))
++            {
++                return false;
++            }
++            return IsTavernButton(cardId) || (cardId.IndexOf("_HERO_", StringComparison.OrdinalIgnoreCase) >= 0 && cardId.EndsWith("p", StringComparison.OrdinalIgnoreCase));
++        }
++
+         private static bool IsTavernButton(string cardId)
+         {
+             for (int i = 0; i < TavernButtons.Length; i++)
+@@ -351,14 +425,42 @@ namespace BgMarks
+             // Якорь — только сам корневой Card. Коллайдер дочернего меша
+             // (кнопки, рамки, портрета) даёт смещённый прямоугольник и «улетевший» ярлык.
+             target.Body = (body != null && body.transform == anchor.transform) ? body : null;
+-            target.Mesh = anchor.GetComponentInChildren<Renderer>(true);
++            target.Mesh = PickMesh(anchor);
+             target.Card = Game.IsCardType(anchor.GetType());
+             target.EntityId = ((!target.Card) ? (-1) : Game.EntityId(anchor));
+             target.Zone = ((!target.Card) ? null : Game.ZoneOf(anchor));
++            target.CardId = ((!target.Card) ? null : Game.CardId(anchor));
++            target.OriginZone = target.Zone;
++            target.WasFriendly = Game.EntityFlag(anchor, EntityCheck.Friendly) == true;
+             target.Key = ((target.EntityId <= 0) ? ("o" + anchor.gameObject.GetInstanceID()) : ("c" + target.EntityId));
+             return target;
+         }
+ 
++        // Активный и видимый Renderer: выключенный дочерний эффект или тень
++        // не должны ломать Visible() и границы метки. Запасной — первый enabled.
++        internal static Renderer PickMesh(Component anchor)
++        {
++            Renderer[] renderers = anchor.GetComponentsInChildren<Renderer>(false);
++            Renderer first = null;
++            for (int i = 0; i < renderers.Length; i++)
++            {
++                Renderer renderer = renderers[i];
++                if (renderer == null || !renderer.enabled)
++                {
++                    continue;
++                }
++                if (first == null)
++                {
++                    first = renderer;
++                }
++                if (renderer.isVisible)
++                {
++                    return renderer;
++                }
++            }
++            return first;
++        }
++
+         // Путь объекта для стоп-листа: до 4 уровней вверх.
+         internal static string Path(Component component)
+         {
